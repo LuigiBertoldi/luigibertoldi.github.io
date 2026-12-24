@@ -78,8 +78,21 @@ export const T = {
     pj: [
       [
         "Bot de monitoramento e alertas",
-        "Roda 24 horas em um servidor Windows meu. Lê APIs em tempo real, avisa no Telegram e responde perguntas com IA.",
+        "Roda 24 horas em um servidor Windows meu. Lê APIs em tempo real, avisa no Telegram e responde perguntas com IA. O código aberto é uma versão genérica.",
         "Python, APIs REST, Telegram, API do Claude",
+        "https://github.com/LuigiBertoldi/bot-de-alertas",
+      ],
+      [
+        "Painel de rede",
+        "Mostra em uma TV se os pontos de Wi-Fi estão no ar ou cheios. A rede é inventada, e dá para derrubar um ponto e ver o aviso.",
+        "Python, Flask, testes automáticos",
+        "https://github.com/LuigiBertoldi/painel-de-rede",
+      ],
+      [
+        "Desligamento de usuário",
+        "Bloqueia a conta, encerra as sessões, tira grupos e licenças e confere o resultado. Antes de mudar, mostra o que vai fazer. Testado com dados simulados.",
+        "PowerShell, Entra ID, Microsoft Graph",
+        "https://github.com/LuigiBertoldi/desligar-usuario-entra",
       ],
       [
         "Portal de chamados",
@@ -254,8 +267,21 @@ export const T = {
     pj: [
       [
         "Monitoring and alert bot",
-        "Runs 24 hours a day on my own Windows server. It reads live APIs, sends Telegram alerts and answers questions with AI.",
+        "Runs 24 hours a day on my own Windows server. It reads live APIs, sends Telegram alerts and answers questions with AI. The open code is a generic version.",
         "Python, REST APIs, Telegram, Claude API",
+        "https://github.com/LuigiBertoldi/bot-de-alertas",
+      ],
+      [
+        "Network dashboard",
+        "Shows on a TV whether Wi-Fi access points are up or crowded. The network is invented, and you can take a point down to see the alert.",
+        "Python, Flask, automated tests",
+        "https://github.com/LuigiBertoldi/painel-de-rede",
+      ],
+      [
+        "User offboarding",
+        "Blocks the account, ends sessions, removes groups and licenses, then checks the result. It shows what it will do before changing anything. Tested with simulated data.",
+        "PowerShell, Entra ID, Microsoft Graph",
+        "https://github.com/LuigiBertoldi/desligar-usuario-entra",
       ],
       [
         "Ticket portal",
@@ -433,8 +459,21 @@ export const T = {
     pj: [
       [
         "Bot de monitoreo y alertas",
-        "Funciona 24 horas en un servidor Windows mío. Lee APIs en tiempo real, avisa por Telegram y responde preguntas con IA.",
+        "Funciona 24 horas en un servidor Windows mío. Lee APIs en tiempo real, avisa por Telegram y responde preguntas con IA. El código abierto es una versión genérica.",
         "Python, APIs REST, Telegram, API de Claude",
+        "https://github.com/LuigiBertoldi/bot-de-alertas",
+      ],
+      [
+        "Panel de red",
+        "Muestra en una TV si los puntos de Wi-Fi están activos o llenos. La red es inventada, y se puede apagar un punto para ver el aviso.",
+        "Python, Flask, pruebas automáticas",
+        "https://github.com/LuigiBertoldi/painel-de-rede",
+      ],
+      [
+        "Baja de usuario",
+        "Bloquea la cuenta, cierra las sesiones, quita grupos y licencias y comprueba el resultado. Antes de cambiar, muestra lo que hará. Probado con datos simulados.",
+        "PowerShell, Entra ID, Microsoft Graph",
+        "https://github.com/LuigiBertoldi/desligar-usuario-entra",
       ],
       [
         "Portal de tickets",
@@ -615,8 +654,21 @@ export const T = {
     pj: [
       [
         "Bot di monitoraggio e avvisi",
-        "Attivo 24 ore su 24 su un mio server Windows. Legge API in tempo reale, avvisa su Telegram e risponde alle domande con l’IA.",
+        "Attivo 24 ore su 24 su un mio server Windows. Legge API in tempo reale, avvisa su Telegram e risponde alle domande con l’IA. Il codice aperto è una versione generica.",
         "Python, API REST, Telegram, API di Claude",
+        "https://github.com/LuigiBertoldi/bot-de-alertas",
+      ],
+      [
+        "Pannello di rete",
+        "Mostra su una TV se i punti Wi-Fi sono attivi o pieni. La rete è inventata, e si può spegnere un punto per vedere l’avviso.",
+        "Python, Flask, test automatici",
+        "https://github.com/LuigiBertoldi/painel-de-rede",
+      ],
+      [
+        "Disattivazione utente",
+        "Blocca l’account, chiude le sessioni, toglie gruppi e licenze e controlla il risultato. Prima di cambiare, mostra cosa farà. Testato con dati simulati.",
+        "PowerShell, Entra ID, Microsoft Graph",
+        "https://github.com/LuigiBertoldi/desligar-usuario-entra",
       ],
       [
         "Portale dei ticket",
