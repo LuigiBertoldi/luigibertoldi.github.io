@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" prefix="og: https://ogp.me/ns#">
   <head>
     <meta charset="utf-8" />
-    <title>Luigi Bertoldi, infraestrutura de TI</title>
+    <title>Luigi Bertoldi | Infraestrutura, acessos e segurança de TI</title>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta
       name="description"
@@ -18,7 +18,17 @@
     />
     <meta property="og:image" content="https://luigibertoldi.github.io/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rack em 3D desmontado sobre fundo vermelho, com o texto Caiu tudo." />
     <meta name="theme-color" content="#1d4dff" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4dff'/%3E%3Cpath d='M8 7v18h7M17 7h4a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 1 0 9h-4z' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E"
+    />
+    <script type="application/ld+json">
+      __LD__
+    </script>
     <style>
       @font-face {
         font-family: "Archivo Variable";
@@ -502,6 +512,12 @@
         font-size: 18px;
         max-width: 34em;
       }
+      #dgh:focus {
+        outline: 0;
+      }
+      #dgnx {
+        margin-top: 36px;
+      }
       #dg .res {
         background: #e9edf0;
         padding: 22px 24px;
@@ -521,7 +537,7 @@
       }
       #cl .lk {
         display: inline-block;
-        margin-top: 14px;
+        margin: 14px 28px 0 0;
         font-weight: 700;
         text-underline-offset: 5px;
         text-decoration-thickness: 2px;
@@ -759,8 +775,12 @@
         #hom .t {
           display: none;
         }
-        .hint {
+        .hint,
+        .cv {
           display: none;
+        }
+        .hero .role {
+          font-size: 15px;
         }
         .hero h1 {
           font-size: 38px;
@@ -804,8 +824,9 @@
     <dialog id="dg" aria-labelledby="dgh">
       <button class="btn k" id="dgx" type="button" data-t="close"></button>
       <p class="role" id="dgn"></p>
-      <h2 id="dgh"></h2>
+      <h2 id="dgh" tabindex="-1"></h2>
       <dl id="dgl"></dl>
+      <button class="btn k" id="dgnx" type="button" data-t="next"></button>
     </dialog>
     <main>
       <section class="ch pin hero w" id="top">
@@ -820,7 +841,8 @@
             <h1 id="h1" tabindex="-1" data-t="h"></h1>
             <p class="t" data-t="lead"></p>
             <div class="row">
-              <a class="btn" href="#ct" data-t="cta"></a><a class="btn o" href="#acc" data-t="boom"></a>
+              <a class="btn" href="#ct" data-t="cta"></a><a class="btn o" href="#acc" data-t="boom"></a
+              ><a class="btn o cv" data-cv data-t="cv" href="cv/luigi-bertoldi-pt.pdf" target="_blank"></a>
             </div>
             <p class="hint" data-t="hint"></p>
           </div>
@@ -911,6 +933,7 @@
           <h2 data-t="ct_h"></h2>
           <p class="t" data-t="ct_p"></p>
           <div class="links">
+            <a data-cv data-t="cv" href="cv/luigi-bertoldi-pt.pdf" target="_blank"></a>
             <a href="mailto:luigigbertoldi@gmail.com">luigigbertoldi@gmail.com</a
             ><a href="https://www.linkedin.com/in/luigibertoldi" target="_blank" rel="noopener">LinkedIn</a
             ><a href="https://github.com/LuigiBertoldi" target="_blank" rel="noopener">GitHub</a>

@@ -7,7 +7,9 @@ const red = matchMedia("(prefers-reduced-motion:reduce)").matches,
 let L = "pt";
 try {
   const q = new URLSearchParams(location.search).get("l");
-  L = q && T[q] ? q : localStorage.getItem("lb-l") || "pt";
+  /* link com idioma, escolha anterior, idioma do navegador e, por fim, inglês */
+  const nav = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2)).find((x) => T[x]);
+  L = q && T[q] ? q : localStorage.getItem("lb-l") || nav || "en";
 } catch (e) {}
 if (!T[L]) L = "pt";
 let apState = "ok",
@@ -57,13 +59,17 @@ function text(l) {
       const a = el("article"),
         b = el("div");
       b.append(el("p", "", c[1]), el("p", "tk", c[2]));
-      if (c[3]) {
-        const k = el("a", "lk", d.code);
-        k.href = c[3];
+      [
+        [c[4], d.demo],
+        [c[3], d.code],
+      ].forEach(([u, x]) => {
+        if (!u) return;
+        const k = el("a", "lk", x);
+        k.href = u;
         k.target = "_blank";
         k.rel = "noopener";
         b.append(k);
-      }
+      });
       a.append(el("h3", "", c[0]), b);
       return a;
     }),
@@ -77,6 +83,7 @@ function text(l) {
     }),
   );
   $("#mb").setAttribute("aria-label", d.menu);
+  $$("[data-cv]").forEach((a) => (a.href = `cv/luigi-bertoldi-${l}.pdf`));
   $("#jobs").replaceChildren(
     ...d.jobs.map((j) => {
       const a = el("article", j[4] ? "big" : ""),
@@ -175,30 +182,35 @@ $("#dgx").onclick = () => dg.close();
 dg.onclick = (e) => {
   if (e.target === dg && e.clientX < dg.getBoundingClientRect().left) dg.close();
 };
-$$("[data-see]").forEach(
-  (b) =>
-    (b.onclick = () => {
-      const d = T[L],
-        n = +b.dataset.see,
-        c = d.cases[n];
-      $("#dgn").textContent = d.of.replace("{}", ORD.indexOf(n) + 1);
-      $("#dgh").textContent = c[0];
-      $("#dgl").replaceChildren(
-        ...d.lab.map((k, i) => {
-          const r = document.createElement("div"),
-            t = document.createElement("dt"),
-            x = document.createElement("dd");
-          if (i === 3) r.className = "res";
-          t.textContent = k;
-          x.textContent = c[i + 1];
-          r.append(t, x);
-          return r;
-        }),
-      );
-      dg.showModal();
-      dg.scrollTop = 0;
-    }),
-);
+let cur = 0;
+function openCase(n) {
+  const d = T[L],
+    c = d.cases[n];
+  cur = n;
+  $("#dgn").textContent = d.of.replace("{}", ORD.indexOf(n) + 1);
+  $("#dgh").textContent = c[0];
+  const row = (k, v, cls) => {
+    const r = document.createElement("div"),
+      t = document.createElement("dt"),
+      x = document.createElement("dd");
+    r.className = cls || "";
+    t.textContent = k;
+    x.textContent = v;
+    r.append(t, x);
+    return r;
+  };
+  $("#dgl").replaceChildren(
+    ...d.lab.map((k, i) => row(k, c[i + 1], i === 3 && "res")),
+    row(d.tools, d.ct_tools[n]),
+  );
+  if (!dg.open) dg.showModal();
+  dg.scrollTop = 0;
+}
+$$("[data-see]").forEach((b) => (b.onclick = () => openCase(+b.dataset.see)));
+$("#dgnx").onclick = () => {
+  openCase(ORD[(ORD.indexOf(cur) + 1) % ORD.length]);
+  $("#dgh").focus();
+};
 let scene = null;
 const skMod = [1, 4, 2, 0, 3];
 function pick(i) {

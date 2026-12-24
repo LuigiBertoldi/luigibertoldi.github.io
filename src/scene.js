@@ -27,7 +27,7 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     powerPreference: "high-performance",
   });
   R.outputColorSpace = THREE.SRGBColorSpace;
-  R.toneMapping = THREE.NeutralToneMapping;
+  R.toneMapping = THREE.LinearToneMapping;
   R.toneMappingExposure = 0.92;
   R.shadowMap.enabled = true;
   R.shadowMap.type = THREE.PCFSoftShadowMap;

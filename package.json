@@ -2,7 +2,7 @@
   "name": "portfolio-luigi-bertoldi",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node scripts/build.js" },
+  "scripts": { "build": "node scripts/build.js", "cv": "node scripts/cv.js" },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
     "three": "^0.160.0"

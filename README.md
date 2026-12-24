@@ -18,6 +18,8 @@ O site abre com uma queda: o rack explode e a página pergunta quem resolve. Ao 
 | Um único `index.html`, sem CDN | Abre mesmo em rede corporativa que bloqueia domínios externos |
 | Quatro idiomas em um só arquivo de textos | O texto muda sem tocar no código |
 | Respeita "reduzir movimento" do sistema | Quem tem sensibilidade vê o site parado, com o mesmo conteúdo |
+| Abre no idioma do navegador | Recrutador de fora já lê em inglês, espanhol ou italiano |
+| Texto escrito também no HTML | Buscador e leitor sem JavaScript encontram o conteúdo |
 | O 3D para de desenhar quando está coberto | Economiza bateria no celular |
 | Simulações com dados inventados | Nenhuma informação das empresas é exposta |
 
@@ -28,7 +30,7 @@ npm install
 npm run build
 ```
 
-O resultado é o `index.html` na raiz.
+O resultado é o `index.html` na raiz. Os currículos em PDF saem dos mesmos textos, com `npm run cv` (precisa do Chrome instalado).
 
 ## Estrutura
 
@@ -38,6 +40,7 @@ src/main.js     rolagem, cores, idiomas e janelas dos casos
 src/texts.js    textos em português, inglês, espanhol e italiano
 src/page.html   estrutura e estilos
 scripts/build.js  junta tudo em um arquivo
+scripts/cv.js     gera os currículos em PDF nos quatro idiomas
 ```
 
 Feito com [Three.js](https://threejs.org) (MIT) e a fonte [Archivo](https://github.com/Omnibus-Type/Archivo) (SIL OFL 1.1). Desenvolvido com apoio do Claude.
