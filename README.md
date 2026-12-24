@@ -1,2 +1,51 @@
-# luigibertoldi.github.io
-Meu portifólio 
+# Portfólio de Luigi Bertoldi
+
+**Ver no ar: [luigibertoldi.github.io](https://luigibertoldi.github.io)**
+
+Sou analista de infraestrutura em Blumenau (SC) e trabalho com gestão de acessos, segurança, monitoramento e automação. Este site mostra quatro casos reais do meu trabalho.
+
+![Abertura do site: um rack em 3D desmontado sobre fundo vermelho, com o texto "Caiu tudo."](og.jpg)
+
+## Como funciona
+
+O site abre com uma queda: o rack explode e a página pergunta quem resolve. Ao chamar, tudo volta para o lugar. Cada caso puxa uma gaveta do rack, e o detalhe só aparece para quem pede.
+
+## Decisões
+
+| Decisão | Motivo |
+| --- | --- |
+| Rack montado em código, sem modelo pronto | Cada peça se move sozinha e o arquivo fica pequeno |
+| Um único `index.html`, sem CDN | Abre mesmo em rede corporativa que bloqueia domínios externos |
+| Quatro idiomas em um só arquivo de textos | O texto muda sem tocar no código |
+| Respeita "reduzir movimento" do sistema | Quem tem sensibilidade vê o site parado, com o mesmo conteúdo |
+| O 3D para de desenhar quando está coberto | Economiza bateria no celular |
+| Simulações com dados inventados | Nenhuma informação das empresas é exposta |
+
+## Rodar
+
+```sh
+npm install
+npm run build
+```
+
+O resultado é o `index.html` na raiz.
+
+## Estrutura
+
+```
+src/scene.js    cena 3D: rack, gavetas, braço, explosão e câmera
+src/main.js     rolagem, cores, idiomas e janelas dos casos
+src/texts.js    textos em português, inglês, espanhol e italiano
+src/page.html   estrutura e estilos
+scripts/build.js  junta tudo em um arquivo
+```
+
+Feito com [Three.js](https://threejs.org) (MIT) e a fonte [Archivo](https://github.com/Omnibus-Type/Archivo) (SIL OFL 1.1). Desenvolvido com apoio do Claude.
+
+## In English
+
+I'm an IT infrastructure analyst in Brazil working with access management, security, monitoring and automation. This site shows four real cases from my work, in four languages.
+
+## Contato
+
+[LinkedIn](https://www.linkedin.com/in/luigibertoldi) · luigigbertoldi@gmail.com
