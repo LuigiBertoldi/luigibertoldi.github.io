@@ -70,6 +70,14 @@ function text(l) {
         k.rel = "noopener";
         b.append(k);
       });
+      if (c[5]) {
+        const k = el("details"),
+          u = el("ul");
+        k.open = innerWidth > innerHeight;
+        u.append(...c[5].map((x) => el("li", "", x)));
+        k.append(el("summary", "", d.dec), u);
+        b.insertBefore(k, b.querySelector(".lk"));
+      }
       a.append(el("h3", "", c[0]), b);
       return a;
     }),
