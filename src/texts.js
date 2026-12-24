@@ -78,8 +78,9 @@ export const T = {
       ],
       [
         "Portal de chamados",
-        "Página que lista os chamados de TI de uma indústria, com filtro por prioridade e status, ligada a uma planilha.",
-        "HTML, JavaScript, Google Sheets API",
+        "Organiza chamados de TI com busca, filtros e o mais urgente no topo. Nasceu em uma indústria e foi refeito com dados inventados.",
+        "HTML, CSS, JavaScript, testes automáticos",
+        "https://github.com/LuigiBertoldi/site-tickets",
       ],
       [
         "Este portfólio",
@@ -247,8 +248,9 @@ export const T = {
       ],
       [
         "Ticket portal",
-        "A page that lists a manufacturer’s IT tickets, with filters by priority and status, connected to a spreadsheet.",
-        "HTML, JavaScript, Google Sheets API",
+        "Organizes IT tickets with search, filters and the most urgent on top. It started at a manufacturer and was rebuilt with invented data.",
+        "HTML, CSS, JavaScript, automated tests",
+        "https://github.com/LuigiBertoldi/site-tickets",
       ],
       [
         "This portfolio",
@@ -419,8 +421,9 @@ export const T = {
       ],
       [
         "Portal de tickets",
-        "Página que lista los tickets de TI de una industria, con filtro por prioridad y estado, conectada a una hoja de cálculo.",
-        "HTML, JavaScript, Google Sheets API",
+        "Organiza tickets de TI con búsqueda, filtros y lo más urgente arriba. Nació en una industria y se rehízo con datos inventados.",
+        "HTML, CSS, JavaScript, pruebas automáticas",
+        "https://github.com/LuigiBertoldi/site-tickets",
       ],
       [
         "Este portafolio",
@@ -594,8 +597,9 @@ export const T = {
       ],
       [
         "Portale dei ticket",
-        "Pagina che elenca i ticket IT di un’industria, con filtri per priorità e stato, collegata a un foglio di calcolo.",
-        "HTML, JavaScript, Google Sheets API",
+        "Organizza i ticket IT con ricerca, filtri e i più urgenti in alto. È nato in un’industria ed è stato rifatto con dati inventati.",
+        "HTML, CSS, JavaScript, test automatici",
+        "https://github.com/LuigiBertoldi/site-tickets",
       ],
       [
         "Questo portfolio",
