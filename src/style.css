@@ -1093,3 +1093,73 @@ input[type="range"] {
     animation: none !important;
   }
 }
+
+/* tela larga: o texto fica numa coluna e o corredor anda ao lado, do comeco ao fim */
+@media (min-aspect-ratio: 1/1) {
+  .hero {
+    margin-bottom: 60svh;
+  }
+  .area,
+  .solid {
+    width: 56%;
+  }
+  .abre,
+  .abre.cheia {
+    display: block;
+    min-height: 0;
+  }
+  .win {
+    display: none;
+  }
+  .abre .bd {
+    min-height: 100svh;
+    padding-right: 4vw;
+  }
+  .abre.cheia .bd {
+    min-height: 0;
+  }
+  .faz,
+  .area > .pj,
+  .cheia > .pj,
+  .solid {
+    padding-right: 4vw;
+  }
+  .faz dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 3vw;
+  }
+  .pj {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .area h2 {
+    font-size: clamp(44px, 4.4vw, 84px);
+  }
+  #jobs article {
+    grid-template-columns: 1fr;
+  }
+  #jobs dl {
+    gap: 18px 2.4vw;
+  }
+  #ab {
+    grid-template-columns: 0.62fr 1fr;
+    gap: 32px 3vw;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 1100px) {
+  .area,
+  .solid {
+    width: 64%;
+  }
+}
+#ab img {
+  height: auto;
+}
+@media (min-aspect-ratio: 1/1) {
+  .solid,
+  .solid + .solid {
+    padding-top: 88px;
+  }
+  .area > .pj {
+    padding-bottom: 72px;
+  }
+}

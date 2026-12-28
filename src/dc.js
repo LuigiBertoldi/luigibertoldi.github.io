@@ -356,7 +356,7 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
     haze = { U, COMMON };
   const panels = {
     top: makePanel(S, haze, { w: 1.94, h: 0.68, cols: 232, rows: 81, x: 0, y: 2.05, z: -1.2, metal }),
-    sup: makePanel(S, haze, { w: 1.7, h: 0.46, cols: 204, rows: 55, x: 0, y: 2.12, z: -9.6, metal }),
+    sup: makePanel(S, haze, { w: 1.7, h: 0.46, cols: 204, rows: 55, x: 0, y: 2.12, z: -13, metal }),
     acc: makePanel(S, haze, { w: 1.7, h: 0.4, cols: 204, rows: 48, x: 0, y: 2.44, z: -16.5, metal }),
     end: makePanel(S, haze, { w: 1.9, h: 0.5, cols: 228, rows: 60, x: 0, y: 2.15, z: -30.1, metal }),
   };
@@ -395,7 +395,7 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
     doorT = 1;
 
   /* 42 posicoes de um rack = 42 itens da matriz de risco */
-  const UZ = -21.9,
+  const UZ = -7.5,
     barM = new THREE.MeshBasicMaterial({ toneMapped: false }),
     bars = new THREE.InstancedMesh(new THREE.BoxGeometry(0.012, 0.016, 0.5), barM, 42),
     m4 = new THREE.Matrix4(),
@@ -509,15 +509,18 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
     );
   }
 
-  /* paradas da camera: posicao, para onde olha */
+  /* o caminho da camera: sempre para a frente, sem parar de repente.
+     abertura, seguranca (rack), redes (letreiro do link), nuvem (porta), suporte (parede de telas), contato */
   const K = [
       [0, 1.46, 1.35, 0, 1.78, -3],
-      [0.16, 1.5, -5.7, 0, 1.86, -10.5],
-      [0, 1.5, -13.0, 0, 1.68, -17.5],
-      [-0.5, 1.34, -20.35, 1.05, 1.2, -21.95],
+      [-0.5, 1.36, -5.95, 1.05, 1.2, -7.6],
+      [0.1, 1.5, -9.1, 0, 1.84, -13.9],
+      [0, 1.5, -13.2, 0, 1.66, -17.7],
       [0.72, 1.5, -24.85, -1.05, 1.42, -26.0],
       [0, 1.46, -26.9, 0, 1.72, -32],
-    ].map((k) => [V(k[0], k[1], k[2]), V(k[3], k[4], k[5])]);
+    ],
+    path = [0, 3].map((o) => new THREE.CatmullRomCurve3(K.map((k) => V(k[o], k[o + 1], k[o + 2])), false, "catmullrom", 0.35)),
+    END = K.length - 1;
   let W = 1,
     H = 1,
     tall = false,
@@ -538,8 +541,8 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
     kick = 0,
     avg = 16;
   const pw = Array.from({ length: N }, () => ({ at: -1, on: 0, to: 0 }));
-  /* tubo que pega no tranco: duas piscadas e fica */
-  const start = (t) => (t < 0 ? 0 : t < 0.05 ? 0.85 : t < 0.13 ? 0.04 : t < 0.18 ? 1.1 : t < 0.3 ? 0.18 : t < 0.36 ? 1.25 : 1 + 0.25 * Math.exp(-(t - 0.36) * 5));
+  /* a luz sobe macia, sem piscar */
+  const start = (t) => ease(cl(t / 0.55));
   let onBay = null;
   function power(v, step = 0.15, here = null) {
     const c = here ?? cl(Math.round(-cam.position.z / L) + 1, 0, N - 1);
@@ -568,12 +571,10 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
     b = V(0, 0, 0),
     ray = V(0, 0, 0);
   function camera(dt, t) {
-    ps = reduced ? Math.round(p) : mix(ps, p, 1 - Math.exp(-dt * 5.5));
-    const s = cl(ps, 0, 5),
-      i = Math.min(4, Math.floor(s)),
-      f = ease(cl(s - i));
-    a.lerpVectors(K[i][0], K[i + 1][0], f);
-    b.lerpVectors(K[i][1], K[i + 1][1], f);
+    ps = reduced ? Math.round(p) : mix(ps, p, 1 - Math.exp(-dt * 4.2));
+    const s = cl(ps, 0, END);
+    path[0].getPoint(s / END, a);
+    path[1].getPoint(s / END, b);
     sxm = mix(sxm, mx, 1 - Math.exp(-dt * 6));
     sym = mix(sym, my, 1 - Math.exp(-dt * 6));
     const mv = reduced ? 0 : 1;
@@ -593,8 +594,8 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
       ratio();
     }
     /* deixa o assunto fora do caminho do texto */
-    const c = cl(s) * (s > 4 ? 1 - f : 1);
-    cam.setViewOffset(W, H, tall ? 0 : -W * 0.245 * c, tall ? H * mix(0.12, 0.185, c) : H * 0.05 * (1 - c), W, H);
+    const c = ease(cl(s)) * (1 - ease(cl((s - 4.55) / 0.45)));
+    cam.setViewOffset(W, H, tall ? 0 : -W * 0.27 * c, tall ? H * mix(0.12, 0.185, c) : H * 0.05 * (1 - c), W, H);
     cam.updateMatrixWorld();
   }
 
@@ -738,7 +739,7 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
         PL[2].set(-0.55, 1.42, -26.3, 1.5);
         PC[2].copy(wall.color);
       }
-      panels.end.show(ps > 4.5);
+      panels.end.show(z < DZ - 0.6);
       Object.values(panels).forEach((x) => x.tick(t, dt));
       wall.tick(t, Math.abs(z + 25) < 5);
 
@@ -751,9 +752,9 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
       });
       glassM.uniforms.uBad.value = 1 - door;
       reader.uniforms.uE.value.setRGB(doorT ? 0.1 : 5, doorT ? 4 : 0.2, doorT ? 1.6 : 0.1);
-      exit.material.uniforms.uE.value.setRGB(1.9, 2, 2.1).multiplyScalar(U.uOn.value[N - 1] * (ps > 4.5 ? 0.16 : 0.8));
+      exit.material.uniforms.uE.value.setRGB(1.9, 2, 2.1).multiplyScalar(U.uOn.value[N - 1] * mix(0.8, 0.16, cl((-z - 15) / 8)));
 
-      bars.visible = Math.abs(z + 21) < 7;
+      bars.visible = z < 1 && z > -12;
       for (let i = 0; i < 42; i++) {
         const st = !scan ? -1 : i >= scan.n ? -1 : scan.bad.includes(i) ? 1 : 0;
         if (st < 0) col.setRGB(0.05, 0.055, 0.065);

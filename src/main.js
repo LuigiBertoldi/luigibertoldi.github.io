@@ -17,9 +17,8 @@ Invoke-Passo 'Encerrar sessões' {
     -UserId $conta.Id
 }`;
 const chamados = "assets/" + chamadosFile.replace("./", "");
-/* areas do trabalho, na ordem da pagina, e a parada da camera em cada uma */
-const AREAS = ["seg", "red", "nuv", "sup"],
-  STOP = { top: 0, seg: 3, red: 1, nuv: 2, ct: 5 };
+/* areas do trabalho, na mesma ordem em que aparecem no corredor */
+const AREAS = ["seg", "red", "nuv", "sup"];
 /* ninguem pode colocar este site dentro de outra pagina para enganar quem clica */
 if (top !== self) document.documentElement.style.display = "none";
 const $ = (s, e = document) => e.querySelector(s),
@@ -273,23 +272,49 @@ function measure() {
   const w = stage.clientWidth,
     h = stage.clientHeight;
   if (scene && (w !== measure.w || h !== measure.h)) scene.resize((measure.w = w), (measure.h = h));
+  lay();
 }
-/* a cena aparece na abertura, na janela de cada area e no contato */
-const wins = [$("#top"), ...$$(".win"), $("#ct")],
-  spot = (w) => STOP[w.closest(".ch").id];
-let seen = false,
+/* rolar a pagina e andar no corredor: cada altura da pagina corresponde a um ponto do caminho */
+const wins = [$("#top"), ...$$(".win"), $("#ct")];
+const up = $("#up");
+let road = [[0, 0]],
+  seen = false,
   mark = null;
-function paint() {
-  let best = null,
-    size = 0;
-  wins.forEach((w) => {
-    const r = w.getBoundingClientRect(),
-      k = Math.min(r.bottom, vh) - Math.max(r.top, 0);
-    if (k > size) [best, size] = [w, k];
+function lay() {
+  const y = (e) => e.getBoundingClientRect().top + scrollY;
+  road = [[0, 0]];
+  AREAS.forEach((id, i) => {
+    const t = y($("#" + id));
+    road.push([t, i + 0.94], [t + vh * 0.4, i + 1.03]);
   });
+  road.push([Math.max(y($("#ct")), road.at(-1)[0] + 1), AREAS.length + 1]);
+}
+function walk(y) {
+  let k = road.findIndex((x) => x[0] > y);
+  if (k < 0) return road.at(-1)[1];
+  if (!k) return 0;
+  const [y0, s0] = road[k - 1],
+    [y1, s1] = road[k];
+  return s0 + ((s1 - s0) * (y - y0)) / (y1 - y0);
+}
+function paint() {
   if (st === "fail" && scrollY > vh * 0.3) fix(true);
-  if (scene && best) seen ? scene.setProgress(spot(best)) : scene.jump(spot(best));
-  seen = !!best;
+  /* na tela larga o corredor fica sempre ao lado do texto; no celular, na faixa de cada area */
+  const on =
+    !tall ||
+    wins.some((w) => {
+      const r = w.getBoundingClientRect();
+      return r.bottom > 0 && r.top < vh;
+    });
+  if (scene && on) scene[seen ? "setProgress" : "jump"](walk(scrollY));
+  seen = on;
+  /* o texto da abertura some antes de chegar ao menu */
+  const o = Math.max(0, 1 - Math.max(0, scrollY - vh * 0.06) / (vh * 0.34));
+  if (o !== up.o) {
+    up.o = o;
+    up.style.opacity = o;
+    up.style.visibility = o ? "" : "hidden";
+  }
   const now = secs.findLast((x) => x.getBoundingClientRect().top < vh * 0.45) || secs[0];
   if (now === mark) return;
   mark = now;
