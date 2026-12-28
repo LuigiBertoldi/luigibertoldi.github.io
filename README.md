@@ -15,7 +15,9 @@ O site abre com uma queda: o rack explode e a página pergunta quem resolve. Ao 
 | Decisão | Motivo |
 | --- | --- |
 | Rack montado em código, sem modelo pronto | Cada peça se move sozinha e o arquivo fica pequeno |
-| Um único `index.html`, sem CDN | Abre mesmo em rede corporativa que bloqueia domínios externos |
+| Nada de CDN: tudo sai do próprio site | Abre mesmo em rede corporativa que bloqueia domínios externos |
+| O texto chega antes da fonte, das fotos e do 3D | Dá para ler em conexão ruim, sem esperar |
+| Sem placa de vídeo, o 3D roda leve e com poucos quadros | Máquina virtual e acesso remoto não travam |
 | Quatro idiomas em um só arquivo de textos | O texto muda sem tocar no código |
 | Respeita "reduzir movimento" do sistema | Quem tem sensibilidade vê o site parado, com o mesmo conteúdo |
 | Abre no idioma do navegador | Recrutador de fora já lê em inglês, espanhol ou italiano |
@@ -35,7 +37,7 @@ npm install
 npm run build
 ```
 
-O resultado é o `index.html` na raiz. Os currículos em PDF saem dos mesmos textos, com `npm run cv` (precisa do Chrome instalado).
+O resultado é o `index.html` na raiz e a pasta `assets/`. Os currículos em PDF saem dos mesmos textos, com `npm run cv` (precisa do Chrome instalado).
 
 ## Estrutura
 
@@ -49,7 +51,7 @@ src/texts.js    textos em português, inglês, espanhol e italiano
 src/page.html   estrutura
 src/style.css   estilos
 src/fig/        telas reais dos projetos
-scripts/build.js  junta tudo em um arquivo
+scripts/build.js  gera o index.html e a pasta assets
 scripts/cv.js     gera os currículos em PDF nos quatro idiomas
 ```
 

@@ -1,23 +1,33 @@
-// Junta codigo, fonte e foto em um unico index.html, sem depender de CDN.
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+// Gera o index.html e a pasta assets/. O texto chega primeiro; fonte, fotos e 3D vem depois, do mesmo site.
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
 import { T } from "../src/texts.js";
 
-const base64 = (path) => readFileSync(path).toString("base64");
+rmSync("assets", { recursive: true, force: true });
+mkdirSync("assets");
+/* nome com o resumo do conteudo: o navegador guarda e so baixa de novo o que mudou */
+const asset = (data, name, ext) => {
+  const file = `assets/${name}-${createHash("sha256").update(data).digest("hex").slice(0, 8)}.${ext}`;
+  writeFileSync(file, data);
+  return file;
+};
 
 const { outputFiles } = await build({
   entryPoints: ["src/main.js"],
   bundle: true,
   minify: true,
   target: "es2020",
-  loader: { ".webp": "dataurl" },
+  loader: { ".webp": "file" },
+  outdir: "assets",
+  assetNames: "[name]-[hash]",
   write: false,
 });
 
 const font = "node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2";
 const photo = readdirSync("src").find((f) => f.startsWith("foto."));
-const type = photo.endsWith("webp") ? "webp" : "jpeg";
-const script = outputFiles[0].text.replaceAll("</script", "<\\/script");
+const js = outputFiles.find((f) => f.path.endsWith(".js"));
+outputFiles.filter((f) => f !== js).forEach((f) => writeFileSync(f.path, f.contents));
 
 // Dados para buscadores: so o que ja esta escrito no site.
 const person = {
@@ -50,9 +60,9 @@ const fill = (html) =>
 const html = fill(readFileSync("src/page.html", "utf8"))
   .replace("__LD__", () => JSON.stringify(person))
   .replace("__CSS__", () => readFileSync("src/style.css", "utf8"))
-  .replace("__FONT__", () => `data:font/woff2;base64,${base64(font)}`)
-  .replace("__PHOTO__", () => `data:image/${type};base64,${base64(`src/${photo}`)}`)
-  .replace("__JS__", () => script);
+  .replaceAll("__FONT__", asset(readFileSync(font), "archivo", "woff2"))
+  .replace("__PHOTO__", asset(readFileSync(`src/${photo}`), "luigi", photo.split(".").pop()))
+  .replaceAll("__JS__", asset(js.contents, "app", "js"));
 
 writeFileSync("index.html", html);
 console.log(`index.html: ${Math.round(html.length / 1024)} KB`);

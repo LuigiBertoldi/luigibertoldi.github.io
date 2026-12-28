@@ -2,6 +2,11 @@
 <html lang="pt-BR" prefix="og: https://ogp.me/ns#">
   <head>
     <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self' https://luigibertoldi.github.io https://luigibertoldi.com.br; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Luigi Bertoldi | Infraestrutura, acessos e segurança de TI</title>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta
@@ -29,6 +34,8 @@
     <script type="application/ld+json">
       __LD__
     </script>
+    <link rel="preload" href="__FONT__" as="font" type="font/woff2" crossorigin />
+    <script src="__JS__" defer></script>
     <style>
 __CSS__
     </style>
@@ -156,7 +163,7 @@ __CSS__
         <div id="skills"></div>
       </section>
       <section class="ch solid" id="ab">
-        <img src="__PHOTO__" alt="Luigi Bertoldi" />
+        <img src="__PHOTO__" width="640" height="800" loading="lazy" decoding="async" alt="Luigi Bertoldi" />
         <div>
           <h2 data-t="ab_h"></h2>
           <p data-t="ab_p"></p>
@@ -176,8 +183,5 @@ __CSS__
         </div>
       </section>
     </main>
-    <script>
-      __JS__;
-    </script>
   </body>
 </html>

@@ -20,17 +20,17 @@ const backOut = (t) => {
   return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2);
 };
 
-export function createScene(canvas, { reduced = false, small = false } = {}) {
+export function createScene(canvas, { reduced = false, small = false, lite = false } = {}) {
   const R = new THREE.WebGLRenderer({
     canvas,
-    antialias: true,
+    antialias: !lite,
     alpha: true,
     powerPreference: "high-performance",
   });
   R.outputColorSpace = THREE.SRGBColorSpace;
   R.toneMapping = THREE.NeutralToneMapping;
   R.toneMappingExposure = 1;
-  R.shadowMap.enabled = true;
+  R.shadowMap.enabled = !lite;
   R.shadowMap.type = THREE.PCFShadowMap;
   const S = new THREE.Scene(),
     cam = new THREE.PerspectiveCamera(28, 1, 0.1, 120);
@@ -687,7 +687,8 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     vw = 1,
     vh = 1,
     exploS = 0,
-    res = 1,
+    res = lite ? 0.5 : 1,
+    tired = false,
     blinkAt = -99,
     blinkFor = 1,
     slow = 0,
@@ -784,6 +785,9 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     light(v) {
       n0 = v;
     },
+    get tired() {
+      return tired;
+    },
     get night() {
       return nt;
     },
@@ -873,7 +877,7 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
           res -= 0.15;
           slow = 0;
           api.resize(vw, vh);
-        }
+        } else if (slow > 3) tired = true;
       }
       t = now;
       const i = Math.min(K.length - 2, Math.floor(p)),

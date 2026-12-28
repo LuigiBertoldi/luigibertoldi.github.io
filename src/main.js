@@ -1,8 +1,8 @@
 import { createScene } from "./scene.js";
 import { T } from "./texts.js";
 import { botDemo, netDemo, psDemo, portalDemo, stopDemos } from "./demos.js";
-import chamados from "./fig/chamados.webp";
-import site from "./fig/site.webp";
+import chamadosFile from "./fig/chamados.webp";
+import siteFile from "./fig/site.webp";
 
 /* trecho do script publicado, mostrado antes da simulacao */
 const PS = `Invoke-Passo 'Bloquear entrada' {
@@ -16,6 +16,8 @@ Invoke-Passo 'Encerrar sessões' {
   $null = Revoke-MgUserSignInSession \`
     -UserId $conta.Id
 }`;
+const chamados = "assets/" + chamadosFile.replace("./", ""),
+  site = "assets/" + siteFile.replace("./", "");
 /* ordem dos projetos na pagina */
 const SHOW = [1, 2, 3, 0, 4];
 const $ = (s, e = document) => e.querySelector(s),
@@ -182,7 +184,7 @@ function fail() {
   stage.style.setProperty("--fx", tall ? "50%" : "73%");
   stage.style.setProperty("--fy", tall ? "34%" : "52%");
   st = "fail";
-  bd.remove("pre", "done");
+  bd.remove("done");
   bd.add("fail");
   scene.blow();
   measure();
@@ -422,7 +424,10 @@ function loop(ms) {
     const next = secs[n + 1].classList.contains("solid") ? vh : 0;
     return scrollY >= tops[n][0] && scrollY + vh <= tops[n][0] + tops[n][1] + next;
   });
-  if (scene && !covered && shown) scene.render(red ? 8 : ms / 1000);
+  /* leve ou lento demais: desenha menos vezes, para a pagina nunca travar */
+  if (!scene || covered || !shown || (ms - last3d < (lite ? 400 : scene.tired ? 90 : 0) && !drag)) return;
+  last3d = ms;
+  scene.render(red ? 8 : ms / 1000);
 }
 addEventListener("visibilitychange", () => (shown = !document.hidden));
 addEventListener("resize", measure);
@@ -431,8 +436,15 @@ addEventListener(
   (e) => scene && scene.pointer((e.clientX / vw) * 2 - 1, (e.clientY / vh) * 2 - 1),
   { passive: true },
 );
+/* sem placa de video (maquina virtual, acesso remoto): 3D mais leve e com poucos quadros */
+const probe = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }),
+  chip = probe && probe.getExtension("WEBGL_debug_renderer_info"),
+  soft = !probe || /swiftshader|llvmpipe|basic render/i.test(chip ? probe.getParameter(chip.UNMASKED_RENDERER_WEBGL) : ""),
+  lite = soft && !new URLSearchParams(location.search).has("3d");
+probe?.getExtension("WEBGL_lose_context")?.loseContext();
+let last3d = -1e9;
 try {
-  scene = createScene(cv, { reduced: red, small });
+  scene = createScene(cv, { reduced: red, small, lite });
 } catch (e) {
   bd.add("no3d");
 }
@@ -445,15 +457,13 @@ document.fonts &&
     measure();
   });
 new ResizeObserver(measure).observe(document.body);
-const intro = scene && !red && scrollY < 40 && !location.hash;
-if (intro) bd.add("pre");
+const intro = scene && !red && !lite && scrollY < 40 && !location.hash;
 requestAnimationFrame((ms) => {
   scene && scene.render(ms / 1000);
   bd.add("ready");
   if (intro)
     setTimeout(() => {
       if (scrollY < vh * 0.14) fail();
-      else bd.remove("pre");
-    }, 650);
+    }, 1100);
   loop(ms);
 });
