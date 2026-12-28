@@ -1,6 +1,6 @@
 # Portfólio de Luigi Bertoldi
 
-**Ver no ar: [luigibertoldi.github.io](https://luigibertoldi.github.io)**
+**Ver no ar: [luigibertoldi.com.br](https://luigibertoldi.com.br)**
 
 Sou analista de infraestrutura em Blumenau (SC) e trabalho com gestão de acessos, segurança, monitoramento e automação. Este site mostra quatro casos reais do meu trabalho.
 

@@ -161,7 +161,7 @@ export const T = {
         "Organiza chamados de TI com busca, filtros e o mais urgente no topo. Nasceu em uma indústria e foi refeito com dados inventados.",
         "HTML, CSS, JavaScript, testes automáticos",
         "https://github.com/LuigiBertoldi/site-tickets",
-        "https://luigibertoldi.github.io/site-tickets/",
+        "https://luigibertoldi.com.br/site-tickets/",
         [
           "O texto do chamado entra como texto puro, então um chamado malicioso não executa código.",
           "O que está aberto e urgente vem primeiro, não a ordem da planilha."
@@ -507,7 +507,7 @@ export const T = {
         "Organizes IT tickets with search, filters and the most urgent on top. It started at a manufacturer and was rebuilt with invented data.",
         "HTML, CSS, JavaScript, automated tests",
         "https://github.com/LuigiBertoldi/site-tickets",
-        "https://luigibertoldi.github.io/site-tickets/",
+        "https://luigibertoldi.com.br/site-tickets/",
         [
           "Ticket text goes in as plain text, so a malicious ticket cannot run code.",
           "Open and urgent tickets come first, not the spreadsheet order."
@@ -853,7 +853,7 @@ export const T = {
         "Organiza tickets de TI con búsqueda, filtros y lo más urgente arriba. Nació en una industria y se rehízo con datos inventados.",
         "HTML, CSS, JavaScript, pruebas automáticas",
         "https://github.com/LuigiBertoldi/site-tickets",
-        "https://luigibertoldi.github.io/site-tickets/",
+        "https://luigibertoldi.com.br/site-tickets/",
         [
           "El texto del ticket entra como texto plano, así un ticket malicioso no ejecuta código.",
           "Lo abierto y urgente va primero, no el orden de la planilla."
@@ -1199,7 +1199,7 @@ export const T = {
         "Organizza i ticket IT con ricerca, filtri e i più urgenti in alto. È nato in un’industria ed è stato rifatto con dati inventati.",
         "HTML, CSS, JavaScript, test automatici",
         "https://github.com/LuigiBertoldi/site-tickets",
-        "https://luigibertoldi.github.io/site-tickets/",
+        "https://luigibertoldi.com.br/site-tickets/",
         [
           "Il testo del ticket entra come testo semplice, così un ticket malevolo non esegue codice.",
           "Prima ciò che è aperto e urgente, non l’ordine del foglio."
