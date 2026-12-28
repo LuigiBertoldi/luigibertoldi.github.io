@@ -29,6 +29,9 @@ const photo = readdirSync("src").find((f) => f.startsWith("foto."));
 const js = outputFiles.find((f) => f.path.endsWith(".js"));
 outputFiles.filter((f) => f !== js).forEach((f) => writeFileSync(f.path, f.contents));
 
+/* forma e luz do corredor, geradas uma vez no Blender (scripts/corredor.py) */
+for (const f of ["corredor.bin", "luz.webp", "corredor.webp"]) writeFileSync(`assets/${f}`, readFileSync(`src/corredor/${f}`));
+
 // Dados para buscadores: so o que ja esta escrito no site.
 const person = {
   "@context": "https://schema.org",
@@ -60,10 +63,6 @@ const fill = (html) =>
 const html = fill(readFileSync("src/page.html", "utf8"))
   .replace("__LD__", () => JSON.stringify(person))
   .replace("__CSS__", () => readFileSync("src/style.css", "utf8"))
-  .replaceAll(
-    "__MONO__",
-    asset(readFileSync("node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2"), "plex-mono", "woff2"),
-  )
   .replaceAll("__FONT__", asset(readFileSync(font), "archivo", "woff2"))
   .replace("__PHOTO__", asset(readFileSync(`src/${photo}`), "luigi", photo.split(".").pop()))
   .replaceAll("__JS__", asset(js.contents, "app", "js"));

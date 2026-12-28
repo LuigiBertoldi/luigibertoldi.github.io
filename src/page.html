@@ -30,8 +30,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Rack em 3D desmontado sobre fundo vermelho, com o texto Caiu tudo." />
-    <meta name="theme-color" content="#e6e9eb" />
+    <meta property="og:image:alt" content="Corredor de um data center às escuras, com um letreiro de LED vermelho escrito Caiu tudo." />
+    <meta name="theme-color" content="#07080a" />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d42a0c'/%3E%3Cpath d='M8 7v18h7M17 7h4a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 1 0 9h-4z' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E"
@@ -48,9 +48,8 @@ __CSS__
   <body>
     <a class="skip" href="#sup" data-t="skip"></a>
     <div id="stage">
-      <div id="flood"></div>
-      <p id="big" aria-hidden="true"></p>
       <canvas id="c" aria-hidden="true"></canvas>
+      <div id="veil"></div>
     </div>
     <header>
       <a class="me" href="#top">Luigi Bertoldi</a>
@@ -61,8 +60,14 @@ __CSS__
         ><button data-l="es" lang="es" aria-label="Español">ES</button
         ><button data-l="it" lang="it" aria-label="Italiano">IT</button
         ><button id="lt" type="button" aria-pressed="false">
-          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <path d="M7 14.5h6M8 17.5h4M7.2 12.2a5 5 0 1 1 5.6 0c-.6.5-.8 1-.8 2.3H8c0-1.3-.2-1.8-.8-2.3Z" />
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 8.2h7.2L14 5.4v9.2l-3.800-2.800H3zM6 8.200v3.600M16.600 7.400l1.900-1.100M16.900 10h2.200M16.600 12.600l1.900 1.100" />
+          </svg></button
+        ><button id="sd" type="button" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7.800v4.400h2.800L9.500 15.400V4.600L5.800 7.800z" />
+            <path class="on1" d="M12.600 7.400a3.700 3.700 0 0 1 0 5.200M15 5.200a6.800 6.800 0 0 1 0 9.600" />
+            <path class="off1" d="m13 8 4 4m0-4-4 4" />
           </svg></button
         ><button id="mb" type="button" aria-expanded="false" aria-controls="nav">
           <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true">
@@ -71,7 +76,7 @@ __CSS__
         </button>
       </nav>
     </header>
-    <div id="tip" aria-hidden="true"></div>
+    <nav id="map"></nav>
     <main>
       <section class="ch hero" id="top">
         <div id="tx">
@@ -80,23 +85,25 @@ __CSS__
             <p id="sp" role="status"></p>
             <p class="ask" data-t="dn_p"></p>
             <button class="btn" id="call" type="button" data-t="dn_b"></button>
-          </div>
-          <div id="up">
-            <h1 id="h1" tabindex="-1">Luigi<br />Bertoldi</h1>
-            <p class="who" data-t="who"></p>
-            <p class="lead" data-t="lead"></p>
-            <dl id="spec"></dl>
-            <p class="go">
-              <a data-cv data-t="cv" href="cv/luigi-bertoldi-pt.pdf" target="_blank"></a>
-              <a href="https://www.linkedin.com/in/luigibertoldi" target="_blank" rel="noopener">LinkedIn</a>
-              <a href="https://github.com/LuigiBertoldi" target="_blank" rel="noopener">GitHub</a>
-              <a data-t="mail" href="mailto:luigigbertoldi@gmail.com"></a>
-            </p>
             <p class="hint" data-t="hint"></p>
           </div>
+          <div id="up">
+            <div>
+              <h1 id="h1" tabindex="-1">Luigi Bertoldi</h1>
+              <p class="who" data-t="who"></p>
+              <p class="lead" data-t="lead"></p>
+              <p class="go">
+                <a data-cv data-t="cv" href="cv/luigi-bertoldi-pt.pdf" target="_blank"></a>
+                <a href="https://www.linkedin.com/in/luigibertoldi" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/LuigiBertoldi" target="_blank" rel="noopener">GitHub</a>
+                <a data-t="mail" href="mailto:luigigbertoldi@gmail.com"></a>
+              </p>
+            </div>
+            <dl id="spec"></dl>
+          </div>
         </div>
       </section>
-      <section class="ch see case" id="sup" data-c="3" style="--w: #ff6a13">
+      <section class="ch see case" id="sup" data-c="3">
         <div class="bd">
           <h2></h2>
           <p class="p1"></p>
@@ -111,7 +118,7 @@ __CSS__
           <p class="tl"></p>
         </div>
       </section>
-      <section class="ch see case" id="acc" data-c="0" style="--w: #1d4dff">
+      <section class="ch see case" id="acc" data-c="0">
         <div class="bd">
           <h2></h2>
           <p class="p1"></p>
@@ -126,7 +133,7 @@ __CSS__
           <p class="tl"></p>
         </div>
       </section>
-      <section class="ch see case" id="hom" data-c="2" style="--w: #ffc21a">
+      <section class="ch see case" id="hom" data-c="2">
         <div class="bd">
           <h2></h2>
           <p class="p1"></p>
@@ -141,7 +148,7 @@ __CSS__
           <p class="tl"></p>
         </div>
       </section>
-      <section class="ch see case" id="noc" data-c="1" style="--w: #12a45c">
+      <section class="ch see case" id="noc" data-c="1">
         <div class="bd">
           <h2></h2>
           <p class="p1"></p>

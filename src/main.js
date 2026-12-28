@@ -1,4 +1,5 @@
-import { createScene } from "./scene.js";
+import { createScene } from "./dc.js";
+import { sound } from "./sound.js";
 import { T } from "./texts.js";
 import { botDemo, netDemo, psDemo, portalDemo, stopDemos } from "./demos.js";
 import chamadosFile from "./fig/chamados.webp";
@@ -107,6 +108,7 @@ function text(l) {
   const d = T[l];
   stopDemos();
   $$("[data-t]").forEach((e) => (e.textContent = d[e.dataset.t] ?? ""));
+  if (matchMedia("(pointer: coarse)").matches) $(".hint").textContent = d.hint2;
   $$("[data-c]").forEach((s) => {
     const n = +s.dataset.c,
       c = d.cases[n];
@@ -149,7 +151,21 @@ function text(l) {
     }),
   );
   $("#mb").setAttribute("aria-label", d.menu);
-  $("#lt").setAttribute("aria-label", d.light);
+  [["#lt", d.light], ["#sd", d.sound]].forEach(([s, x]) => {
+    $(s).setAttribute("aria-label", x);
+    $(s).title = x;
+  });
+  $("#sp").textContent = d.dn_h.replace("\n", " ");
+  $("#map").setAttribute("aria-label", d.map);
+  $("#map").replaceChildren(
+    ...["top", "sup", "acc", "hom", "noc", "ct"].map((id, i) => {
+      const a = el("a");
+      a.href = "#" + id;
+      a.append(el("span", "", i === 0 ? "Luigi Bertoldi" : i === 5 ? d.nav[4] : d.cases[[3, 0, 2, 1][i - 1]][0]));
+      return a;
+    }),
+  );
+  signs();
   $$("[data-cv]").forEach((a) => (a.href = `cv/luigi-bertoldi-${l}.pdf`));
   $$(".lang [data-l]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === l));
   Object.keys(runs).forEach(idle);
@@ -159,49 +175,49 @@ function text(l) {
   } catch (e) {}
 }
 
-/* abertura: tudo cai, o visitante chama, tudo volta */
+/* abertura: tudo cai, o visitante chama, a luz volta modulo por modulo */
 const bd = document.body.classList,
-  sp = $("#sp"),
-  big = $("#big"),
   stage = $("#stage"),
   cv = $("#c"),
   secs = $$(".ch");
 let st = "up",
-  auto,
-  t0 = null,
   vh = innerHeight,
   vw = innerWidth,
   tall = vw <= vh,
   tops = [],
   p = 0;
-function fit() {
-  sp.textContent = big.textContent = T[L].dn_h;
-  if (st !== "fail") return;
-  sp.style.fontSize = "100px";
-  const s = Math.min(((tall ? vw - 40 : vw * 0.5) / sp.offsetWidth) * 100, vh * (tall ? 0.17 : 0.25));
-  sp.style.fontSize = big.style.fontSize = s + "px";
-  const r = sp.getBoundingClientRect(),
-    q = stage.getBoundingClientRect();
-  big.style.left = r.left + "px";
-  big.style.top = r.top - q.top + "px";
+const RED = "#ff1206",
+  WHITE = "#cddbe6",
+  AMBER = "#ffa31a",
+  GREEN = "#3dff9a";
+/* o que cada letreiro do corredor diz agora */
+function signs(o) {
+  if (!scene) return;
+  const d = T[L].pn,
+    P = scene.panels;
+  st === "fail"
+    ? P.top.say(T[L].dn_h.toUpperCase().split("\n"), RED, { ...o, glitch: red ? 0 : 1 })
+    : P.top.say(d.up, WHITE, o);
+  if (!busy.sup) P.sup.say(d.sup, AMBER, o);
+  if (!busy.acc) P.acc.say(d.acc, GREEN, o);
+  P.end.say(d.end, WHITE, o);
+  scene.wall.words(d.wall);
 }
 function fail() {
-  if (!scene || red || st === "fail") return;
-  clearTimeout(auto);
-  stage.style.setProperty("--fx", tall ? "50%" : "73%");
-  stage.style.setProperty("--fy", tall ? "34%" : "52%");
+  if (!scene || st === "fail") return;
   st = "fail";
   bd.remove("done");
   bd.add("fail");
   scene.blow();
+  sound.crash();
+  signs({ now: true });
   measure();
-  auto = setTimeout(() => fix(true), 9000);
 }
 function fix(self) {
   if (st !== "fail") return;
-  clearTimeout(auto);
   st = "up";
   scene.fix();
+  signs();
   bd.remove("fail");
   bd.add("done");
   measure();
@@ -212,11 +228,12 @@ $("#mb").onclick = () => menu(!$("#nav").classList.contains("on"));
 addEventListener("keydown", (e) => e.key === "Escape" && menu(false));
 addEventListener("scroll", () => menu(false), { passive: true });
 
-/* cada caso roda no rack: os passos do texto acendem junto com as pecas */
+/* cada caso muda o corredor de verdade: luz, porta, rack e tela */
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const step = (id, n) =>
   $$(`#${id} .cb li`).forEach((x, i) => x.classList.toggle("wait", n != null && i > n));
 const tell = (id, k, v) => ($(`#${id} .say`).textContent = T[L].run[id][k].replace("{}", v));
+const busy = {};
 function idle(id) {
   const b = $(`#${id} .go1`);
   b.textContent = T[L].run[id][0];
@@ -226,162 +243,95 @@ function idle(id) {
   }
 }
 const num = (s) => s.toLocaleString(L === "pt" ? "pt-BR" : L, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const busy = {};
-let won = null;
-/* o cabo laranja do meio faz o papel do link principal */
-const main1 = () => scene.cables.list.find((c) => c.i === 9);
 const runs = {
-  /* o link cai; quem visita religa o cabo, ou a reserva entra em 10 segundos */
+  /* a troca de verdade levou cerca de 10 segundos; aqui tambem leva */
   async sup() {
-    const c = scene.cables,
-      w = main1(),
+    const P = scene.panels.sup,
       t1 = performance.now();
-    c.pull(w);
-    c.aim = 11;
+    scene.link(false);
+    sound.crash();
     step("sup", 1);
-    const took = await new Promise((ok) => {
-      won = () => ok((performance.now() - t1) / 1000);
-      const id = setInterval(() => {
-        const s = (performance.now() - t1) / 1000;
-        if (won && s < 10) return tell("sup", 2, num(s));
-        clearInterval(id);
-        ok(null);
-      }, 100);
-    });
-    won = null;
-    c.aim = -1;
-    if (took == null) c.plug(w, 11);
+    for (;;) {
+      const s = (performance.now() - t1) / 1000;
+      if (s >= 10) break;
+      tell("sup", 2, num(s));
+      P.say([T[L].pn.off, num(s) + " S"], RED, { now: true, bar: s / 10 });
+      await wait(100);
+    }
+    scene.backup();
+    P.say(T[L].pn.sup2.map((x) => x.replace("{}", num(10))), "#4aa3ff");
     step("sup", 3);
-    took == null ? tell("sup", 4) : tell("sup", 3, num(took));
-    await wait(5200);
-    c.plug(w, w.home);
+    tell("sup", 3, num(10));
+    await wait(7000);
+    scene.link(true);
   },
   async acc() {
-    const c = scene.cables;
     tell("acc", 2);
     for (let k = 0; k < 3; k++) {
       step("acc", k);
-      c.list.filter((x, i) => i % 3 === k).forEach((x) => c.pull(x));
+      if (k === 1) {
+        scene.door(false);
+        scene.panels.acc.say(T[L].pn.acc2, RED);
+        sound.clunk(1);
+      }
       await wait(900);
     }
     step("acc", 3);
     tell("acc", 3);
-    await wait(3400);
-    c.reset();
+    await wait(5200);
+    scene.door(true);
   },
   async hom() {
     const bad = [16, 30];
     step("hom", 1);
     for (let n = 0; n <= 42; n++) {
-      scene.lamps({ n, bad });
+      scene.scan({ n, bad });
       tell("hom", 2, n);
+      if (n) sound.tick(bad.includes(n - 1));
       if (n === 17) step("hom", 2);
       if (n === 31) step("hom", 3);
-      await wait(n === 17 || n === 31 ? 700 : 62);
+      await wait(n === 17 || n === 31 ? 700 : 70);
     }
     step("hom", 4);
     tell("hom", 3);
-    await wait(4800);
-    scene.lamps(null);
+    await wait(6000);
+    scene.scan(null);
   },
   async noc() {
-    scene.drop();
+    scene.wall.drop(8);
+    sound.tick(true);
     tell("noc", 2);
     for (let k = 0; k < 4; k++) {
       step("noc", k);
-      await wait(700);
+      await wait(800);
     }
-    await wait(900);
-    scene.restore();
+    await wait(1600);
+    scene.wall.drop(-1);
+    sound.tick(false);
     tell("noc", 3);
-    await wait(3600);
+    await wait(4200);
   },
 };
 Object.keys(runs).forEach((id) => {
   $(`#${id} .go1`).onclick = async (e) => {
     if (busy[id] || !scene) return;
     busy[id] = true;
-    e.currentTarget.setAttribute("aria-disabled", "true");
     const b = e.currentTarget;
+    b.setAttribute("aria-disabled", "true");
     await runs[id]();
     busy[id] = false;
     b.removeAttribute("aria-disabled");
     idle(id);
+    signs();
   };
 });
-
-/* mao no rack: passa, clica e arrasta */
-const tip = $("#tip"),
-  norm = (e) => [(e.clientX / vw) * 2 - 1, 1 - (e.clientY / vh) * 2];
-let drag = null,
-  pointer = null;
-function look(e) {
-  const h = scene.pick(...norm(e));
-  cv.style.cursor = h ? (h.k === "cable" || h.k === "body" ? "grab" : h.k === "light" || h.k === "spin" ? "ew-resize" : "pointer") : "";
-  const x = h && h.k !== "body" && T[L].tip[h.k];
-  tip.textContent = x || "";
-  tip.classList.toggle("on", !!x);
-  tip.style.transform = `translate(${Math.min(e.clientX + 16, vw - 210)}px,${e.clientY + 18}px)`;
-}
-cv.addEventListener("pointermove", (e) => {
-  if (!scene) return;
-  if (drag) {
-    scene.drag(...norm(e), Math.abs(e.clientX - drag.x) > Math.abs(e.clientY - drag.y) ? e.clientX - drag.x : drag.k === "cable" ? e.clientY - drag.y : 0);
-    drag.x = e.clientX;
-    drag.y = e.clientY;
-  } else if (e.pointerType === "mouse") pointer = e;
-});
-cv.addEventListener("pointerleave", () => {
-  pointer = null;
-  tip.classList.remove("on");
-});
-cv.addEventListener("pointerdown", (e) => {
-  if (!scene || st === "fail" || e.button) return;
-  const h = scene.pick(...norm(e));
-  if (!h) return;
-  drag = { k: h.k, x: e.clientX, y: e.clientY };
-  cv.setPointerCapture(e.pointerId);
-  cv.style.cursor = "grabbing";
-  tip.classList.remove("on");
-  scene.press(h);
-});
-const let1 = () => {
-  if (!drag) return;
-  drag = null;
-  cv.style.cursor = "";
-  const h = scene.drop1();
-  if (!h) return;
-  if (h.k === "power") scrollY < vh * 0.14 && !red ? fail() : scene.blink();
-  if (h.k === "screen") $("#noc .go1").click();
+$("#lt").onclick = () => {
+  if (!scene || st === "fail") return;
+  scene.light(scene.dark);
+  sound.clunk(scene.dark ? 0.6 : 1);
+  $("#lt").setAttribute("aria-pressed", scene.dark);
 };
-cv.addEventListener("pointerup", let1);
-cv.addEventListener("pointercancel", let1);
-/* no celular, segurar um cabo ou botao nao pode rolar a pagina */
-cv.addEventListener(
-  "touchstart",
-  (e) => {
-    if (!scene || st === "fail") return;
-    const h = scene.pick(...norm(e.touches[0]));
-    if (h && (h.k === "cable" || h.k === "light" || h.k === "spin")) e.preventDefault();
-  },
-  { passive: false },
-);
-$("#lt").onclick = () => scene && scene.light(scene.night > 0.5 ? 0 : 1);
-
-/* a luz da sala muda a pagina junto com o rack */
-const DAY = { paper: [230, 233, 235], card: [255, 255, 255], line: [195, 201, 206] },
-  NIGHT = { paper: [13, 17, 23], card: [27, 33, 42], line: [52, 61, 73] };
-let shade = -1;
-function theme() {
-  const n = scene ? scene.night : 0;
-  if (Math.abs(n - shade) < 0.004) return;
-  shade = n;
-  const rs = document.documentElement.style;
-  for (const k in DAY)
-    rs.setProperty("--" + k, `rgb(${DAY[k].map((v, i) => Math.round(v + (NIGHT[k][i] - v) * n))})`);
-  document.documentElement.classList.toggle("night", n > 0.45);
-  $("#lt").setAttribute("aria-pressed", n > 0.45);
-}
+$("#sd").onclick = () => $("#sd").setAttribute("aria-pressed", sound.toggle());
 $$(".lang [data-l]").forEach((b) => (b.onclick = () => text(b.dataset.l)));
 
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -390,37 +340,32 @@ function measure() {
   vw = innerWidth;
   tall = vw <= vh;
   tops = secs.map((s) => [s.offsetTop, s.offsetHeight]);
-  scene && scene.resize(stage.clientWidth, stage.clientHeight);
-  fit();
+  const w = stage.clientWidth,
+    h = stage.clientHeight;
+  if (scene && (w !== measure.w || h !== measure.h)) scene.resize((measure.w = w), (measure.h = h));
 }
 /* cada parte segura a sua pose; a camera so anda na passagem de uma para a outra */
 function progress() {
-  const at = tall ? 0.78 : 0.62,
-    span = (tall ? 0.5 : 0.75) * vh;
+  const at = tall ? 0.7 : 0.55,
+    span = (tall ? 0.7 : 0.95) * vh;
   let v = 0;
   for (let i = 1; i < tops.length; i++) v += cl((scrollY + vh * at - tops[i][0]) / span + 0.5);
   return v;
 }
+let onLight = null;
 function paint() {
   p = progress();
-  if (st === "fail" && scrollY > vh * 0.14) fix(true);
-  const off = scrollY > 24;
-  bd.toggle("off", off);
-  $("#tx").style.opacity = tall ? 1 - cl(scrollY / (vh * 0.3)) : "";
-  if (tall && scene) {
-    const last = secs.length - 1,
-      a = $("#tx").offsetTop,
-      z = $("#ct > div").offsetTop - tops[last][0],
-      w = p < 1 ? a + (vh * 0.54 - a) * p : p > last - 1 ? z : vh * 0.54;
-    t0 = t0 == null ? w : t0 + (w - t0) * (p < 1 ? 0.2 : 1);
-    scene.area(64 / vh, (t0 - 10) / vh);
-  }
+  if (st === "fail" && scrollY > vh * 0.3) fix(true);
   scene && scene.setProgress(p);
-  if (pointer && !drag) {
-    look(pointer);
-    pointer = null;
-  }
-  theme();
+  const top = secs.findIndex((s, i) => tops[i] && scrollY + 40 < tops[i][0] + tops[i][1]),
+    light = top >= 0 && secs[top].classList.contains("solid"),
+    k = light + "" + top;
+  if (k === onLight) return;
+  onLight = k;
+  bd.toggle("paper", light);
+  bd.toggle("last", top === secs.length - 1);
+  const id = secs[top] && secs[top].id;
+  $$("#map a").forEach((a) => a.toggleAttribute("aria-current", a.hash === "#" + id));
 }
 let shown = true;
 function loop(ms) {
@@ -432,15 +377,19 @@ function loop(ms) {
     return scrollY >= tops[n][0] && scrollY + vh <= tops[n][0] + tops[n][1] + next;
   });
   /* leve ou lento demais: desenha menos vezes, para a pagina nunca travar */
-  if (!scene || covered || !shown || (ms - last3d < (lite ? 400 : scene.tired ? 90 : 0) && !drag)) return;
+  if (!scene || covered || !shown || (ms - last3d < (scene.tired ? 90 : 0))) return;
   last3d = ms;
-  scene.render(red ? 8 : ms / 1000);
+  scene.render(ms / 1000);
 }
 addEventListener("visibilitychange", () => (shown = !document.hidden));
 addEventListener("resize", measure);
 addEventListener(
   "pointermove",
-  (e) => scene && scene.pointer((e.clientX / vw) * 2 - 1, (e.clientY / vh) * 2 - 1),
+  (e) => {
+    if (!scene) return;
+    scene.moved = true;
+    scene.pointer((e.clientX / vw) * 2 - 1, (e.clientY / vh) * 2 - 1);
+  },
   { passive: true },
 );
 /* sem placa de video (maquina virtual, acesso remoto): 3D mais leve e com poucos quadros */
@@ -450,27 +399,33 @@ const probe = document.createElement("canvas").getContext("webgl2", { failIfMajo
   lite = soft && !new URLSearchParams(location.search).has("3d");
 probe?.getExtension("WEBGL_lose_context")?.loseContext();
 let last3d = -1e9;
-try {
-  scene = createScene(cv, { reduced: red, small, lite });
-} catch (e) {
-  bd.add("no3d");
-}
-if (scene) scene.cables.onPlug = (c) => c.i === 9 && won && won();
+if (lite || !("DecompressionStream" in window)) bd.add("no3d", "still");
+else
+  try {
+    scene = createScene(cv, { reduced: red, small, fixed: soft });
+  } catch (e) {
+    bd.add("no3d", "still");
+  }
 text(L);
 paint();
-document.fonts &&
-  document.fonts.ready.then(() => {
-    scene && scene.refont();
-    measure();
-  });
+const intro = scene && !location.hash;
+if (scene) {
+  scene.onBay = () => sound.clunk(0.35);
+  Promise.all([scene.ready, document.fonts ? document.fonts.load('800 40px "Archivo Variable"').catch(() => {}) : 0])
+    .then(() => {
+      scene.refont();
+      measure();
+      if (intro && scrollY < 40) fail();
+      else scene.now1();
+      signs({ now: true });
+      bd.add("ready");
+      requestAnimationFrame(loop);
+    })
+    .catch(() => {
+      scene = null;
+      bd.add("no3d", "still");
+      bd.remove("fail");
+      requestAnimationFrame(loop);
+    });
+} else requestAnimationFrame(loop);
 new ResizeObserver(measure).observe(document.body);
-const intro = scene && !red && !lite && scrollY < 40 && !location.hash;
-requestAnimationFrame((ms) => {
-  scene && scene.render(ms / 1000);
-  bd.add("ready");
-  if (intro)
-    setTimeout(() => {
-      if (scrollY < vh * 0.14) fail();
-    }, 1100);
-  loop(ms);
-});

@@ -51,7 +51,8 @@ export const T = {
     skip: "Pular para o conteúdo",
     role: "Infraestrutura, acessos e segurança de TI",
     lead: "Cuido dos acessos, da rede e da segurança dos computadores. Antes, fui o único responsável pela TI de uma indústria.",
-    hint: "O rack funciona. Puxe um cabo, gire um botão ou aperte o power.",
+    hint: "O mouse é a sua lanterna.",
+    hint2: "Arraste o dedo de lado: ele é a lanterna.",
     dn_h: "Caiu\ntudo.",
     dn_p: "E agora, quem resolve?",
     dn_b: "Chamar o Luigi",
@@ -169,8 +170,8 @@ export const T = {
       ],
       [
         "Este portfólio",
-        "O rack em 3D foi montado em código, sem modelo pronto. Funciona no celular, em quatro idiomas e com as animações desligadas.",
-        "Three.js, JavaScript, CSS",
+        "O corredor foi modelado e iluminado no Blender e roda ao vivo no navegador. Funciona no celular, em quatro idiomas e com as animações desligadas.",
+        "Three.js, Blender, JavaScript, CSS",
         "https://github.com/LuigiBertoldi/luigibertoldi.github.io",
         null,
         [
@@ -286,41 +287,29 @@ export const T = {
     ct_p: "Procuro vagas de nível pleno em infraestrutura, gestão de acessos, nuvem, segurança e suporte N2. Moro em Blumenau e aceito trabalho remoto, híbrido ou presencial.",
     who: "Analista de infraestrutura na Paytrack, em Blumenau",
     mail: "E-mail",
-    light: "Luz da sala",
-    tip: {
-      cable: "Puxe o cabo",
-      light: "Gire: luz da sala",
-      spin: "Gire: vira o rack",
-      body: "Arraste para virar",
-      power: "Desliga tudo",
-      drive: "Abre a baia",
-      lamp: "Liga e desliga",
-      screen: "Derruba um ponto",
-      arm: "Cutuque"
-    },
+    light: "Apagar a luz e usar a lanterna",
     run: {
       sup: [
         "Derrubar o link principal",
-        "O cabo laranja sai da porta. Religue antes da reserva.",
-        "Sem internet há {} s. Leve o cabo laranja até a porta marcada.",
-        "Você religou em {} s. A reserva entraria em cerca de 10 s.",
-        "A reserva entrou sozinha em 10 s."
+        "A luz laranja nos cabos do teto é o link principal.",
+        "Sem internet há {} s. O link azul ainda não assumiu.",
+        "A reserva assumiu em {} s. Agora a luz corre nos cabos azuis."
       ],
       acc: [
         "Desligar um usuário",
-        "Cada cabo é um acesso da pessoa.",
+        "A porta está aberta para uma pessoa inventada.",
         "Cortando os acessos…",
-        "Nenhum acesso sobrou. Pronto para o próximo."
+        "A porta fechou e a conferência não achou acesso nenhum."
       ],
       hom: [
         "Avaliar o software",
-        "Cada lâmpada é um item da matriz de risco.",
+        "Um rack tem 42 posições. A matriz de risco, 42 itens.",
         "Item {} de 42",
-        "Reprovado. As duas lâmpadas vermelhas são o login único e o MFA."
+        "Reprovado. As duas posições vermelhas são o login único e o MFA."
       ],
       noc: [
         "Derrubar um ponto de acesso",
-        "O ponto que cair fica vermelho na tela do rack.",
+        "O mapa é inventado. Escolha derrubar e veja o alerta.",
         "Um ponto parou de responder…",
         "Alerta na tela do time. O ponto já voltou."
       ]
@@ -358,7 +347,42 @@ export const T = {
         "Idiomas",
         "Português, italiano, inglês e espanhol"
       ]
-    ]
+    ],
+    sound: "Som",
+    map: "Corredor",
+    pn: {
+      up: [
+        "LUIGI",
+        "BERTOLDI"
+      ],
+      sup: [
+        "LINK PRINCIPAL",
+        "NO AR"
+      ],
+      off: "SEM INTERNET",
+      sup2: [
+        "RESERVA ASSUMIU",
+        "{} S"
+      ],
+      acc: [
+        "ANA EXEMPLO",
+        "ACESSO LIBERADO"
+      ],
+      acc2: [
+        "ANA EXEMPLO",
+        "ACESSO ENCERRADO"
+      ],
+      end: [
+        "VAMOS",
+        "CONVERSAR"
+      ],
+      wall: [
+        "NOC",
+        "Tudo no ar",
+        "1 ponto fora do ar",
+        "Ponto"
+      ]
+    }
   },
   en: {
     flow: [
@@ -411,7 +435,8 @@ export const T = {
     skip: "Skip to content",
     role: "IT infrastructure, access and security",
     lead: "I look after access, the network and computer security. Before that, I was the only person running IT at a manufacturer.",
-    hint: "The rack works. Pull a cable, turn a knob or press power.",
+    hint: "Your mouse is the torch.",
+    hint2: "Drag your finger sideways: it’s the torch.",
     dn_h: "It’s all\ndown.",
     dn_p: "So, who do you call?",
     dn_b: "Call Luigi",
@@ -529,8 +554,8 @@ export const T = {
       ],
       [
         "This portfolio",
-        "The 3D rack was built in code, with no ready-made model. It works on phones, in four languages and with animations turned off.",
-        "Three.js, JavaScript, CSS",
+        "The corridor was modelled and lit in Blender and runs live in the browser. It works on phones, in four languages and with animations turned off.",
+        "Three.js, Blender, JavaScript, CSS",
         "https://github.com/LuigiBertoldi/luigibertoldi.github.io",
         null,
         [
@@ -646,43 +671,31 @@ export const T = {
     ct_p: "I’m looking for mid-level roles in infrastructure, access management, cloud, security and tier 2 support. I live in Blumenau, Brazil, and am open to remote, hybrid or on-site work.",
     who: "Infrastructure analyst at Paytrack, in Blumenau, Brazil",
     mail: "Email",
-    light: "Room light",
-    tip: {
-      cable: "Pull the cable",
-      light: "Turn: room light",
-      spin: "Turn: spins the rack",
-      body: "Drag to turn",
-      power: "Shuts it all down",
-      drive: "Opens the bay",
-      lamp: "On and off",
-      screen: "Takes a point down",
-      arm: "Give it a poke"
-    },
+    light: "Turn the lights off and use the torch",
     run: {
       sup: [
-        "Take the main link down",
-        "The orange cable comes out. Plug it back before the backup kicks in.",
-        "No internet for {} s. Bring the orange cable to the marked port.",
-        "You reconnected in {} s. The backup would take about 10 s.",
-        "The backup took over by itself in 10 s."
+        "Cut the main link",
+        "The orange light in the overhead cables is the main link.",
+        "No internet for {} s. The blue link has not taken over yet.",
+        "The backup took over in {} s. The light now runs through the blue cables."
       ],
       acc: [
         "Offboard a user",
-        "Each cable is one of the person’s accesses.",
-        "Cutting access…",
-        "No access left. Ready for the next one."
+        "The door is open for a made-up person.",
+        "Removing access…",
+        "The door closed and the final check found no access left."
       ],
       hom: [
         "Assess the software",
-        "Each lamp is an item in the risk matrix.",
+        "A rack has 42 units. The risk matrix has 42 items.",
         "Item {} of 42",
-        "Rejected. The two red lamps are single sign-on and MFA."
+        "Rejected. The two red units are single sign-on and MFA."
       ],
       noc: [
         "Take an access point down",
-        "The point that fails turns red on the rack’s screen.",
-        "One access point stopped responding…",
-        "Alert on the team’s screen. The point is already back."
+        "The map is made up. Take one down and watch the alert.",
+        "An access point stopped responding…",
+        "Alert on the team’s screen. The point is back."
       ]
     },
     w: {
@@ -718,7 +731,42 @@ export const T = {
         "Languages",
         "Portuguese, Italian, English and Spanish"
       ]
-    ]
+    ],
+    sound: "Sound",
+    map: "Corridor",
+    pn: {
+      up: [
+        "LUIGI",
+        "BERTOLDI"
+      ],
+      sup: [
+        "MAIN LINK",
+        "ONLINE"
+      ],
+      off: "NO INTERNET",
+      sup2: [
+        "BACKUP TOOK OVER",
+        "{} S"
+      ],
+      acc: [
+        "ANA SAMPLE",
+        "ACCESS GRANTED"
+      ],
+      acc2: [
+        "ANA SAMPLE",
+        "ACCESS REVOKED"
+      ],
+      end: [
+        "LET’S",
+        "TALK"
+      ],
+      wall: [
+        "NOC",
+        "All online",
+        "1 access point down",
+        "Point"
+      ]
+    }
   },
   es: {
     flow: [
@@ -771,7 +819,8 @@ export const T = {
     skip: "Saltar al contenido",
     role: "Infraestructura, accesos y seguridad de TI",
     lead: "Me ocupo de los accesos, la red y la seguridad de los equipos. Antes fui el único responsable de TI en una industria.",
-    hint: "El rack funciona. Tira de un cable, gira una perilla o pulsa el botón de encendido.",
+    hint: "El ratón es tu linterna.",
+    hint2: "Arrastra el dedo de lado: es la linterna.",
     dn_h: "Se cayó\ntodo.",
     dn_p: "¿Y ahora quién lo arregla?",
     dn_b: "Llamar a Luigi",
@@ -889,8 +938,8 @@ export const T = {
       ],
       [
         "Este portafolio",
-        "El rack 3D está hecho con código, sin modelo prefabricado. Funciona en el móvil, en cuatro idiomas y con las animaciones apagadas.",
-        "Three.js, JavaScript, CSS",
+        "El pasillo se modeló e iluminó en Blender y funciona en vivo en el navegador. Va en el móvil, en cuatro idiomas y con las animaciones apagadas.",
+        "Three.js, Blender, JavaScript, CSS",
         "https://github.com/LuigiBertoldi/luigibertoldi.github.io",
         null,
         [
@@ -1006,41 +1055,29 @@ export const T = {
     ct_p: "Busco puestos de nivel intermedio en infraestructura, gestión de accesos, nube, seguridad y soporte N2. Vivo en Blumenau, Brasil, y acepto trabajo remoto, híbrido o presencial.",
     who: "Analista de infraestructura en Paytrack, en Blumenau, Brasil",
     mail: "Correo",
-    light: "Luz de la sala",
-    tip: {
-      cable: "Tira del cable",
-      light: "Gira: luz de la sala",
-      spin: "Gira: mueve el rack",
-      body: "Arrastra para girar",
-      power: "Apaga todo",
-      drive: "Abre la bahía",
-      lamp: "Enciende y apaga",
-      screen: "Tumba un punto",
-      arm: "Tócalo"
-    },
+    light: "Apagar la luz y usar la linterna",
     run: {
       sup: [
-        "Tumbar el enlace principal",
-        "El cable naranja sale del puerto. Conéctalo antes que el respaldo.",
-        "Sin internet hace {} s. Lleva el cable naranja al puerto marcado.",
-        "Lo conectaste en {} s. El respaldo tardaría unos 10 s.",
-        "El respaldo entró solo en 10 s."
+        "Cortar el enlace principal",
+        "La luz naranja en los cables del techo es el enlace principal.",
+        "Sin internet desde hace {} s. El enlace azul aún no entró.",
+        "La reserva entró en {} s. Ahora la luz corre por los cables azules."
       ],
       acc: [
         "Dar de baja a un usuario",
-        "Cada cable es un acceso de la persona.",
-        "Cortando los accesos…",
-        "No quedó ningún acceso. Listo para el próximo."
+        "La puerta está abierta para una persona inventada.",
+        "Quitando los accesos…",
+        "La puerta se cerró y la revisión no encontró ningún acceso."
       ],
       hom: [
         "Evaluar el software",
-        "Cada lámpara es un punto de la matriz de riesgo.",
+        "Un rack tiene 42 posiciones. La matriz de riesgo, 42 puntos.",
         "Punto {} de 42",
-        "Rechazado. Las dos lámparas rojas son el inicio de sesión único y el MFA."
+        "Rechazado. Las dos posiciones rojas son el inicio de sesión único y el MFA."
       ],
       noc: [
-        "Tumbar un punto de acceso",
-        "El punto que caiga se pone rojo en la pantalla del rack.",
+        "Tirar un punto de acceso",
+        "El mapa es inventado. Tira uno y mira la alerta.",
         "Un punto dejó de responder…",
         "Alerta en la pantalla del equipo. El punto ya volvió."
       ]
@@ -1078,7 +1115,41 @@ export const T = {
         "Idiomas",
         "Portugués, italiano, inglés y español"
       ]
-    ]
+    ],
+    sound: "Sonido",
+    map: "Pasillo",
+    pn: {
+      up: [
+        "LUIGI",
+        "BERTOLDI"
+      ],
+      sup: [
+        "ENLACE PRINCIPAL",
+        "EN LÍNEA"
+      ],
+      off: "SIN INTERNET",
+      sup2: [
+        "ENTRÓ LA RESERVA",
+        "{} S"
+      ],
+      acc: [
+        "ANA EJEMPLO",
+        "ACCESO PERMITIDO"
+      ],
+      acc2: [
+        "ANA EJEMPLO",
+        "ACCESO CERRADO"
+      ],
+      end: [
+        "¿HABLAMOS?"
+      ],
+      wall: [
+        "NOC",
+        "Todo en línea",
+        "1 punto caído",
+        "Punto"
+      ]
+    }
   },
   it: {
     flow: [
@@ -1131,7 +1202,8 @@ export const T = {
     skip: "Vai al contenuto",
     role: "Infrastruttura, accessi e sicurezza IT",
     lead: "Mi occupo degli accessi, della rete e della sicurezza dei computer. Prima ero l’unico responsabile dell’IT in un’azienda industriale.",
-    hint: "Il rack funziona. Tira un cavo, gira una manopola o premi il tasto di accensione.",
+    hint: "Il mouse è la tua torcia.",
+    hint2: "Trascina il dito di lato: è la torcia.",
     dn_h: "È caduto\ntutto.",
     dn_p: "E adesso, chi lo risolve?",
     dn_b: "Chiama Luigi",
@@ -1249,8 +1321,8 @@ export const T = {
       ],
       [
         "Questo portfolio",
-        "Il rack 3D è costruito in codice, senza modelli pronti. Funziona su telefono, in quattro lingue e con le animazioni spente.",
-        "Three.js, JavaScript, CSS",
+        "Il corridoio è stato modellato e illuminato in Blender e gira dal vivo nel browser. Funziona sul telefono, in quattro lingue e con le animazioni disattivate.",
+        "Three.js, Blender, JavaScript, CSS",
         "https://github.com/LuigiBertoldi/luigibertoldi.github.io",
         null,
         [
@@ -1366,43 +1438,31 @@ export const T = {
     ct_p: "Cerco ruoli di livello intermedio in infrastruttura, gestione degli accessi, cloud, sicurezza e supporto di secondo livello. Vivo a Blumenau, in Brasile, e accetto lavoro da remoto, ibrido o in sede.",
     who: "Analista di infrastruttura in Paytrack, a Blumenau, in Brasile",
     mail: "Email",
-    light: "Luce della stanza",
-    tip: {
-      cable: "Tira il cavo",
-      light: "Gira: luce della stanza",
-      spin: "Gira: ruota il rack",
-      body: "Trascina per ruotare",
-      power: "Spegne tutto",
-      drive: "Apre il cassetto",
-      lamp: "Accende e spegne",
-      screen: "Spegne un punto",
-      arm: "Toccalo"
-    },
+    light: "Spegni la luce e usa la torcia",
     run: {
       sup: [
         "Stacca la linea principale",
-        "Il cavo arancione esce dalla porta. Ricollegalo prima della riserva.",
-        "Senza internet da {} s. Porta il cavo arancione alla porta segnata.",
-        "Hai ricollegato in {} s. La riserva ci metterebbe circa 10 s.",
-        "La riserva è entrata da sola in 10 s."
+        "La luce arancione nei cavi in alto è la linea principale.",
+        "Senza internet da {} s. La linea blu non è ancora entrata.",
+        "La riserva è entrata in {} s. Ora la luce corre nei cavi blu."
       ],
       acc: [
         "Disattiva un utente",
-        "Ogni cavo è un accesso della persona.",
-        "Sto togliendo gli accessi…",
-        "Nessun accesso rimasto. Pronto per il prossimo."
+        "La porta è aperta per una persona inventata.",
+        "Rimozione degli accessi…",
+        "La porta si è chiusa e il controllo non ha trovato nessun accesso."
       ],
       hom: [
         "Valuta il software",
-        "Ogni lampada è una voce della matrice di rischio.",
+        "Un rack ha 42 posizioni. La matrice di rischio, 42 voci.",
         "Voce {} di 42",
-        "Bocciato. Le due lampade rosse sono l’accesso unico e l’MFA."
+        "Respinto. Le due posizioni rosse sono l’accesso unico e la MFA."
       ],
       noc: [
-        "Spegni un access point",
-        "Il punto che cade diventa rosso sullo schermo del rack.",
+        "Stacca un punto di accesso",
+        "La mappa è inventata. Staccane uno e guarda l’avviso.",
         "Un punto non risponde più…",
-        "Allarme sullo schermo del team. Il punto è già tornato."
+        "Avviso sullo schermo del team. Il punto è già tornato."
       ]
     },
     w: {
@@ -1438,6 +1498,40 @@ export const T = {
         "Lingue",
         "Portoghese, italiano, inglese e spagnolo"
       ]
-    ]
+    ],
+    sound: "Suono",
+    map: "Corridoio",
+    pn: {
+      up: [
+        "LUIGI",
+        "BERTOLDI"
+      ],
+      sup: [
+        "LINEA PRINCIPALE",
+        "ATTIVA"
+      ],
+      off: "SENZA INTERNET",
+      sup2: [
+        "RISERVA ATTIVA",
+        "{} S"
+      ],
+      acc: [
+        "ANA ESEMPIO",
+        "ACCESSO CONSENTITO"
+      ],
+      acc2: [
+        "ANA ESEMPIO",
+        "ACCESSO CHIUSO"
+      ],
+      end: [
+        "PARLIAMONE"
+      ],
+      wall: [
+        "NOC",
+        "Tutto attivo",
+        "1 punto non attivo",
+        "Punto"
+      ]
+    }
   }
 };
