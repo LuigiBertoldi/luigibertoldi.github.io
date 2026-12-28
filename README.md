@@ -4,7 +4,7 @@
 
 Sou analista de infraestrutura em Blumenau (SC) e trabalho com gestão de acessos, segurança, monitoramento e automação. Este site mostra quatro casos reais do meu trabalho.
 
-![Corredor de um data center às escuras, com um letreiro de LED vermelho escrito "Caiu tudo."](og.jpg)
+![Corredor de um data center às escuras, com um letreiro de LED vermelho escrito "Caiu tudo."](capa.jpg)
 
 ## Como funciona
 

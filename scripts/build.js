@@ -39,7 +39,7 @@ const person = {
   name: "Luigi Bertoldi",
   jobTitle: T.pt.jobs[0][0],
   url: "https://luigibertoldi.com.br/",
-  image: "https://luigibertoldi.com.br/og.jpg",
+  image: "https://luigibertoldi.com.br/capa.jpg",
   worksFor: { "@type": "Organization", name: "Paytrack" },
   address: { "@type": "PostalAddress", addressLocality: "Blumenau", addressRegion: "SC", addressCountry: "BR" },
   knowsLanguage: ["pt", "it", "en", "es"],
