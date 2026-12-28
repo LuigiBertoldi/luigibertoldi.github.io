@@ -48,10 +48,7 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
   const rim = new THREE.DirectionalLight(0xffffff, 1.3);
   rim.position.set(9, 6, -5);
   S.add(rim);
-  /* luz que sai da tela e dos leds quando a sala apaga */
-  const lamp = new THREE.PointLight(0x5f8bff, 0, 9, 1.6),
-    warm = new THREE.PointLight(0x3dffa0, 0, 6, 1.8);
-  S.add(lamp, warm);
+  S.environmentIntensity = 0.62;
 
   const mat = mats(C, small);
   const mesh = (g, m, x = 0, y = 0, z = 0, p) => {
@@ -552,7 +549,7 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, 0.075, 8), mat[w], 0, -0.12, 0, trunk);
   });
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.26 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.22 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -0.12;
   floor.receiveShadow = true;
@@ -676,16 +673,14 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
   /* quadros da camera: alvo y, meia largura, meia altura, azimute, elevacao, modulo, explosao */
   const K = [
     { y: 5.0, x: -0.1, hw: 3.3, hh: 5.5, az: -0.42, el: 0.13 },
-    { y: 6.5, x: 0.15, hw: 3.15, hh: 1.35, az: -0.3, el: 0.12, m: "net" },
-    { y: 3.1, x: -0.1, hw: 3.15, hh: 1.35, az: 0.3, el: 0.13, m: "hom" },
-    { y: 1.55, x: 0.15, hw: 3.15, hh: 1.45, az: -0.3, el: 0.2, m: "ups" },
-    { y: 5.0, x: -0.1, hw: 3.15, hh: 1.55, az: 0.27, el: 0.1, m: "noc" },
-    { y: 9.0, x: -0.6, z: 0.3, hw: 2.0, hh: 2.2, az: -0.55, el: 0.05, arm: 1 },
-    { y: 5.95, x: -0.1, hw: 3.9, hh: 6.75, az: -0.6, el: 0.17, ex: 1 },
-    { y: 5.0, hw: 3.3, hh: 5.5, az: 0.45, el: 0.13 },
-    { y: 4.55, x: 0.1, hw: 2.95, hh: 3.75, az: -0.36, el: 0.06, nt: 1 },
-    { y: 5.0, hw: 3.3, hh: 5.5, az: 0.45, el: 0.13 },
-    { y: 5.0, hw: 3.3, hh: 5.5, az: 0.45, el: 0.13 },
+    { y: 1.75, x: 0.15, hw: 3.15, hh: 1.9, az: -0.3, el: 0.2, m: "ups" },
+    { y: 6.4, x: 0.15, hw: 3.15, hh: 1.8, az: -0.36, el: 0.12, m: "net" },
+    { y: 3.1, x: -0.1, hw: 3.15, hh: 1.8, az: 0.3, el: 0.13, m: "hom" },
+    { y: 5.0, x: -0.1, hw: 3.15, hh: 1.8, az: 0.27, el: 0.1, m: "noc" },
+    { y: 5.0, x: -0.1, hw: 3.3, hh: 5.5, az: 0.4, el: 0.12 },
+    { y: 5.0, x: -0.1, hw: 3.3, hh: 5.5, az: 0.4, el: 0.12 },
+    { y: 5.0, x: -0.1, hw: 3.3, hh: 5.5, az: 0.4, el: 0.12 },
+    { y: 5.0, x: -0.1, hw: 3.3, hh: 5.5, az: 0.4, el: 0.12 },
     { y: 5.0, x: -0.1, hw: 3.3, hh: 5.5, az: 0.4, el: 0.12 },
   ];
   const kv = (k, n) => K[k][n] || 0;
@@ -723,9 +718,9 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
       off = 0;
       blinkAt = -99;
     },
-    blink(ok) {
+    blink() {
       blinkAt = t;
-      blinkFor = ok ? 1.1 : 2.6;
+      blinkFor = 1.1;
     },
     unplug(v) {
       off = v ? 1 : 0;
@@ -793,15 +788,6 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
         tz + Math.cos(az) * Math.cos(elv) * dist,
       );
       cam.lookAt(tx, ty, tz);
-      const nt = g("nt");
-      key.intensity = lerp(2.1, 0.05, nt);
-      rim.intensity = lerp(1.3, 0.55, nt);
-      S.environmentIntensity = lerp(0.62, 0.075, nt);
-      lamp.intensity = nt * 16;
-      lamp.position.set(-0.35, 5.4, F + 2.1);
-      warm.intensity = nt * 7;
-      warm.position.set(0, 3.2, F + 1.5);
-      floor.material.opacity = lerp(0.3, 0, nt);
       cam.setViewOffset(vw, vh, (0.5 - cx) * vw, (0.5 - cy) * vh, vw, vh);
       /* explosao */
       const bt = t - burst,
@@ -870,7 +856,7 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
       /* vida */ offS += (off - offS) * 0.14;
       loom.position.set(0, -offS * 0.28, offS * 0.75);
       loom.rotation.x = offS * 0.35;
-      setLit(out ? 0 : p < 0.9 ? (dead > 0.3 ? 0 : clamp((rt - 0.9) / 1.1) * 42) : clamp((p - 1.4) / 0.5) * 42);
+      setLit(out ? 0 : p < 0.9 ? (dead > 0.3 ? 0 : clamp((rt - 0.9) / 1.1) * 42) : p < 2.15 ? 42 : clamp((p - 2.4) / 0.5) * 42);
       drives.forEach((d, n) => {
         const c = (t * 1.4 - n * 0.42) % 3.4;
         d.position.z = fz - 0.02 + (c > 0 && c < 1 ? Math.sin(c * Math.PI) * 0.3 : 0);
@@ -894,13 +880,12 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
         drawNoc(t);
         lastDraw = t;
       }
-      const al = 1 - clamp(Math.abs(p - 5) / 0.8),
-        idle = Math.sin(t * 0.7) * 0.12;
-      yaw.rotation.y += (ptS.x * 1.0 - 0.35 + al * -0.1 + Math.sin(t * 0.45) * 0.22 - yaw.rotation.y) * 0.08;
+      const idle = Math.sin(t * 0.7) * 0.12;
+      yaw.rotation.y += (ptS.x * 1.0 - 0.35 + Math.sin(t * 0.45) * 0.22 - yaw.rotation.y) * 0.08;
       sh.rotation.x = -0.42 + idle * 0.35 + pop * -0.4;
       el.rotation.x = 1.28 - ptS.y * 0.16 + idle * 0.5 + pop * 0.9;
       wr.rotation.x = -0.78 + ptS.y * 0.35 - idle * 0.6 + dead * 0.7;
-      iris.material.emissiveIntensity = (0.8 + g("nt") * 1.6) * (1 - dead);
+      iris.material.emissiveIntensity = 0.8 * (1 - dead);
       head.rotation.z = Math.sin(t * 0.9) * 0.13;
       const bl = t % 4.3;
       iris.scale.y = bl < 0.14 ? 0.12 : 1;

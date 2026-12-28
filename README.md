@@ -8,7 +8,7 @@ Sou analista de infraestrutura em Blumenau (SC) e trabalho com gestão de acesso
 
 ## Como funciona
 
-O site abre com uma queda: o rack explode e a página pergunta quem resolve. Ao chamar, tudo volta para o lugar. Cada caso puxa uma gaveta do rack, e o detalhe só aparece para quem pede.
+O site abre com uma queda: o rack explode e a página pergunta quem resolve. Ao chamar, tudo volta para o lugar. Cada caso puxa uma gaveta do rack enquanto o texto corre ao lado.
 
 ## Decisões
 
@@ -23,7 +23,7 @@ O site abre com uma queda: o rack explode e a página pergunta quem resolve. Ao 
 | O 3D para de desenhar quando está coberto | Economiza bateria no celular |
 | A resolução do 3D baixa sozinha em aparelho lento | O site continua fluido em vez de travar |
 | Materiais, reflexos e telas desenhados em código | Nenhuma imagem pesada para baixar |
-| Uma sala escura com três situações para decidir | Mostra o raciocínio, não só a lista de ferramentas |
+| Uma cor de fundo e o texto do caso inteiro na página | Quem recruta lê sem abrir janela nem clicar |
 | Simulações com dados inventados | Nenhuma informação das empresas é exposta |
 
 ## Rodar
@@ -40,9 +40,10 @@ O resultado é o `index.html` na raiz. Os currículos em PDF saem dos mesmos tex
 ```
 src/scene.js    cena 3D: rack, gavetas, braço, explosão e câmera
 src/look.js     materiais, luz de estúdio e texturas
-src/main.js     rolagem, cores, idiomas e janelas dos casos
+src/main.js     rolagem, idiomas e montagem dos textos
 src/texts.js    textos em português, inglês, espanhol e italiano
-src/page.html   estrutura e estilos
+src/page.html   estrutura
+src/style.css   estilos
 src/fig/        telas reais dos projetos
 scripts/build.js  junta tudo em um arquivo
 scripts/cv.js     gera os currículos em PDF nos quatro idiomas

@@ -38,16 +38,18 @@ const person = {
 const fill = (html) =>
   html
     .replace(/data-t="(\w+)"([^>]*)><\/(\w+)/g, (m, k, rest, tag) => `data-t="${k}"${rest}>${T.pt[k] ?? ""}</${tag}`)
-    .replace(/data-c="(\d)">([\s\S]*?)<\/section>/g, (m, n, body) => {
+    .replace(/data-c="(\d)"([\s\S]*?)<\/section>/g, (m, n, body) => {
       const c = T.pt.cases[n];
-      return `data-c="${n}">${body
+      return `data-c="${n}"${body
         .replace("<h2></h2>", `<h2>${c[0]}</h2>`)
-        .replace('<p class="t"></p>', `<p class="t">${c[1]}</p>`)
+        .replace('<p class="p1"></p>', `<p class="p1">${c[1]} ${c[2]}</p>`)
+        .replace('<p class="p2"></p>', `<p class="p2">${c[3]}</p>`)
         .replace('<p class="res2"></p>', `<p class="res2">${c[4]}</p>`)}</section>`;
     });
 
 const html = fill(readFileSync("src/page.html", "utf8"))
   .replace("__LD__", () => JSON.stringify(person))
+  .replace("__CSS__", () => readFileSync("src/style.css", "utf8"))
   .replace("__FONT__", () => `data:font/woff2;base64,${base64(font)}`)
   .replace("__PHOTO__", () => `data:image/${type};base64,${base64(`src/${photo}`)}`)
   .replace("__JS__", () => script);

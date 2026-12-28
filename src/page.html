@@ -21,1035 +21,20 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Rack em 3D desmontado sobre fundo vermelho, com o texto Caiu tudo." />
-    <meta name="theme-color" content="#1d4dff" />
+    <meta name="theme-color" content="#e6e9eb" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4dff'/%3E%3Cpath d='M8 7v18h7M17 7h4a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 1 0 9h-4z' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d42a0c'/%3E%3Cpath d='M8 7v18h7M17 7h4a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 1 0 9h-4z' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3C/svg%3E"
     />
     <script type="application/ld+json">
       __LD__
     </script>
     <style>
-      @font-face {
-        font-family: "Archivo Variable";
-        src: url(__FONT__) format("woff2");
-        font-weight: 100 900;
-        font-stretch: 62% 125%;
-        font-display: swap;
-      }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      :root {
-        --ink: #101214;
-        --paper: #fff;
-        --pad: clamp(20px, 5vw, 84px);
-      }
-      html {
-        -webkit-text-size-adjust: 100%;
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family: "Archivo Variable", system-ui, sans-serif;
-        font-size: 18px;
-        line-height: 1.5;
-        color: var(--ink);
-        background: #1d4dff;
-        overflow-x: hidden;
-      }
-      a {
-        color: inherit;
-      }
-      button {
-        font: inherit;
-        color: inherit;
-        cursor: pointer;
-      }
-      :focus-visible {
-        outline: 3px solid currentColor;
-        outline-offset: 4px;
-      }
-      .skip {
-        position: fixed;
-        left: 12px;
-        top: -80px;
-        z-index: 20;
-        background: #fff;
-        color: #101214;
-        padding: 12px 16px;
-      }
-      .skip:focus {
-        top: 12px;
-      }
-      #stage {
-        position: fixed;
-        inset: 0;
-        height: 100lvh;
-        z-index: 0;
-        background: #1d4dff;
-      }
-      #c {
-        position: relative;
-        z-index: 1;
-        width: 100%;
-        height: 100%;
-        display: block;
-        opacity: 0;
-        transition: opacity 0.35s;
-      }
-      .ready #c {
-        opacity: 1;
-      }
-      #flood {
-        position: absolute;
-        inset: 0;
-        background: #d42a0c;
-        clip-path: circle(0 at var(--fx, 72%) var(--fy, 50%));
-        transition: clip-path 0.8s cubic-bezier(0.6, 0, 0.2, 1);
-      }
-      .fail #flood {
-        clip-path: circle(150% at var(--fx, 72%) var(--fy, 50%));
-        transition-duration: 0.28s;
-        transition-timing-function: cubic-bezier(0.1, 0.8, 0.2, 1);
-      }
-      #big,
-      #sp {
-        white-space: pre;
-        font-weight: 900;
-        font-stretch: 118%;
-        letter-spacing: -0.045em;
-        line-height: 0.84;
-        color: #fff;
-      }
-      #big {
-        position: absolute;
-        left: 0;
-        top: 0;
-        opacity: 0;
-        transform-origin: 0 100%;
-      }
-      .fail #big {
-        opacity: 1;
-        animation: slam 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
-      }
-      #sp {
-        color: transparent;
-        width: max-content;
-        max-width: none !important;
-      }
-      @keyframes slam {
-        from {
-          transform: scale(1.5);
-          opacity: 0;
-        }
-      }
-      @keyframes rise {
-        from {
-          transform: translateY(28px);
-          opacity: 0;
-        }
-      }
-      #dn,
-      .fail #up,
-      .pre #up {
-        display: none;
-      }
-      .fail #dn {
-        display: block;
-      }
-      #dn,
-      #hero0 {
-        max-width: none !important;
-      }
-      #dn > .t {
-        font-weight: 600;
-        font-size: clamp(20px, 1.9vw, 30px);
-      }
-      .done #up > * {
-        animation: rise 0.6s 0.55s cubic-bezier(0.1, 0.8, 0.2, 1) backwards;
-      }
-      .done #up > :nth-child(2) {
-        animation-delay: 0.65s;
-      }
-      .done #up > :nth-child(3) {
-        animation-delay: 0.75s;
-      }
-      .done #up > :nth-child(4) {
-        animation-delay: 0.85s;
-      }
-      .lock #up {
-        pointer-events: none;
-      }
-      #h1:focus {
-        outline: 0;
-      }
-      .hint {
-        margin-top: 22px;
-        font-size: 16px;
-        font-weight: 500;
-      }
-      header {
-        position: fixed;
-        z-index: 10;
-        top: 0;
-        left: 0;
-        right: 0;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: calc(10px + env(safe-area-inset-top)) var(--pad) 8px;
-        color: var(--ink);
-        transition: color 0.3s;
-        pointer-events: none;
-      }
-      header > * {
-        pointer-events: auto;
-      }
-      .dk header {
-        color: #fff;
-      }
-      .me {
-        font-weight: 700;
-        text-decoration: none;
-        font-size: 17px;
-        padding: 8px 0;
-      }
-      .lang {
-        display: flex;
-        margin-right: -10px;
-      }
-      .lang button {
-        background: none;
-        border: 0;
-        min-width: 40px;
-        min-height: 44px;
-        font-size: 15px;
-        font-weight: 500;
-      }
-      .lang [aria-pressed="true"] {
-        font-weight: 800;
-        text-decoration: underline;
-        text-underline-offset: 5px;
-        text-decoration-thickness: 2px;
-      }
-      main {
-        position: relative;
-        z-index: 1;
-      }
-      .ch {
-        position: relative;
-        color: var(--ink);
-      }
-      .w {
-        color: #fff;
-      }
-      .pin {
-        height: 190svh;
-        pointer-events: none;
-      }
-      .hero {
-        height: 150svh;
-        pointer-events: auto;
-      }
-      .in {
-        position: sticky;
-        top: 0;
-        height: 100svh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: 80px var(--pad) 48px;
-        will-change: opacity, transform;
-      }
-      .in > * {
-        max-width: min(43vw, 620px);
-      }
-      .in a,
-      .in button {
-        pointer-events: auto;
-      }
-      h1,
-      h2 {
-        font-weight: 800;
-        font-stretch: 112%;
-        letter-spacing: -0.028em;
-        line-height: 1;
-        text-wrap: balance;
-      }
-      h1 {
-        font-size: clamp(46px, 5.4vw, 104px);
-      }
-      h2 {
-        font-size: clamp(33px, 4.1vw, 68px);
-        line-height: 1.03;
-      }
-      .role {
-        font-size: 20px;
-        font-weight: 600;
-        margin-bottom: 18px;
-      }
-      .in p.t {
-        margin-top: 22px;
-        font-size: clamp(17px, 1.35vw, 21px);
-        max-width: min(40vw, 34em);
-      }
-      .tech {
-        margin-top: 18px;
-        font-weight: 700;
-      }
-      .row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 32px;
-      }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        min-height: 52px;
-        padding: 0 24px;
-        border-radius: 8px;
-        border: 2px solid #fff;
-        background: #fff;
-        color: #101214;
-        font-weight: 700;
-        text-decoration: none;
-        transition:
-          transform 0.16s,
-          background 0.16s,
-          color 0.16s;
-      }
-      .btn.o {
-        background: transparent;
-        color: inherit;
-        border-color: currentColor;
-      }
-      .btn.k {
-        background: #101214;
-        border-color: #101214;
-        color: #fff;
-      }
-      @media (hover: hover) {
-        .btn:hover {
-          transform: translateY(-3px);
-        }
-      }
-      .btn:active {
-        transform: translateY(1px);
-      }
-      .ap {
-        margin-top: 26px;
-      }
-      .ap p {
-        margin-top: 12px;
-        font-weight: 600;
-        min-height: 1.5em;
-      }
-      .ap small {
-        display: block;
-        font-size: 15px;
-        margin-top: 2px;
-      }
-      #skills {
-        margin-top: 22px;
-        display: grid;
-        gap: 4px;
-      }
-      .sk {
-        text-align: left;
-        background: transparent;
-        border: 0;
-        border-radius: 8px;
-        padding: 11px 14px;
-        margin-left: -14px;
-        display: grid;
-        transition:
-          background 0.16s,
-          color 0.16s;
-      }
-      .sk b {
-        font-size: clamp(20px, 1.7vw, 26px);
-        font-weight: 750;
-        line-height: 1.2;
-      }
-      .sk span {
-        font-size: 16px;
-      }
-      .sk.on {
-        background: #1d4dff;
-        color: #fff;
-      }
-      ::selection {
-        background: #ffc21a;
-        color: #101214;
-      }
-      #lb h2 {
-        white-space: pre-line;
-      }
-      #lb .in > * {
-        max-width: min(44vw, 640px);
-      }
-      #play {
-        margin-top: 30px;
-        display: grid;
-        align-content: start;
-        min-height: 330px;
-      }
-      #pn {
-        font-size: 16px;
-        color: #aeb8c4;
-      }
-      #pq {
-        margin-top: 6px;
-        font-size: clamp(20px, 1.75vw, 27px);
-        font-weight: 750;
-        line-height: 1.2;
-        letter-spacing: -0.01em;
-        text-wrap: balance;
-      }
-      #pq:focus {
-        outline: 0;
-      }
-      #po {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin-top: 16px;
-      }
-      #po button {
-        min-height: 56px;
-        padding: 10px 16px;
-        text-align: left;
-        font-weight: 700;
-        line-height: 1.2;
-        color: #fff;
-        background: #1a2029;
-        border: 2px solid #4b5766;
-        border-radius: 8px;
-        transition:
-          background 0.16s,
-          border-color 0.16s,
-          transform 0.16s;
-      }
-      @media (hover: hover) {
-        #po button:not([disabled]):hover {
-          border-color: #fff;
-          transform: translateY(-2px);
-        }
-      }
-      #po button[disabled] {
-        cursor: default;
-        color: #aeb8c4;
-      }
-      #po .y {
-        background: #0b6b3a;
-        border-color: #3dffa0;
-        color: #fff !important;
-      }
-      #po .z {
-        background: #8c2410;
-        border-color: #ff8a73;
-        color: #fff !important;
-      }
-      #pr {
-        margin-top: 16px;
-        max-width: 36em;
-      }
-      #pr b {
-        display: block;
-      }
-      #pr p {
-        margin-top: 2px;
-      }
-      #pr > * {
-        animation: rise 0.45s cubic-bezier(0.1, 0.8, 0.2, 1) backwards;
-      }
-      #play .row {
-        margin-top: 18px;
-      }
-      [hidden] {
-        display: none !important;
-      }
-      .sm {
-        margin-top: 14px;
-        font-size: 15px;
-        color: #aeb8c4;
-      }
-      .solid {
-        z-index: 2;
-        padding: clamp(88px, 12vw, 170px) var(--pad);
-      }
-      #ex {
-        background: #15181b;
-        color: #fff;
-      }
-      #jobs {
-        margin-top: clamp(48px, 6vw, 96px);
-        display: grid;
-        gap: clamp(56px, 7vw, 110px);
-      }
-      #pj {
-        background: #fff;
-      }
-      #cl {
-        margin-top: clamp(40px, 6vw, 84px);
-        display: grid;
-        gap: clamp(48px, 6vw, 96px);
-      }
-      #cl article {
-        display: grid;
-        grid-template-columns: 1fr 1.35fr;
-        gap: 18px 6vw;
-        align-items: start;
-      }
-      #cl h3 {
-        font-size: clamp(25px, 2.7vw, 42px);
-        font-weight: 800;
-        line-height: 1.08;
-        letter-spacing: -0.02em;
-        text-wrap: balance;
-      }
-      dl {
-        display: grid;
-        gap: 18px;
-      }
-      dt {
-        font-weight: 750;
-      }
-      dd {
-        max-width: 38em;
-      }
-      #cl dl > div {
-        display: grid;
-        grid-template-columns: 8.2em 1fr;
-        gap: 4px 20px;
-      }
-      .res dd {
-        font-weight: 650;
-      }
-      #jobs article {
-        display: grid;
-        grid-template-columns: 1fr 1.35fr;
-        gap: 16px 6vw;
-        align-items: start;
-      }
-      .nav {
-        display: flex;
-        gap: 26px;
-        margin: 0 28px 0 auto;
-      }
-      .nav a {
-        font-size: 16px;
-        font-weight: 600;
-        text-decoration: none;
-        padding: 9px 0;
-      }
-      .nav a:hover,
-      .nav a[aria-current] {
-        text-decoration: underline;
-        text-underline-offset: 5px;
-        text-decoration-thickness: 2px;
-      }
-      #mb {
-        display: none;
-      }
-      .role.of {
-        margin-bottom: 12px;
-      }
-      .res2 {
-        margin-top: 16px;
-        font-weight: 700;
-        font-size: clamp(17px, 1.35vw, 21px);
-        max-width: min(40vw, 34em);
-      }
-      dialog {
-        margin: auto 0 auto auto;
-        width: min(720px, 100%);
-        height: 100dvh;
-        max-height: none;
-        max-width: none;
-        border: 0;
-        background: #fff;
-        color: #101214;
-        padding: clamp(28px, 5vw, 72px);
-        overflow: auto;
-      }
-      dialog::backdrop {
-        background: rgba(10, 14, 20, 0.55);
-      }
-      dialog[open] {
-        animation: side 0.32s cubic-bezier(0.1, 0.8, 0.2, 1);
-      }
-      @keyframes side {
-        from {
-          transform: translateX(60px);
-          opacity: 0;
-        }
-      }
-      #dgx {
-        float: right;
-        margin: 0 0 20px 20px;
-      }
-      #dg h2 {
-        clear: both;
-        font-size: clamp(30px, 3.4vw, 50px);
-      }
-      #dg dl {
-        margin-top: 40px;
-        gap: 32px;
-      }
-      #dg dt {
-        font-size: 20px;
-      }
-      #dg dd {
-        margin-top: 6px;
-        font-size: 18px;
-        max-width: 34em;
-      }
-      #dgf {
-        margin-top: 32px;
-      }
-      #dgf h3 {
-        font-size: 20px;
-        font-weight: 750;
-      }
-      #dgf > ol {
-        list-style: none;
-        display: flex;
-        gap: 34px;
-        margin-top: 12px;
-      }
-      #dgf li {
-        position: relative;
-        flex: 1 1 0;
-        display: grid;
-        gap: 8px;
-        align-content: stretch;
-      }
-      #dgf span {
-        display: grid;
-        align-content: center;
-        min-height: 76px;
-        padding: 10px 12px;
-        font-size: 15.5px;
-        font-weight: 650;
-        line-height: 1.22;
-        border: 2px solid #101214;
-        border-radius: 8px;
-        background: #fff;
-      }
-      #dgf .y {
-        color: #fff;
-        background: #0a6b3a;
-        border-color: #0a6b3a;
-      }
-      #dgf .z {
-        color: #8c2410;
-        border-color: #8c2410;
-        border-style: dashed;
-      }
-      #dgf .z.f {
-        color: #fff;
-        background: #8c2410;
-        border-style: solid;
-      }
-      #dgf svg {
-        position: absolute;
-        right: -28px;
-        top: 50%;
-        margin-top: -8px;
-      }
-      #cl figure {
-        margin-top: 20px;
-        max-width: 480px;
-      }
-      #cl figure img {
-        display: block;
-        width: 100%;
-        height: auto;
-        border-radius: 10px;
-        border: 1px solid #c9d0d7;
-      }
-      #cl pre {
-        background: #0b0f16;
-        color: #e4eaf2;
-        border-radius: 10px;
-        padding: 20px 22px;
-        font:
-          500 14px/1.65 ui-monospace,
-          SFMono-Regular,
-          Menlo,
-          Consolas,
-          monospace;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-      }
-      #cl pre i {
-        font-style: normal;
-        color: #8fa0b3;
-      }
-      #dgh:focus {
-        outline: 0;
-      }
-      #dgnx {
-        margin-top: 36px;
-      }
-      #dg .res {
-        background: #e9edf0;
-        padding: 22px 24px;
-        border-radius: 10px;
-      }
-      #cl article {
-        border-top: 2px solid #101214;
-        padding-top: 28px;
-      }
-      #jobs article {
-        border-top: 2px solid #4a5057;
-        padding-top: 32px;
-      }
-      #cl .tk {
-        margin-top: 14px;
-        font-weight: 700;
-      }
-      #cl .lk {
-        display: inline-block;
-        margin: 14px 28px 0 0;
-        font-weight: 700;
-        text-underline-offset: 5px;
-        text-decoration-thickness: 2px;
-        padding: 8px 0;
-      }
-      summary {
-        cursor: pointer;
-        font-weight: 700;
-        padding: 12px 0;
-        margin-top: 10px;
-      }
-      #cl ul {
-        padding-left: 20px;
-        display: grid;
-        gap: 8px;
-        max-width: 38em;
-      }
-      #cl li::marker {
-        color: #1d4dff;
-      }
-      #jobs .big dl {
-        margin-top: 28px;
-        grid-template-columns: 1fr 1fr;
-        gap: 26px 40px;
-      }
-      #jobs .big dd {
-        color: #d5d9dd;
-        margin-top: 3px;
-      }
-      @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
-        .big .jh {
-          position: sticky;
-          top: 84px;
-        }
-      }
-      #jobs h3 {
-        font-size: clamp(23px, 2.4vw, 38px);
-        font-weight: 750;
-        line-height: 1.12;
-        letter-spacing: -0.015em;
-      }
-      .co {
-        font-weight: 600;
-        margin-top: 8px;
-      }
-      .when {
-        color: #c3c8cd;
-      }
-      .jd {
-        max-width: 34em;
-        padding-top: 4px;
-      }
-      #ab {
-        background: #e9edf0;
-        display: grid;
-        grid-template-columns: minmax(260px, 0.8fr) 1.2fr;
-        gap: clamp(32px, 7vw, 120px);
-        align-items: center;
-      }
-      #ab img {
-        width: 100%;
-        aspect-ratio: 4/5;
-        object-fit: cover;
-        object-position: 50% 25%;
-        border-radius: 10px;
-        display: block;
-      }
-      #ab p {
-        margin-top: 24px;
-        font-size: clamp(18px, 1.5vw, 23px);
-        max-width: 32em;
-      }
-      #langs {
-        list-style: none;
-        margin-top: 34px;
-        display: grid;
-        grid-template-columns: repeat(2, max-content);
-        gap: 12px 48px;
-      }
-      #langs b {
-        display: block;
-        font-size: 20px;
-      }
-      #langs li span {
-        font-size: 16px;
-      }
-      #ct {
-        height: auto;
-      }
-      .end {
-        height: 190svh;
-      }
-      .links {
-        display: grid;
-        gap: 2px;
-        margin-top: 26px;
-        font-weight: 700;
-      }
-      .links a {
-        display: inline-block;
-        padding: 9px 0;
-        font-size: clamp(18px, 1.7vw, 25px);
-        text-underline-offset: 6px;
-        text-decoration-thickness: 2px;
-        width: max-content;
-        max-width: 100%;
-      }
-      .no3d #c,
-      .no3d .hint {
-        display: none;
-      }
-      @media (max-aspect-ratio: 1/1) {
-        body {
-          font-size: 17px;
-        }
-        .in {
-          justify-content: flex-end;
-          padding: 0 var(--pad) calc(26px + env(safe-area-inset-bottom));
-        }
-        .in > *,
-        .in p.t {
-          max-width: none;
-        }
-        .role {
-          font-size: 17px;
-          margin-bottom: 8px;
-        }
-        h1 {
-          font-size: clamp(42px, 12.6vw, 96px);
-        }
-        h2 {
-          font-size: clamp(29px, 8.1vw, 62px);
-        }
-        .in p.t {
-          margin-top: 12px;
-          font-size: 16.5px;
-          line-height: 1.42;
-        }
-        .tech {
-          margin-top: 9px;
-        }
-        .row {
-          margin-top: 18px;
-          gap: 10px;
-        }
-        .btn {
-          min-height: 48px;
-          padding: 0 18px;
-        }
-        .hint {
-          margin-top: 12px;
-          font-size: 15px;
-          line-height: 1.35;
-        }
-        #dn > .t {
-          margin-top: 16px;
-        }
-        .ap {
-          margin-top: 14px;
-        }
-        .ap p {
-          margin-top: 8px;
-          font-size: 16px;
-        }
-        .ap small {
-          font-size: 14px;
-        }
-        #skills {
-          margin-top: 8px;
-          gap: 0;
-        }
-        .sk {
-          padding: 6px 12px;
-          margin-left: -12px;
-        }
-        .sk b {
-          font-size: 19px;
-        }
-        .sk span {
-          font-size: 15px;
-          line-height: 1.3;
-        }
-        .nav {
-          display: none;
-          position: absolute;
-          top: 100%;
-          left: 0;
-          right: 0;
-          margin: 0;
-          background: #101214;
-          color: #fff;
-          flex-direction: column;
-          gap: 0;
-          padding: 10px var(--pad) 24px;
-        }
-        .nav.on {
-          display: flex;
-        }
-        .nav a {
-          font-size: 24px;
-          font-weight: 750;
-          padding: 13px 0;
-        }
-        #mb {
-          display: grid;
-          place-items: center;
-          margin-left: 4px;
-        }
-        .lang button {
-          min-width: 36px;
-        }
-        #lb .in > * {
-          max-width: none;
-        }
-        #play {
-          margin-top: 14px;
-          min-height: 292px;
-        }
-        #po {
-          margin-top: 12px;
-          gap: 8px;
-        }
-        #po button {
-          padding: 8px 12px;
-          font-size: 16px;
-        }
-        #pr p + p {
-          display: none;
-        }
-        #pr {
-          margin-top: 12px;
-          font-size: 16px;
-          line-height: 1.38;
-        }
-        #play .row {
-          margin-top: 12px;
-        }
-        .sm {
-          margin-top: 6px;
-          font-size: 14px;
-        }
-        .res2 {
-          max-width: none;
-          font-size: 16.5px;
-          line-height: 1.4;
-          margin-top: 10px;
-        }
-        .role.of {
-          margin-bottom: 6px;
-        }
-        dialog {
-          padding: 22px 20px 40px;
-        }
-        #dgf {
-          margin-top: 24px;
-        }
-        #dgf > ol {
-          flex-direction: column;
-          gap: 30px;
-        }
-        #dgf span {
-          min-height: 52px;
-          font-size: 16px;
-        }
-        #dgf .two {
-          grid-template-columns: 1fr 1fr;
-        }
-        #dgf svg {
-          right: 50%;
-          margin-right: -8px;
-          top: auto;
-          bottom: -23px;
-          transform: rotate(90deg);
-        }
-        #cl figure {
-          margin-top: 16px;
-          max-width: none;
-        }
-        #cl pre {
-          padding: 16px;
-          font-size: 12.5px;
-        }
-        #dg dl {
-          margin-top: 28px;
-          gap: 26px;
-        }
-        #jobs article,
-        #ab,
-        #cl article {
-          grid-template-columns: 1fr;
-        }
-        #cl dl > div {
-          grid-template-columns: 1fr;
-        }
-        #jobs .big dl {
-          grid-template-columns: 1fr;
-          gap: 18px;
-          margin-top: 20px;
-        }
-      }
-      @media (max-aspect-ratio: 1/1) and (max-height: 690px) {
-        #lb .t,
-        #acc .t,
-        #noc .t,
-        #hom .t {
-          display: none;
-        }
-        .hint,
-        .cv {
-          display: none;
-        }
-        .hero .role {
-          font-size: 15px;
-        }
-        .hero h1 {
-          font-size: 38px;
-        }
-        .hero .in p.t {
-          font-size: 15.5px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        * {
-          transition: none !important;
-          animation: none !important;
-        }
-      }
+__CSS__
     </style>
   </head>
-  <body class="dk">
-    <a class="skip" href="#acc" data-t="skip"></a>
+  <body>
+    <a class="skip" href="#sup" data-t="skip"></a>
     <div id="stage">
       <div id="flood"></div>
       <p id="big" aria-hidden="true"></p>
@@ -1070,140 +55,106 @@
         </button>
       </nav>
     </header>
-    <dialog id="dg" aria-labelledby="dgh">
-      <button class="btn k" id="dgx" type="button" data-t="close"></button>
-      <p class="role" id="dgn"></p>
-      <h2 id="dgh" tabindex="-1"></h2>
-      <div id="dgf"></div>
-      <dl id="dgl"></dl>
-      <button class="btn k" id="dgnx" type="button" data-t="next"></button>
-    </dialog>
     <main>
-      <section class="ch pin hero w" id="top">
-        <div class="in">
-          <p class="role" data-t="role"></p>
+      <section class="ch hero" id="top">
+        <div id="tx">
           <div id="dn">
+            <p class="role" data-t="role"></p>
             <p id="sp" role="status"></p>
-            <p class="t" data-t="dn_p"></p>
-            <div class="row"><button class="btn" id="call" type="button" data-t="dn_b"></button></div>
+            <p class="ask" data-t="dn_p"></p>
+            <button class="btn" id="call" type="button" data-t="dn_b"></button>
           </div>
           <div id="up">
-            <h1 id="h1" tabindex="-1" data-t="h"></h1>
-            <p class="t" data-t="lead"></p>
-            <div class="row">
-              <a class="btn" href="#ct" data-t="cta"></a><a class="btn o" href="#acc" data-t="boom"></a
-              ><a class="btn o cv" data-cv data-t="cv" href="cv/luigi-bertoldi-pt.pdf" target="_blank"></a>
-            </div>
+            <h1 id="h1" tabindex="-1">Luigi<br />Bertoldi</h1>
+            <p class="who" data-t="who"></p>
+            <p class="lead" data-t="lead"></p>
+            <p class="go">
+              <a data-cv data-t="cv" href="cv/luigi-bertoldi-pt.pdf" target="_blank"></a>
+              <a href="https://www.linkedin.com/in/luigibertoldi" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://github.com/LuigiBertoldi" target="_blank" rel="noopener">GitHub</a>
+              <a data-t="mail" href="mailto:luigigbertoldi@gmail.com"></a>
+            </p>
             <p class="hint" data-t="hint"></p>
           </div>
         </div>
       </section>
-      <section class="ch pin" id="acc" data-c="0">
-        <div class="in">
-          <p class="role of"></p>
+      <section class="ch see case" id="sup" data-c="3" style="--w: #ff6a13">
+        <div class="bd">
           <h2></h2>
-          <p class="t"></p>
+          <p class="p1"></p>
+          <p class="p2"></p>
+          <ol class="cb"></ol>
           <p class="res2"></p>
-          <div class="row">
-            <button class="btn k" type="button" data-see="0" data-t="see"></button
-            ><button class="btn o" id="rv" type="button" data-t="rv"></button>
-          </div>
-          <div class="ap">
+          <p class="tl"></p>
+        </div>
+      </section>
+      <section class="ch see case" id="acc" data-c="0" style="--w: #1d4dff">
+        <div class="bd">
+          <h2></h2>
+          <p class="p1"></p>
+          <p class="p2"></p>
+          <ol class="cb"></ol>
+          <p class="res2"></p>
+          <p class="tl"></p>
+          <div class="sim">
+            <button class="btn" id="rv" type="button" data-t="rv"></button>
             <p id="rvmsg" role="status"></p>
-            <small data-t="sim"></small>
           </div>
         </div>
       </section>
-      <section class="ch pin w" id="hom" data-c="2">
-        <div class="in">
-          <p class="role of"></p>
+      <section class="ch see case" id="hom" data-c="2" style="--w: #ffc21a">
+        <div class="bd">
           <h2></h2>
-          <p class="t"></p>
+          <p class="p1"></p>
+          <p class="p2"></p>
+          <ol class="cb"></ol>
           <p class="res2"></p>
-          <div class="row"><button class="btn" type="button" data-see="2" data-t="see"></button></div>
+          <p class="tl"></p>
         </div>
       </section>
-      <section class="ch pin w" id="sup" data-c="3">
-        <div class="in">
-          <p class="role of"></p>
+      <section class="ch see case" id="noc" data-c="1" style="--w: #12a45c">
+        <div class="bd">
           <h2></h2>
-          <p class="t"></p>
+          <p class="p1"></p>
+          <p class="p2"></p>
+          <ol class="cb"></ol>
           <p class="res2"></p>
-          <div class="row"><button class="btn" type="button" data-see="3" data-t="see"></button></div>
-        </div>
-      </section>
-      <section class="ch pin w" id="noc" data-c="1">
-        <div class="in">
-          <p class="role of"></p>
-          <h2></h2>
-          <p class="t"></p>
-          <p class="res2"></p>
-          <div class="row">
-            <button class="btn" type="button" data-see="1" data-t="see"></button
-            ><button class="btn o" id="ap" type="button" data-t="ap"></button>
-          </div>
-          <div class="ap">
+          <p class="tl"></p>
+          <div class="sim">
+            <button class="btn" id="ap" type="button" data-t="ap"></button>
             <p id="apmsg" role="status"></p>
-            <small data-t="sim"></small>
           </div>
-        </div>
-      </section>
-      <section class="ch pin" id="ia">
-        <div class="in">
-          <h2 data-t="arm_h"></h2>
-          <p class="t" data-t="arm_p"></p>
-          <p class="tech" data-t="arm_t"></p>
-        </div>
-      </section>
-      <section class="ch pin" id="sk">
-        <div class="in">
-          <h2 data-t="sk_h"></h2>
-          <p class="t" data-t="sk_p"></p>
-          <div id="skills"></div>
-        </div>
-      </section>
-      <section class="ch solid" id="pj">
-        <h2 data-t="pj_h"></h2>
-        <div id="cl"></div>
-      </section>
-      <section class="ch pin w" id="lb">
-        <div class="in">
-          <h2 data-t="lab_h"></h2>
-          <p class="t" data-t="lab_p"></p>
-          <div id="play">
-            <p id="pn"></p>
-            <h3 id="pq" tabindex="-1"></h3>
-            <div id="po"></div>
-            <div id="pr" role="status"></div>
-            <div class="row" id="pf" hidden>
-              <button class="btn" id="px" type="button"></button>
-              <a class="btn o" id="pc" href="#ct" data-t="cta" hidden></a>
-            </div>
-          </div>
-          <small class="sm" data-t="sim"></small>
         </div>
       </section>
       <section class="ch solid" id="ex">
         <h2 data-t="ex_h"></h2>
         <div id="jobs"></div>
       </section>
+      <section class="ch solid" id="pj">
+        <h2 data-t="pj_h"></h2>
+        <div id="cl"></div>
+      </section>
+      <section class="ch solid" id="sk">
+        <h2 data-t="sk_h"></h2>
+        <div id="skills"></div>
+      </section>
       <section class="ch solid" id="ab">
         <img src="__PHOTO__" alt="Luigi Bertoldi" />
         <div>
           <h2 data-t="ab_h"></h2>
           <p data-t="ab_p"></p>
-          <ul id="langs"></ul>
+          <p id="langs"></p>
         </div>
       </section>
-      <section class="ch pin end w" id="ct">
-        <div class="in">
+      <section class="ch see end" id="ct">
+        <div>
           <h2 data-t="ct_h"></h2>
-          <p class="t" data-t="ct_p"></p>
+          <p data-t="ct_p"></p>
           <div class="links">
+            <a href="mailto:luigigbertoldi@gmail.com">luigigbertoldi@gmail.com</a>
+            <a href="https://www.linkedin.com/in/luigibertoldi" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/LuigiBertoldi" target="_blank" rel="noopener">GitHub</a>
             <a data-cv data-t="cv" href="cv/luigi-bertoldi-pt.pdf" target="_blank"></a>
-            <a href="mailto:luigigbertoldi@gmail.com">luigigbertoldi@gmail.com</a
-            ><a href="https://www.linkedin.com/in/luigibertoldi" target="_blank" rel="noopener">LinkedIn</a
-            ><a href="https://github.com/LuigiBertoldi" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
       </section>
