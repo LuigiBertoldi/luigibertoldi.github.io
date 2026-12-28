@@ -322,6 +322,7 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
     flash = 0;
   const burst = (n = 34) => {
     flash = 1;
+    api.onSpark?.();
     let k = 0;
     for (const s of parts)
       if (s.l <= 0 && k++ < n) {
@@ -516,8 +517,7 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
       [-0.5, 1.34, -20.35, 1.05, 1.2, -21.95],
       [0.72, 1.5, -24.85, -1.05, 1.42, -26.0],
       [0, 1.46, -26.9, 0, 1.72, -32],
-    ].map((k) => [V(k[0], k[1], k[2]), V(k[3], k[4], k[5])]),
-    LAST = 9; // secoes solidas cobrem a tela entre a quarta parada e o fim
+    ].map((k) => [V(k[0], k[1], k[2]), V(k[3], k[4], k[5])]);
   let W = 1,
     H = 1,
     tall = false,
@@ -569,7 +569,7 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
     ray = V(0, 0, 0);
   function camera(dt, t) {
     ps = reduced ? Math.round(p) : mix(ps, p, 1 - Math.exp(-dt * 5.5));
-    const s = ps <= 4 ? ps : ps < LAST - 1 ? 4 : 4 + cl(ps - LAST + 1),
+    const s = cl(ps, 0, 5),
       i = Math.min(4, Math.floor(s)),
       f = ease(cl(s - i));
     a.lerpVectors(K[i][0], K[i + 1][0], f);
@@ -594,7 +594,7 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
     }
     /* deixa o assunto fora do caminho do texto */
     const c = cl(s) * (s > 4 ? 1 - f : 1);
-    cam.setViewOffset(W, H, tall ? 0 : -W * 0.17 * c, tall ? H * mix(0.12, 0.2, c) : H * 0.05 * (1 - c), W, H);
+    cam.setViewOffset(W, H, tall ? 0 : -W * 0.245 * c, tall ? H * mix(0.12, 0.185, c) : H * 0.05 * (1 - c), W, H);
     cam.updateMatrixWorld();
   }
 
@@ -607,6 +607,8 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
     },
     resize,
     setProgress: (v) => (p = v),
+    /* troca de parada enquanto uma parte de leitura cobre a cena */
+    jump: (v) => (p = ps = v),
     pointer(x, y) {
       mx = x;
       my = y;
@@ -736,7 +738,7 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
         PL[2].set(-0.55, 1.42, -26.3, 1.5);
         PC[2].copy(wall.color);
       }
-      panels.end.show(ps > 5);
+      panels.end.show(ps > 4.5);
       Object.values(panels).forEach((x) => x.tick(t, dt));
       wall.tick(t, Math.abs(z + 25) < 5);
 
@@ -749,14 +751,14 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
       });
       glassM.uniforms.uBad.value = 1 - door;
       reader.uniforms.uE.value.setRGB(doorT ? 0.1 : 5, doorT ? 4 : 0.2, doorT ? 1.6 : 0.1);
-      exit.material.uniforms.uE.value.setRGB(1.9, 2, 2.1).multiplyScalar(U.uOn.value[N - 1] * (ps > 6 ? 0.16 : 0.8));
+      exit.material.uniforms.uE.value.setRGB(1.9, 2, 2.1).multiplyScalar(U.uOn.value[N - 1] * (ps > 4.5 ? 0.16 : 0.8));
 
       bars.visible = Math.abs(z + 21) < 7;
       for (let i = 0; i < 42; i++) {
         const st = !scan ? -1 : i >= scan.n ? -1 : scan.bad.includes(i) ? 1 : 0;
         if (st < 0) col.setRGB(0.05, 0.055, 0.065);
-        else if (st) col.setRGB(7, 0, 0).multiplyScalar(0.7 + 0.3 * Math.sin(t * 9));
-        else col.setRGB(0.08, 1.7, 0.6);
+        else if (st) col.setRGB(1.9, 0.02, 0.01).multiplyScalar(0.7 + 0.3 * Math.sin(t * 9));
+        else col.setRGB(0.02, 0.42, 0.17);
         if (scan && i === scan.n - 1) col.setRGB(3, 3.6, 4);
         bars.setColorAt(i, col);
       }

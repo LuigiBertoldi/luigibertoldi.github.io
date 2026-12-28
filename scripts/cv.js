@@ -40,7 +40,7 @@ h3{font-size:11.4pt;font-weight:750}.w{font-weight:600;color:#454b51}
 article{margin-bottom:11px;break-inside:avoid}ul{margin:4px 0 0 15px}li{margin-top:2px;break-inside:avoid}
 </style><h1>Luigi Bertoldi</h1><p class="r">${esc(d.role)}</p>
 <p class="k">Blumenau, SC, Brasil · <a href="mailto:luigigbertoldi@gmail.com">luigigbertoldi@gmail.com</a> · <a href="https://www.linkedin.com/in/luigibertoldi">linkedin.com/in/luigibertoldi</a> · <a href="https://github.com/LuigiBertoldi">github.com/LuigiBertoldi</a> · <a href="https://luigibertoldi.com.br/?l=${l}">luigibertoldi.com.br</a></p>
-<p style="margin-top:10px">${esc(d.ct_p)}</p>
+<p style="margin-top:10px">${esc(d.cv_p)}</p>
 <h2>${h.ca}</h2><ul>${[3, 2, 1, 0].map((n) => `<li><b>${esc(d.cases[n][0].replace(/\.?$/, "."))}</b> ${esc(d.cases[n][4])}</li>`).join("")}</ul>
 <h2>${esc(d.ex_h)}</h2>${d.jobs.map(job).join("")}
 <h2>${h.sk}</h2><ul>${d.skills.map((s) => `<li><b>${esc(s[0])}:</b> ${esc(s[1])}</li>`).join("")}</ul>

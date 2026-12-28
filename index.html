@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta
       name="description"
-      content="Portfólio de Luigi Bertoldi, analista de infraestrutura de TI em Blumenau: casos reais em gestão de acessos, nuvem, segurança, automação e suporte N2."
+      content="Portfólio de Luigi Bertoldi, analista de infraestrutura de TI em Blumenau: segurança, redes, nuvem e suporte, com casos reais e projetos para testar."
     />
     <link rel="canonical" href="https://luigibertoldi.com.br/" />
     <link rel="alternate" hreflang="pt" href="https://luigibertoldi.com.br/?l=pt" />
@@ -24,7 +24,7 @@
     <meta property="og:title" content="Luigi Bertoldi, infraestrutura, acessos e segurança de TI" />
     <meta
       property="og:description"
-      content="Entre em um data center no apagão, religue a luz e ande por quatro casos reais de gestão de acessos, segurança, monitoramento e automação."
+      content="Segurança, redes, nuvem e suporte: o que faço em cada área, com casos reais e projetos para testar na página."
     />
     <meta property="og:image" content="https://luigibertoldi.com.br/capa.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -40,7 +40,7 @@
       {"@context":"https://schema.org","@type":"Person","name":"Luigi Bertoldi","jobTitle":"Analista de Infraestrutura Jr","url":"https://luigibertoldi.com.br/","image":"https://luigibertoldi.com.br/capa.jpg","worksFor":{"@type":"Organization","name":"Paytrack"},"address":{"@type":"PostalAddress","addressLocality":"Blumenau","addressRegion":"SC","addressCountry":"BR"},"knowsLanguage":["pt","it","en","es"],"knowsAbout":["Windows","Linux","macOS","Windows Server","Zendesk","Jira","Confluence","Entra ID","Intune","Microsoft 365","Google Workspace","Active Directory","Microsoft Graph","Azure (máquinas virtuais","básico)","Zscaler","Acesso Condicional","MFA","SSO","análise de risco","LGPD","Python","Flask","PowerShell","Shell","APIs REST","SQL","Git","NOC","UniFi","Ruijie Cloud","Grafana","Zabbix (em implantação)","TCP/IP","firewall","VLAN","conexão com clientes"],"sameAs":["https://www.linkedin.com/in/luigibertoldi","https://github.com/LuigiBertoldi"]}
     </script>
     <link rel="preload" href="assets/archivo-e3a28ead.woff2" as="font" type="font/woff2" crossorigin />
-    <script src="assets/app-cb6adcd8.js" defer></script>
+    <script src="assets/app-6a84e426.js" defer></script>
     <style>
 @font-face {
   font-family: "Archivo Variable";
@@ -71,7 +71,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 60px;
+  scroll-padding-top: 59px;
 }
 body {
   font-family: "Archivo Variable", system-ui, sans-serif;
@@ -110,6 +110,7 @@ button {
   top: -80px;
   z-index: 20;
   background: #fff;
+  color: #101214;
   padding: 12px 16px;
 }
 .skip:focus {
@@ -159,9 +160,12 @@ h2 {
 #veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #050608f2, #05060899 22%, transparent 46%);
+  background: linear-gradient(0deg, #050608f2, #050608b8 24%, transparent 52%), radial-gradient(60% 70% at 100% 100%, #050608d9, transparent);
 }
-.last #veil {
+.mid #veil {
+  opacity: 0;
+}
+.past:not(.mid) #veil {
   background: linear-gradient(0deg, #050608f7, #050608c7 45%, transparent 78%);
 }
 .still #stage {
@@ -189,8 +193,9 @@ header {
   color: #fff;
   transition: color 0.2s;
 }
-.paper header {
-  background: color-mix(in srgb, var(--paper) 99.5%, transparent);
+.past header {
+  background: var(--paper);
+  box-shadow: 0 1px 0 var(--line);
 }
 .me {
   font-weight: 650;
@@ -250,65 +255,6 @@ main :is(a, button, h1, h2, p, ol, li),
 }
 .no3d :is(#lt, #sd) {
   display: none;
-}
-
-/* planta do corredor: onde a pessoa esta e para onde pode ir */
-#map {
-  position: fixed;
-  z-index: 9;
-  right: calc(var(--pad) * 0.42);
-  top: 50%;
-  transform: translateY(-50%);
-  display: grid;
-  color: #fff;
-}
-#map::before {
-  content: "";
-  position: absolute;
-  right: 15px;
-  top: 22px;
-  bottom: 22px;
-  width: 13px;
-  border-inline: 1px solid #ffffff59;
-}
-#map a {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  min-height: 44px;
-  text-decoration: none;
-  font-size: 15px;
-  font-weight: 600;
-  color: #fff;
-}
-#map a::after {
-  content: "";
-  width: 9px;
-  height: 9px;
-  margin: 0 17px 0 14px;
-  background: #ffffff73;
-  transition:
-    background 0.2s,
-    transform 0.45s var(--spring);
-}
-#map a[aria-current]::after {
-  background: #fff;
-  transform: scale(1.9);
-}
-#map span {
-  opacity: 0;
-  background: #07080ae6;
-  padding: 5px 10px;
-  transition: opacity 0.15s;
-  pointer-events: none;
-}
-#map a:is(:hover, :focus-visible) span {
-  opacity: 1;
-}
-.paper #map,
-.fail #map {
-  visibility: hidden;
 }
 
 .hero {
@@ -388,29 +334,6 @@ body:not(.no3d) #h1 {
   max-width: 34em;
   color: #ffffffd9;
 }
-#spec {
-  max-width: 560px;
-  justify-self: end;
-  width: 100%;
-  padding-right: 60px;
-}
-#spec div {
-  display: grid;
-  grid-template-columns: 6em 1fr;
-  gap: 12px;
-  padding: 9px 0;
-  border-top: 1px solid #ffffff40;
-  font-size: 16px;
-  line-height: 1.4;
-}
-#spec dt {
-  color: #ffffffb8;
-  font-weight: 500;
-}
-#spec dd {
-  color: inherit;
-  font-size: inherit;
-}
 .go {
   display: flex;
   flex-wrap: wrap;
@@ -457,42 +380,7 @@ body:not(.no3d) #h1 {
   }
 }
 
-/* casos: o texto corre, o corredor responde */
-.case {
-  min-height: 150svh;
-  padding: 0 var(--pad);
-  color: #fff;
-}
-.case .bd {
-  position: sticky;
-  top: 0;
-  min-height: 100svh;
-  max-width: min(39vw, 600px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 76px 0 40px;
-}
-/* sombra larga e sem borda, para o texto nunca brigar com a cena */
-.case .bd::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 -46% 0 calc(var(--pad) * -1);
-  background: linear-gradient(90deg, #050608f0 30%, #050608b8 62%, transparent);
-  pointer-events: none;
-}
-.case h2 {
-  font-weight: 750;
-  font-size: clamp(30px, 3.3vw, 58px);
-  line-height: 1.03;
-  letter-spacing: -0.03em;
-}
-.case p {
-  margin-top: 16px;
-}
-.case .p2,
-.case .tl {
+.tl {
   color: #ffffffbf;
 }
 .case .res2 {
@@ -569,27 +457,200 @@ body:not(.no3d) #h1 {
   cursor: default;
 }
 
+/* onde a pessoa esta */
+.nav a[aria-current],
+#map a[aria-current] {
+  color: var(--amber);
+}
+#map {
+  display: none;
+}
+.snd {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #ffffff80;
+  border-radius: 4px;
+  background: #050608a6;
+  color: #fff;
+  font-weight: 600;
+}
+.no3d .snd {
+  display: none;
+}
+
+/* as quatro areas, logo na abertura */
+#ars {
+  display: grid;
+}
+#ars a {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 16px;
+  padding: 13px 0;
+  border-top: 1px solid #ffffff4d;
+  text-decoration: none;
+  line-height: 1.4;
+  font-size: 16px;
+}
+#ars b {
+  font-size: 21px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+#ars span {
+  color: #ffffffd0;
+}
+
+/* cada area: texto de um lado, corredor do outro, sem um por cima do outro */
+.area h2 {
+  font-size: clamp(44px, 5.4vw, 96px);
+  font-weight: 800;
+  font-stretch: 108%;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.sum1 {
+  margin-top: 16px;
+  font-size: clamp(19px, 1.45vw, 24px);
+  line-height: 1.4;
+  max-width: 30em;
+  text-wrap: pretty;
+}
+.abre {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100svh;
+}
+.abre .bd {
+  background: var(--paper);
+  padding: 104px clamp(28px, 4vw, 72px) 48px var(--pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.caso {
+  margin-top: clamp(24px, 3.4svh, 44px);
+}
+.area h3 {
+  font-size: clamp(22px, 1.7vw, 29px);
+  line-height: 1.2;
+}
+.caso dl {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+.caso dl div {
+  display: grid;
+  grid-template-columns: 6.6em 1fr;
+  gap: 14px;
+}
+.caso :is(dt, dd) {
+  font-size: 17px;
+  line-height: 1.45;
+}
+.caso dd {
+  color: var(--ink);
+}
+.caso dt {
+  color: var(--amber);
+}
+.abre.cheia {
+  display: block;
+  min-height: 0;
+  background: var(--paper);
+}
+.abre.cheia .bd {
+  padding-bottom: 0;
+}
+.faz,
+.area > .pj,
+.cheia > .pj {
+  background: var(--paper);
+  padding: clamp(40px, 5vw, 80px) var(--pad) 0;
+}
+.area > .pj {
+  padding-bottom: clamp(72px, 9vw, 150px);
+}
+.faz dl {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px 3vw;
+}
+.faz dl div {
+  border-top: 2px solid var(--line);
+  padding-top: 14px;
+}
+.faz dd {
+  margin-top: 6px;
+}
+.fer {
+  margin-top: 28px;
+  color: var(--soft);
+  max-width: 62em;
+}
+.fer b {
+  color: var(--ink);
+  margin-right: 10px;
+}
+.pj {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px 4vw;
+  align-items: center;
+}
+.pj .op {
+  margin: 0 0 6px;
+  color: var(--amber);
+  font-weight: 600;
+  font-size: 16px;
+}
+.sec ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pj .sec ul {
+  margin: 0;
+  padding: 4px 18px;
+  gap: 0;
+  background: var(--card);
+}
+.sec li {
+  display: grid;
+  grid-template-columns: 1fr auto 6.5em;
+  gap: 16px;
+  padding: 15px 0;
+}
+.sec li + li {
+  border-top: 1px solid var(--line);
+}
+.sec b {
+  font-weight: 600;
+}
+.sec strong {
+  text-align: right;
+  color: var(--soft);
+  font-weight: 600;
+}
+.sec .ok strong {
+  color: #5fd596;
+}
+.sec .ruim strong {
+  color: var(--bad);
+}
+
 /* parte de leitura */
-/* titulos em pontos de LED, como os letreiros do corredor */
 .solid > h2,
 #ab h2 {
-  --dot: clamp(4px, 0.42vw, 7px);
-  width: fit-content;
-  margin-left: -0.03em;
-  font-weight: 850;
-  font-stretch: 122%;
-  text-transform: uppercase;
-  font-size: min(8.8vw, 168px);
-  line-height: 0.95;
-  padding-top: 0.2em;
+  font-size: clamp(38px, 4.2vw, 74px);
+  font-weight: 800;
   letter-spacing: -0.035em;
-  color: var(--amber);
-  -webkit-mask: radial-gradient(circle, #000 58%, transparent 66%) 0 0 / var(--dot) var(--dot);
-  mask: radial-gradient(circle, #000 58%, transparent 66%) 0 0 / var(--dot) var(--dot);
+  line-height: 1;
 }
-#ab h2 {
-  font-size: clamp(34px, 5.6vw, 100px);
-}
+
 .solid {
   isolation: isolate;
   position: relative;
@@ -642,24 +703,13 @@ dd {
   font-size: 17px;
   line-height: 1.5;
 }
-#cl {
-  margin-top: 48px;
-  display: grid;
-  gap: clamp(64px, 8vw, 130px);
-}
-#cl article {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 24px 5vw;
-  align-items: start;
-}
-#cl img {
+.pj img {
   display: block;
   width: 100%;
   height: auto;
   
 }
-#cl pre {
+.pj pre {
   background: var(--card);
   padding: clamp(18px, 2.2vw, 34px);
   min-height: 21em;
@@ -672,11 +722,12 @@ dd {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-#cl pre i {
+.pj pre i {
   font-style: normal;
   color: #d9c46a;
 }
-#cl figure {
+.pj figure > .demo,
+.pj .none0 {
   background: #050607;
   padding: clamp(8px, 0.9vw, 14px);
   border-radius: 6px;
@@ -688,7 +739,7 @@ dd {
   margin-top: 14px;
   flex: none;
 }
-#cl .msg {
+.pj .msg {
   background: #16242e;
   padding: clamp(18px, 2.4vw, 38px);
   min-height: 256px;
@@ -697,13 +748,13 @@ dd {
   align-content: end;
   justify-items: start;
 }
-#cl .msg p {
+.pj .msg p {
   margin: 0;
   background: #24394a;
   border-radius: 4px 14px 14px 14px;
   padding: 10px 16px;
 }
-#cl .msg .none {
+.pj .msg .none {
   background: none;
   padding: 0;
 }
@@ -731,7 +782,7 @@ input[type="range"] {
 .net {
   background: var(--card);
 }
-#cl .net .sum {
+.pj .net .sum {
   margin: 0;
   padding: 16px 22px;
   font-weight: 700;
@@ -739,10 +790,10 @@ input[type="range"] {
   color: #fff;
   background: #0a6b3a;
 }
-#cl .net.alerta .sum {
+.pj .net.alerta .sum {
   background: #b9230a;
 }
-#cl .net ul {
+.pj .net ul {
   list-style: none;
   margin: 0;
   padding: 0 22px 14px;
@@ -781,37 +832,27 @@ input[type="range"] {
   border: 0;
   background: #fff;
 }
-#cl h3 {
+.pj h3 {
   font-size: clamp(23px, 2vw, 33px);
 }
-#cl p {
+.pj p {
   margin-top: 12px;
 }
-#cl ul {
+.pj ul {
   margin-top: 18px;
   padding-left: 18px;
   font-size: 17px;
   display: grid;
   gap: 7px;
 }
-#cl li::marker {
+.pj li::marker {
   color: var(--soft);
 }
-#cl .lk {
+.pj .lk {
   display: inline-block;
   margin: 14px 26px 0 0;
   padding: 8px 0;
   font-weight: 600;
-}
-#skills {
-  margin-top: 40px;
-}
-#skills div {
-  display: grid;
-  grid-template-columns: minmax(200px, 0.32fr) 1fr;
-  gap: 2px 5vw;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
 }
 #ab {
   display: grid;
@@ -861,19 +902,110 @@ input[type="range"] {
 .no3d :is(#c, .hint, .sim) {
   display: none;
 }
-.no3d .case {
-  min-height: 100svh;
-}
-
 @media (max-aspect-ratio: 1/1) {
   body {
     font-size: 17px;
   }
+  /* no celular: nome da area sempre a vista, cena em cima, texto embaixo */
+  html {
+    scroll-padding-top: calc(104px + env(safe-area-inset-top));
+  }
+  .past #map {
+    position: fixed;
+    z-index: 9;
+    top: calc(60px + env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 calc(var(--pad) - 6px);
+    background: var(--paper);
+    box-shadow: 0 1px 0 var(--line);
+  }
+  #map a {
+    padding: 10px 6px;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .past header {
+    box-shadow: none;
+  }
+  .hero {
+    height: auto;
+    min-height: 100svh;
+  }
+  .fail .hero {
+    height: 100svh;
+  }
+  #ars {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #ars a {
+    display: grid;
+    place-content: center start;
+    grid-template-columns: 1fr;
+    min-height: 52px;
+    padding: 8px 14px;
+    border: 1px solid #ffffff59;
+    border-radius: 4px;
+    background: #0a0c0fb3;
+  }
+  #ars span {
+    display: none;
+  }
+  #ars b {
+    font-size: 18px;
+  }
+  .abre {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .win {
+    order: -1;
+    height: calc(104px + 38svh);
+  }
+  .no3d .win {
+    height: calc(104px + 24svh);
+  }
+  .abre .bd {
+    padding: 28px var(--pad) 8px;
+  }
+  .abre.cheia .bd {
+    padding-top: 136px;
+  }
+  /* o botao fica colado na cena que ele mexe */
+  .caso {
+    display: contents;
+  }
+  .caso h3 {
+    margin-top: 30px;
+  }
+  .abre .sim {
+    order: -1;
+    margin: 0 0 30px;
+  }
+  .caso dl div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .faz dl {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .pj {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sec li {
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    font-size: 16px;
+  }
   h1 {
     font-size: min(19vw, 10.5svh);
-  }
-  #map {
-    display: none;
   }
   #veil {
     background: linear-gradient(0deg, #050608f7 12%, #050608c4 38%, transparent 62%);
@@ -891,47 +1023,10 @@ input[type="range"] {
     line-height: 1.4;
     font-size: 16px;
   }
-  #spec {
-    padding: 0;
-  }
-  #spec div {
-    padding: 6px 0;
-    font-size: 15px;
-    line-height: 1.3;
-  }
-  #spec div:last-child {
-    display: none;
-  }
   .go {
     margin-top: 10px;
     gap: 0 18px;
     font-size: 16px;
-  }
-  /* no celular a cena fica em cima e o texto sobe por ela */
-  .case {
-    min-height: 0;
-    padding: 62svh 0 0;
-  }
-  .no3d .case {
-    padding-top: 0;
-  }
-  .case .bd {
-    position: relative;
-    max-width: none;
-    min-height: 0;
-    justify-content: flex-start;
-    padding: 44px var(--pad) 40svh;
-  }
-  .case .bd::before {
-    inset: 0;
-    background: linear-gradient(#0506080, #050608d9 60px, #050608f2 calc(100% - 34svh), transparent);
-    background: linear-gradient(transparent, #050608d9 60px, #050608f2 calc(100% - 34svh), transparent);
-  }
-  .case .bd > :not(h2, .sim) {
-    order: 1;
-  }
-  .sim .btn {
-    width: 100%;
   }
   .nav {
     display: none;
@@ -967,12 +1062,10 @@ input[type="range"] {
   }
   #jobs article,
   #jobs dl,
-  #cl article,
-  #skills div,
   #ab {
     grid-template-columns: 1fr;
   }
-  #cl .net ul {
+  .pj .net ul {
     grid-template-columns: 1fr 1fr;
     padding: 0 16px 10px;
     gap: 0 18px;
@@ -987,7 +1080,7 @@ input[type="range"] {
   #jobs dl {
     gap: 16px;
   }
-  #cl pre {
+  .pj pre {
     font-size: 12.5px;
     padding: 18px 16px;
   }
@@ -1005,33 +1098,34 @@ input[type="range"] {
     margin-top: 14px;
   }
 }
-@media (max-aspect-ratio: 1/1) and (max-height: 690px) {
-  .lead {
-    display: none;
+@media (min-aspect-ratio: 1/1) and (max-height: 800px) {
+  .area h2 {
+    font-size: 52px;
   }
-}
-@media (min-aspect-ratio: 1/1) and (max-height: 760px) {
-  .case p {
-    margin-top: 11px;
+  .abre .bd {
+    padding-block: 80px 20px;
   }
-  .case {
-    font-size: 16.5px;
+  .sum1 {
+    margin-top: 10px;
+    font-size: 18px;
   }
-  .case h2 {
-    font-size: 34px;
+  .caso {
+    margin-top: 18px;
   }
-  .cb,
+  .caso dl {
+    gap: 6px;
+  }
+  .caso :is(dt, dd) {
+    font-size: 16px;
+  }
   .sim {
-    margin-top: 16px;
+    margin-top: 14px;
   }
 }
 @media (max-width: 379px) {
   .lang button {
     min-width: 29px;
     font-size: 14.5px;
-  }
-  #sd {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1047,7 +1141,7 @@ input[type="range"] {
     </style>
   </head>
   <body>
-    <a class="skip" href="#sup" data-t="skip">Pular para o conteúdo</a>
+    <a class="skip" href="#seg" data-t="skip">Pular para o conteúdo</a>
     <div id="stage">
       <canvas id="c" aria-hidden="true"></canvas>
       <div id="veil"></div>
@@ -1056,10 +1150,10 @@ input[type="range"] {
       <a class="me" href="#top">Luigi Bertoldi</a>
       <nav class="nav" id="nav" aria-label="Menu"></nav>
       <nav class="lang" aria-label="Idioma">
-        <button data-l="pt" lang="pt" aria-label="Português">PT</button
-        ><button data-l="en" lang="en" aria-label="English">EN</button
-        ><button data-l="es" lang="es" aria-label="Español">ES</button
-        ><button data-l="it" lang="it" aria-label="Italiano">IT</button
+        <button data-l="pt" lang="pt" aria-label="PT, Português">PT</button
+        ><button data-l="en" lang="en" aria-label="EN, English">EN</button
+        ><button data-l="es" lang="es" aria-label="ES, Español">ES</button
+        ><button data-l="it" lang="it" aria-label="IT, Italiano">IT</button
         ><button id="lt" type="button" aria-pressed="false">
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 8.2h7.2L14 5.4v9.2l-3.800-2.800H3zM6 8.200v3.600M16.600 7.400l1.900-1.100M16.900 10h2.200M16.600 12.600l1.900 1.100" />
@@ -1086,6 +1180,7 @@ input[type="range"] {
             <p id="sp" role="status"></p>
             <p class="ask" data-t="dn_p">E agora, quem resolve?</p>
             <button class="btn" id="call" type="button" data-t="dn_b">Chamar o Luigi</button>
+            <button class="snd" type="button" aria-pressed="false"></button>
             <p class="hint" data-t="hint">O mouse é a sua lanterna.</p>
           </div>
           <div id="up">
@@ -1100,81 +1195,108 @@ input[type="range"] {
                 <a data-t="mail" href="mailto:luigigbertoldi@gmail.com">E-mail</a>
               </p>
             </div>
-            <dl id="spec"></dl>
+            <nav id="ars">
+              <a href="#seg"><b data-p="ar.seg.h">Segurança</b><span data-p="ar.seg.s">Avalio software antes de liberar, corrijo falhas nos computadores e controlo quem acessa o quê.</span></a>
+              <a href="#red"><b data-p="ar.red.h">Redes</b><span data-p="ar.red.s">Mantenho Wi-Fi e links funcionando e sei quando algo cai antes do primeiro chamado.</span></a>
+              <a href="#nuv"><b data-p="ar.nuv.h">Nuvem</b><span data-p="ar.nuv.s">Cuido de contas, grupos e computadores pela nuvem, da entrada ao desligamento de cada pessoa.</span></a>
+              <a href="#sup"><b data-p="ar.sup.h">Suporte</b><span data-p="ar.sup.s">Atendo do primeiro contato à causa raiz e deixo o caminho escrito para o time.</span></a>
+            </nav>
           </div>
         </div>
       </section>
-      <section class="ch see case" id="sup" data-c="3">
-        <div class="bd">
-          <h2>Desliguei a internet do escritório para testar a reserva</h2>
-          <p class="p1">O escritório depende de dois links de internet, e era preciso provar que um assume quando o outro falha. Desliguei o link principal em um teste planejado com o fornecedor e medi a troca.</p>
-          <p class="p2">Repeti no sentido contrário, porque cada rede do escritório usa um link principal diferente.</p>
-          <div class="sim">
-            <button class="btn go1" type="button"></button>
-            <p class="say" role="status"></p>
-            <small data-t="sim">Simulação. Nenhum dado real da empresa.</small>
+      <section class="ch area" id="seg">
+        <div class="abre">
+          <div class="bd">
+            <h2 data-p="ar.seg.h">Segurança</h2>
+            <p class="sum1" data-p="ar.seg.s">Avalio software antes de liberar, corrijo falhas nos computadores e controlo quem acessa o quê.</p>
+            <div class="caso" data-sim="hom">
+              <h3 data-p="cases.2.0">Por que reprovei um software com IA</h3>
+              <dl><div><dt data-p="lb.0">Problema</dt><dd data-p="cases.2.1">Uma área pediu um sistema em nuvem que teria acesso a dados fiscais da empresa.</dd></div><div><dt data-p="lb.1">O que fiz</dt><dd data-p="cases.2.2">Avaliei os 42 itens da matriz de risco e escrevi o parecer.</dd></div><div><dt data-p="lb.2">Decisão</dt><dd data-p="cases.2.3">Não aprovei com ressalvas porque faltavam login único e MFA, e as permissões eram altas demais. Pela política, isso reprova.</dd></div><div><dt data-p="lb.3">Resultado</dt><dd data-p="cases.2.4">Risco quase três vezes acima do teto, software reprovado e uma lista do que o fornecedor precisa corrigir para nova análise.</dd></div></dl>
+              <div class="sim"><button class="btn go1" type="button"></button><p class="say" role="status"></p><small data-t="sim">Simulação. Nenhum dado real da empresa.</small></div>
+            </div>
           </div>
-          <ol class="cb"></ol>
-          <p class="res2">A conexão voltou em cerca de 10 segundos. Agora o próprio time sabe repetir o teste.</p>
-          <p class="tl"></p>
+          <div class="win" aria-hidden="true"></div>
         </div>
+        <div class="faz">
+          <h3 data-p="do_h">O que eu faço</h3>
+          <dl><div><dt data-p="ar.seg.do.0.0">Risco de software</dt><dd data-p="ar.seg.do.0.1">Cada programa novo passa por uma matriz de 42 itens antes de entrar na empresa.</dd></div><div><dt data-p="ar.seg.do.1.0">Proteção dos notebooks</dt><dd data-p="ar.seg.do.1.1">Correção de falhas de criptografia, antivírus e firewall.</dd></div><div><dt data-p="ar.seg.do.2.0">Navegação segura</dt><dd data-p="ar.seg.do.2.1">Administração do Zscaler.</dd></div><div><dt data-p="ar.seg.do.3.0">Acesso protegido</dt><dd data-p="ar.seg.do.3.1">MFA, login único e permissões conforme a função da pessoa.</dd></div></dl>
+          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.seg.tl">Zscaler, Acesso Condicional, MFA, SSO, análise de risco, LGPD</span></p>
+        </div>
+        <article class="pj">
+          <figure data-fig="4"></figure>
+          <div><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.4.0">Este site</h3><p data-p="pj.4.1">Sem anúncio, sem cookie e sem rastreador. O corredor foi modelado no Blender e roda ao vivo no navegador.</p><ul data-ul="4"></ul><p class="tl" data-p="pj.4.2">CSP, SPF, DMARC, Three.js, Blender</p><p class="lks" data-lk="4"></p></div>
+        </article>
       </section>
-      <section class="ch see case" id="acc" data-c="0">
-        <div class="bd">
-          <h2>Contas na entrada e na saída de pessoas</h2>
-          <p class="p1">Cada pessoa que entra precisa de conta, grupos e gestor corretos. Cada pessoa que sai não pode deixar acesso aberto. Documentei a criação de contas no Entra ID com PowerShell e Microsoft Graph e escrevi o roteiro de desligamento.</p>
-          <p class="p2">Revisei o código antes de documentar, procurando falhas de segurança e o que acontece se ele parar no meio.</p>
-          <div class="sim">
-            <button class="btn go1" type="button"></button>
-            <p class="say" role="status"></p>
-            <small data-t="sim">Simulação. Nenhum dado real da empresa.</small>
+      <section class="ch area" id="red">
+        <div class="abre">
+          <div class="bd">
+            <h2 data-p="ar.red.h">Redes</h2>
+            <p class="sum1" data-p="ar.red.s">Mantenho Wi-Fi e links funcionando e sei quando algo cai antes do primeiro chamado.</p>
+            <div class="caso" data-sim="sup">
+              <h3 data-p="cases.3.0">Desliguei a internet do escritório para testar a reserva</h3>
+              <dl><div><dt data-p="lb.0">Problema</dt><dd data-p="cases.3.1">O escritório depende de dois links de internet, e era preciso provar que um assume quando o outro falha.</dd></div><div><dt data-p="lb.1">O que fiz</dt><dd data-p="cases.3.2">Desliguei o link principal em um teste planejado com o fornecedor e medi a troca.</dd></div><div><dt data-p="lb.2">Decisão</dt><dd data-p="cases.3.3">Repeti no sentido contrário, porque cada rede do escritório usa um link principal diferente.</dd></div><div><dt data-p="lb.3">Resultado</dt><dd data-p="cases.3.4">A conexão voltou em cerca de 10 segundos. Agora o próprio time sabe repetir o teste.</dd></div></dl>
+              <div class="sim"><button class="btn go1" type="button"></button><p class="say" role="status"></p><small data-t="sim">Simulação. Nenhum dado real da empresa.</small></div>
+            </div>
           </div>
-          <ol class="cb"></ol>
-          <p class="res2">Um procedimento com conferência item a item, que qualquer pessoa autorizada do time consegue seguir.</p>
-          <p class="tl"></p>
+          <div class="win" aria-hidden="true"></div>
         </div>
+        <div class="faz">
+          <h3 data-p="do_h">O que eu faço</h3>
+          <dl><div><dt data-p="ar.red.do.0.0">Wi-Fi</dt><dd data-p="ar.red.do.0.1">Pontos de acesso, VLANs e sobrecarga, em UniFi e Ruijie Cloud.</dd></div><div><dt data-p="ar.red.do.1.0">Links de internet</dt><dd data-p="ar.red.do.1.1">Testes planejados de troca entre o link principal e o reserva.</dd></div><div><dt data-p="ar.red.do.2.0">Monitoramento</dt><dd data-p="ar.red.do.2.1">NOC criado em Python e Flask, com alertas e relatórios. Zabbix em implantação.</dd></div><div><dt data-p="ar.red.do.3.0">Conexão com clientes</dt><dd data-p="ar.red.do.3.1">Liberação de IPs, validação de rotas e análise de regras de firewall.</dd></div></dl>
+          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.red.tl">UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix (em implantação), Python, Flask</span></p>
+        </div>
+        <article class="pj">
+          <figure data-fig="1"></figure>
+          <div><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.1.0">Painel de rede</h3><p data-p="pj.1.1">Mostra em uma TV se os pontos de Wi-Fi estão no ar ou cheios. A rede é inventada, e dá para derrubar um ponto e ver o aviso.</p><ul data-ul="1"></ul><p class="tl" data-p="pj.1.2">Python, Flask, testes automáticos</p><p class="lks" data-lk="1"></p></div>
+        </article>
       </section>
-      <section class="ch see case" id="hom" data-c="2">
-        <div class="bd">
-          <h2>Por que reprovei um software com IA</h2>
-          <p class="p1">Uma área pediu um sistema em nuvem que teria acesso a dados fiscais da empresa. Avaliei os 42 itens da matriz de risco e escrevi o parecer.</p>
-          <p class="p2">Não aprovei com ressalvas porque faltavam login único e MFA, e as permissões eram altas demais. Pela política, isso reprova.</p>
-          <div class="sim">
-            <button class="btn go1" type="button"></button>
-            <p class="say" role="status"></p>
-            <small data-t="sim">Simulação. Nenhum dado real da empresa.</small>
+      <section class="ch area" id="nuv">
+        <div class="abre">
+          <div class="bd">
+            <h2 data-p="ar.nuv.h">Nuvem</h2>
+            <p class="sum1" data-p="ar.nuv.s">Cuido de contas, grupos e computadores pela nuvem, da entrada ao desligamento de cada pessoa.</p>
+            <div class="caso" data-sim="acc">
+              <h3 data-p="cases.0.0">Contas na entrada e na saída de pessoas</h3>
+              <dl><div><dt data-p="lb.0">Problema</dt><dd data-p="cases.0.1">Cada pessoa que entra precisa de conta, grupos e gestor corretos. Cada pessoa que sai não pode deixar acesso aberto.</dd></div><div><dt data-p="lb.1">O que fiz</dt><dd data-p="cases.0.2">Documentei a criação de contas no Entra ID com PowerShell e Microsoft Graph e escrevi o roteiro de desligamento.</dd></div><div><dt data-p="lb.2">Decisão</dt><dd data-p="cases.0.3">Revisei o código antes de documentar, procurando falhas de segurança e o que acontece se ele parar no meio.</dd></div><div><dt data-p="lb.3">Resultado</dt><dd data-p="cases.0.4">Um procedimento com conferência item a item, que qualquer pessoa autorizada do time consegue seguir.</dd></div></dl>
+              <div class="sim"><button class="btn go1" type="button"></button><p class="say" role="status"></p><small data-t="sim">Simulação. Nenhum dado real da empresa.</small></div>
+            </div>
           </div>
-          <ol class="cb"></ol>
-          <p class="res2">Risco quase três vezes acima do teto, software reprovado e uma lista do que o fornecedor precisa corrigir para nova análise.</p>
-          <p class="tl"></p>
+          <div class="win" aria-hidden="true"></div>
         </div>
+        <div class="faz">
+          <h3 data-p="do_h">O que eu faço</h3>
+          <dl><div><dt data-p="ar.nuv.do.0.0">Contas e grupos</dt><dd data-p="ar.nuv.do.0.1">Administração do Entra ID e do Google Workspace.</dd></div><div><dt data-p="ar.nuv.do.1.0">Computadores</dt><dd data-p="ar.nuv.do.1.1">Windows, macOS e Ubuntu no Intune, com aplicativos liberados por grupo.</dd></div><div><dt data-p="ar.nuv.do.2.0">Automação</dt><dd data-p="ar.nuv.do.2.1">Script que acabou com a configuração manual e piloto de entrada dos Macs.</dd></div><div><dt data-p="ar.nuv.do.3.0">Azure</dt><dd data-p="ar.nuv.do.3.1">Máquinas virtuais, em nível básico.</dd></div></dl>
+          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.nuv.tl">Entra ID, Intune, Microsoft 365, Google Workspace, Active Directory, Microsoft Graph, PowerShell, Azure (básico)</span></p>
+        </div>
+        <article class="pj">
+          <figure data-fig="2"></figure>
+          <div><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.2.0">Desligamento de usuário</h3><p data-p="pj.2.1">Bloqueia a conta, encerra as sessões, tira grupos e licenças e confere o resultado. Antes de mudar, mostra o que vai fazer. Testado com dados simulados.</p><ul data-ul="2"></ul><p class="tl" data-p="pj.2.2">PowerShell, Entra ID, Microsoft Graph</p><p class="lks" data-lk="2"></p></div>
+        </article>
       </section>
-      <section class="ch see case" id="noc" data-c="1">
-        <div class="bd">
-          <h2>O painel que vigia a rede</h2>
-          <p class="p1">O time precisava saber que um ponto de Wi-Fi falhou antes de alguém abrir chamado. Criei um NOC em Python e Flask que lê a API dos equipamentos e mostra pontos de acesso e links.</p>
-          <p class="p2">A sobrecarga é medida por rádio, não por aparelho, para evitar alarme falso. Nenhuma ação na rede roda sem autorização.</p>
-          <div class="sim">
-            <button class="btn go1" type="button"></button>
-            <p class="say" role="status"></p>
-            <small data-t="sim">Simulação. Nenhum dado real da empresa.</small>
+      <section class="ch area" id="sup">
+        <div class="abre cheia">
+          <div class="bd">
+            <h2 data-p="ar.sup.h">Suporte</h2>
+            <p class="sum1" data-p="ar.sup.s">Atendo do primeiro contato à causa raiz e deixo o caminho escrito para o time.</p>
           </div>
-          <ol class="cb"></ol>
-          <p class="res2">O painel fica ligado 24 horas e a falha aparece na tela do time.</p>
-          <p class="tl"></p>
+          <article class="pj">
+          <figure data-fig="3"></figure>
+          <div><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.3.0">Portal de chamados</h3><p data-p="pj.3.1">Organiza chamados de TI com busca, filtros e o mais urgente no topo. Nasceu em uma indústria e foi refeito com dados inventados.</p><ul data-ul="3"></ul><p class="tl" data-p="pj.3.2">HTML, CSS, JavaScript, testes automáticos</p><p class="lks" data-lk="3"></p></div>
+        </article>
         </div>
+        <div class="faz">
+          <h3 data-p="do_h">O que eu faço</h3>
+          <dl><div><dt data-p="ar.sup.do.0.0">Atendimento N1 e N2</dt><dd data-p="ar.sup.do.0.1">Presencial e remoto, com análise do incidente até a causa raiz.</dd></div><div><dt data-p="ar.sup.do.1.0">Chamados</dt><dd data-p="ar.sup.do.1.1">Gestão da fila no Zendesk e no Jira.</dd></div><div><dt data-p="ar.sup.do.2.0">Documentação</dt><dd data-p="ar.sup.do.2.1">Manuais e base de conhecimento no Confluence.</dd></div><div><dt data-p="ar.sup.do.3.0">TI de uma indústria</dt><dd data-p="ar.sup.do.3.1">Servidores, estações, Active Directory, backup e impressão. Eu era o único da área.</dd></div></dl>
+          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.sup.tl">Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence, SQL, Git</span></p>
+        </div>
+        <article class="pj">
+          <figure data-fig="0"></figure>
+          <div><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.0.0">Bot de monitoramento e alertas</h3><p data-p="pj.0.1">Roda 24 horas em um servidor Windows meu. Lê APIs em tempo real, avisa no Telegram e responde perguntas com IA. O código aberto é uma versão genérica.</p><ul data-ul="0"></ul><p class="tl" data-p="pj.0.2">Python, APIs REST, Telegram, API do Claude</p><p class="lks" data-lk="0"></p></div>
+        </article>
       </section>
       <section class="ch solid" id="ex">
         <h2 data-t="ex_h">Experiência</h2>
         <div id="jobs"></div>
-      </section>
-      <section class="ch solid" id="pj">
-        <h2 data-t="pj_h">Projetos</h2>
-        <div id="cl"></div>
-      </section>
-      <section class="ch solid" id="sk">
-        <h2 data-t="sk_h">Ferramentas</h2>
-        <div id="skills"></div>
       </section>
       <section class="ch solid" id="ab">
         <img src="assets/luigi-de9cf25c.jpg" width="640" height="800" loading="lazy" decoding="async" alt="Luigi Bertoldi" />
@@ -1184,10 +1306,10 @@ input[type="range"] {
           <p id="langs"></p>
         </div>
       </section>
-      <section class="ch see end" id="ct">
+      <section class="ch end" id="ct">
         <div>
           <h2 data-t="ct_h">Contato</h2>
-          <p data-t="ct_p">Procuro vagas de nível pleno em infraestrutura, gestão de acessos, nuvem, segurança e suporte N2. Moro em Blumenau e aceito trabalho remoto, híbrido ou presencial.</p>
+          <p data-t="ct_p">Quer saber mais sobre um projeto daqui ou conversar sobre infraestrutura e segurança? É só me chamar. Moro em Blumenau.</p>
           <div class="links">
             <a href="mailto:luigigbertoldi@gmail.com">luigigbertoldi@gmail.com</a>
             <a href="https://www.linkedin.com/in/luigibertoldi" target="_blank" rel="noopener">LinkedIn</a>

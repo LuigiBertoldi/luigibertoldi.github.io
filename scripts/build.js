@@ -47,18 +47,53 @@ const person = {
   sameAs: ["https://www.linkedin.com/in/luigibertoldi", "https://github.com/LuigiBertoldi"],
 };
 
+/* as quatro areas tem sempre a mesma forma: resumo, caso, o que faço, ferramentas e um projeto */
+const t = (path, tag = "p", cls = "") => `<${tag}${cls ? ` class="${cls}"` : ""} data-p="${path}"></${tag}>`;
+const AREAS = [
+  { id: "seg", caso: 2, sim: "hom", projeto: 4 },
+  { id: "red", caso: 3, sim: "sup", projeto: 1 },
+  { id: "nuv", caso: 0, sim: "acc", projeto: 2 },
+  { id: "sup", mostra: 3, projeto: 0 },
+];
+const project = (n) => `<article class="pj">
+          <figure data-fig="${n}"></figure>
+          <div>${t("op", "p", "op")}${t(`pj.${n}.0`, "h3")}${t(`pj.${n}.1`)}<ul data-ul="${n}"></ul>${t(`pj.${n}.2`, "p", "tl")}<p class="lks" data-lk="${n}"></p></div>
+        </article>`;
+const area = ({ id, caso, sim, mostra, projeto }) => `      <section class="ch area" id="${id}">
+        <div class="abre${sim ? "" : " cheia"}">
+          <div class="bd">
+            ${t(`ar.${id}.h`, "h2")}
+            ${t(`ar.${id}.s`, "p", "sum1")}
+${
+  sim
+    ? `            <div class="caso" data-sim="${sim}">
+              ${t(`cases.${caso}.0`, "h3")}
+              <dl>${[1, 2, 3, 4].map((k) => `<div>${t(`lb.${k - 1}`, "dt")}${t(`cases.${caso}.${k}`, "dd")}</div>`).join("")}</dl>
+              <div class="sim"><button class="btn go1" type="button"></button><p class="say" role="status"></p><small data-t="sim"></small></div>
+            </div>
+          </div>
+          <div class="win" aria-hidden="true"></div>`
+    : `          </div>
+          ${project(mostra)}`
+}
+        </div>
+        <div class="faz">
+          ${t("do_h", "h3")}
+          <dl>${[0, 1, 2, 3].map((k) => `<div>${t(`ar.${id}.do.${k}.0`, "dt")}${t(`ar.${id}.do.${k}.1`, "dd")}</div>`).join("")}</dl>
+          <p class="fer">${t("tl_h", "b")} ${t(`ar.${id}.tl`, "span")}</p>
+        </div>
+        ${project(projeto)}
+      </section>`;
+const home = AREAS.map(({ id }) => `              <a href="#${id}">${t(`ar.${id}.h`, "b")}${t(`ar.${id}.s`, "span")}</a>`).join("\n");
+
 // O texto em portugues ja vai escrito no HTML, para buscadores e leitores sem JavaScript.
+const at = (path) => path.split(".").reduce((o, k) => o?.[k], T.pt) ?? "";
 const fill = (html) =>
   html
+    .replace("__AREAS__", () => AREAS.map(area).join("\n"))
+    .replace("__HOME__", () => home)
     .replace(/data-t="(\w+)"([^>]*)><\/(\w+)/g, (m, k, rest, tag) => `data-t="${k}"${rest}>${T.pt[k] ?? ""}</${tag}`)
-    .replace(/data-c="(\d)"([\s\S]*?)<\/section>/g, (m, n, body) => {
-      const c = T.pt.cases[n];
-      return `data-c="${n}"${body
-        .replace("<h2></h2>", `<h2>${c[0]}</h2>`)
-        .replace('<p class="p1"></p>', `<p class="p1">${c[1]} ${c[2]}</p>`)
-        .replace('<p class="p2"></p>', `<p class="p2">${c[3]}</p>`)
-        .replace('<p class="res2"></p>', `<p class="res2">${c[4]}</p>`)}</section>`;
-    });
+    .replace(/data-p="([\w.]+)"><\/(\w+)/g, (m, k, tag) => `data-p="${k}">${at(k)}</${tag}`);
 
 const html = fill(readFileSync("src/page.html", "utf8"))
   .replace("__LD__", () => JSON.stringify(person))

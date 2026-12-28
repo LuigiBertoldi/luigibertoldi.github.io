@@ -187,3 +187,57 @@ export function portalDemo(l, img, url, title) {
   box.append(img, b);
   return box;
 }
+
+/* confere de verdade, no navegador de quem visita, o que o texto promete */
+export function secDemo(l) {
+  const w = T[l].w.sec,
+    box = el("div", "demo sec"),
+    ul = el("ul");
+  const checks = [
+    () => [location.protocol === "https:", location.protocol === "https:" ? w.yes : w.nao],
+    () => {
+      const n = document.cookie.split(";").filter((x) => x.trim()).length;
+      return [n === 0, String(n)];
+    },
+    () => {
+      const n = performance.getEntriesByType("resource").filter((r) => /^http/.test(r.name) && new URL(r.name).origin !== location.origin).length;
+      return [n === 0, String(n)];
+    },
+    () => {
+      const on = !!document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+      return [on, on ? w.on : w.nao];
+    },
+    () => [top === self, top === self ? w.nao : w.yes],
+  ];
+  const rows = w.r.map((x) => {
+    const li = el("li"),
+      v = el("span"),
+      s = el("strong", "", w.wait);
+    li.append(el("b", "", x), v, s);
+    ul.append(li);
+    return [li, v, s];
+  });
+  const b = btn(w.b, () => {
+    b.disabled = true;
+    rows.forEach(([li, v, s]) => {
+      li.className = "";
+      v.textContent = "";
+      s.textContent = w.wait;
+    });
+    rows.forEach(([li, v, s], i) =>
+      later(
+        () => {
+          const [ok, val] = checks[i]();
+          li.className = ok ? "ok" : "ruim";
+          v.textContent = val;
+          s.textContent = ok ? w.ok : w.no;
+          if (i === rows.length - 1) b.disabled = false;
+        },
+        250 + i * 350,
+      ),
+    );
+  });
+  ul.setAttribute("aria-live", "polite");
+  box.append(ul, b);
+  return box;
+}

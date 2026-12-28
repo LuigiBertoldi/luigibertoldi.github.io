@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta
       name="description"
-      content="Portfólio de Luigi Bertoldi, analista de infraestrutura de TI em Blumenau: casos reais em gestão de acessos, nuvem, segurança, automação e suporte N2."
+      content="Portfólio de Luigi Bertoldi, analista de infraestrutura de TI em Blumenau: segurança, redes, nuvem e suporte, com casos reais e projetos para testar."
     />
     <link rel="canonical" href="https://luigibertoldi.com.br/" />
     <link rel="alternate" hreflang="pt" href="https://luigibertoldi.com.br/?l=pt" />
@@ -24,7 +24,7 @@
     <meta property="og:title" content="Luigi Bertoldi, infraestrutura, acessos e segurança de TI" />
     <meta
       property="og:description"
-      content="Entre em um data center no apagão, religue a luz e ande por quatro casos reais de gestão de acessos, segurança, monitoramento e automação."
+      content="Segurança, redes, nuvem e suporte: o que faço em cada área, com casos reais e projetos para testar na página."
     />
     <meta property="og:image" content="https://luigibertoldi.com.br/capa.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -46,7 +46,7 @@ __CSS__
     </style>
   </head>
   <body>
-    <a class="skip" href="#sup" data-t="skip"></a>
+    <a class="skip" href="#seg" data-t="skip"></a>
     <div id="stage">
       <canvas id="c" aria-hidden="true"></canvas>
       <div id="veil"></div>
@@ -55,10 +55,10 @@ __CSS__
       <a class="me" href="#top">Luigi Bertoldi</a>
       <nav class="nav" id="nav" aria-label="Menu"></nav>
       <nav class="lang" aria-label="Idioma">
-        <button data-l="pt" lang="pt" aria-label="Português">PT</button
-        ><button data-l="en" lang="en" aria-label="English">EN</button
-        ><button data-l="es" lang="es" aria-label="Español">ES</button
-        ><button data-l="it" lang="it" aria-label="Italiano">IT</button
+        <button data-l="pt" lang="pt" aria-label="PT, Português">PT</button
+        ><button data-l="en" lang="en" aria-label="EN, English">EN</button
+        ><button data-l="es" lang="es" aria-label="ES, Español">ES</button
+        ><button data-l="it" lang="it" aria-label="IT, Italiano">IT</button
         ><button id="lt" type="button" aria-pressed="false">
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 8.2h7.2L14 5.4v9.2l-3.800-2.800H3zM6 8.200v3.600M16.600 7.400l1.900-1.100M16.900 10h2.200M16.600 12.600l1.900 1.100" />
@@ -85,6 +85,7 @@ __CSS__
             <p id="sp" role="status"></p>
             <p class="ask" data-t="dn_p"></p>
             <button class="btn" id="call" type="button" data-t="dn_b"></button>
+            <button class="snd" type="button" aria-pressed="false"></button>
             <p class="hint" data-t="hint"></p>
           </div>
           <div id="up">
@@ -99,81 +100,16 @@ __CSS__
                 <a data-t="mail" href="mailto:luigigbertoldi@gmail.com"></a>
               </p>
             </div>
-            <dl id="spec"></dl>
+            <nav id="ars">
+__HOME__
+            </nav>
           </div>
         </div>
       </section>
-      <section class="ch see case" id="sup" data-c="3">
-        <div class="bd">
-          <h2></h2>
-          <p class="p1"></p>
-          <p class="p2"></p>
-          <div class="sim">
-            <button class="btn go1" type="button"></button>
-            <p class="say" role="status"></p>
-            <small data-t="sim"></small>
-          </div>
-          <ol class="cb"></ol>
-          <p class="res2"></p>
-          <p class="tl"></p>
-        </div>
-      </section>
-      <section class="ch see case" id="acc" data-c="0">
-        <div class="bd">
-          <h2></h2>
-          <p class="p1"></p>
-          <p class="p2"></p>
-          <div class="sim">
-            <button class="btn go1" type="button"></button>
-            <p class="say" role="status"></p>
-            <small data-t="sim"></small>
-          </div>
-          <ol class="cb"></ol>
-          <p class="res2"></p>
-          <p class="tl"></p>
-        </div>
-      </section>
-      <section class="ch see case" id="hom" data-c="2">
-        <div class="bd">
-          <h2></h2>
-          <p class="p1"></p>
-          <p class="p2"></p>
-          <div class="sim">
-            <button class="btn go1" type="button"></button>
-            <p class="say" role="status"></p>
-            <small data-t="sim"></small>
-          </div>
-          <ol class="cb"></ol>
-          <p class="res2"></p>
-          <p class="tl"></p>
-        </div>
-      </section>
-      <section class="ch see case" id="noc" data-c="1">
-        <div class="bd">
-          <h2></h2>
-          <p class="p1"></p>
-          <p class="p2"></p>
-          <div class="sim">
-            <button class="btn go1" type="button"></button>
-            <p class="say" role="status"></p>
-            <small data-t="sim"></small>
-          </div>
-          <ol class="cb"></ol>
-          <p class="res2"></p>
-          <p class="tl"></p>
-        </div>
-      </section>
+__AREAS__
       <section class="ch solid" id="ex">
         <h2 data-t="ex_h"></h2>
         <div id="jobs"></div>
-      </section>
-      <section class="ch solid" id="pj">
-        <h2 data-t="pj_h"></h2>
-        <div id="cl"></div>
-      </section>
-      <section class="ch solid" id="sk">
-        <h2 data-t="sk_h"></h2>
-        <div id="skills"></div>
       </section>
       <section class="ch solid" id="ab">
         <img src="__PHOTO__" width="640" height="800" loading="lazy" decoding="async" alt="Luigi Bertoldi" />
@@ -183,7 +119,7 @@ __CSS__
           <p id="langs"></p>
         </div>
       </section>
-      <section class="ch see end" id="ct">
+      <section class="ch end" id="ct">
         <div>
           <h2 data-t="ct_h"></h2>
           <p data-t="ct_p"></p>

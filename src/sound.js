@@ -1,7 +1,9 @@
 // Som do corredor, feito na hora pelo navegador. Comeca desligado; so toca se a pessoa ligar.
 let C = null,
   out = null,
-  on = false;
+  on = false,
+  room = null,
+  live = 1;
 function boot() {
   C = new (window.AudioContext || window.webkitAudioContext)();
   out = C.createGain();
@@ -23,6 +25,20 @@ function boot() {
   g.gain.value = 0.5;
   s.connect(f).connect(g).connect(out);
   s.start();
+  /* zumbido da rede eletrica nas lampadas, que some no apagao junto com as ventoinhas */
+  room = C.createGain();
+  room.gain.value = live;
+  g.disconnect();
+  g.connect(room).connect(out);
+  [[120, 0.045], [240, 0.02], [360, 0.008]].forEach(([hz, vol]) => {
+    const o = C.createOscillator(),
+      k = C.createGain();
+    o.type = "triangle";
+    o.frequency.value = hz;
+    k.gain.value = vol;
+    o.connect(k).connect(room);
+    o.start();
+  });
 }
 function hit(freq, len, vol, type = "sine", noise = 0) {
   if (!on) return;
@@ -51,6 +67,18 @@ function hit(freq, len, vol, type = "sine", noise = 0) {
   s.start(t);
 }
 export const sound = {
+  get on() {
+    return on;
+  },
+  /* energia cai: as ventoinhas param aos poucos. volta: sobem de novo */
+  power(v) {
+    live = v ? 1 : 0.06;
+    room?.gain.setTargetAtTime(live, C.currentTime, v ? 1.1 : 0.5);
+  },
+  /* estalos do fio em curto */
+  spark() {
+    for (let i = 0; i < 5; i++) setTimeout(() => hit(2400 + Math.random() * 1800, 0.03, 0.12, "square", 0.02), Math.random() * 260);
+  },
   toggle() {
     if (!C) boot();
     on = !on;

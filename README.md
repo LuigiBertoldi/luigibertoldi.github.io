@@ -2,18 +2,18 @@
 
 **Ver no ar: [luigibertoldi.com.br](https://luigibertoldi.com.br)**
 
-Sou analista de infraestrutura em Blumenau (SC) e trabalho com gestão de acessos, segurança, monitoramento e automação. Este site mostra quatro casos reais do meu trabalho.
+Sou analista de infraestrutura em Blumenau (SC) e trabalho com segurança, redes, nuvem e suporte. Este site mostra o que faço em cada uma dessas áreas, com casos reais e projetos para testar.
 
 ![Corredor de um data center às escuras, com um letreiro de LED vermelho escrito "Caiu tudo."](capa.jpg)
 
 ## Como funciona
 
-O site abre no meio de um apagão, dentro de um data center. O mouse vira lanterna e a página pergunta quem resolve. Ao chamar, a luz volta módulo por módulo e a pessoa anda pelo corredor até cada caso. Cada caso muda o lugar de verdade:
+O site abre no meio de um apagão, dentro de um data center. O mouse vira lanterna e a página pergunta quem resolve. Ao chamar, a luz volta e aparecem as quatro áreas. Todas seguem a mesma ordem: um caso, o que eu faço, as ferramentas e um projeto.
 
-- **Queda de internet:** o corredor apaga, o letreiro conta 10 segundos e a luz passa dos cabos laranja para os azuis.
-- **Desligamento de usuário:** a porta de vidro fecha e o letreiro muda para acesso encerrado.
-- **Avaliação de software:** um rack tem 42 posições e a matriz de risco tem 42 itens. As duas que reprovaram ficam vermelhas.
-- **Painel de rede:** um ponto cai no mapa e o alerta aparece na parede de telas.
+- **Segurança:** um rack tem 42 posições e a matriz de risco tem 42 itens. As duas que reprovaram ficam vermelhas. Um botão confere, na hora, as proteções do próprio site.
+- **Redes:** o corredor apaga, o letreiro conta 10 segundos e a luz passa dos cabos laranja para os azuis.
+- **Nuvem:** a porta de vidro fecha quando o acesso de uma pessoa inventada é encerrado.
+- **Suporte:** o portal de chamados abre dentro da página.
 
 Os projetos têm uma versão pequena que funciona na própria página, com as mesmas regras do código publicado.
 
@@ -50,7 +50,7 @@ src/dc.js            corredor: luz, lanterna, reflexo do piso, porta, faíscas e
 src/panel.js         letreiros de LED e parede de telas
 src/sound.js         sons feitos na hora pelo navegador
 src/demos.js         versões dos projetos que rodam na página
-src/main.js          rolagem, idiomas, casos e montagem dos textos
+src/main.js          rolagem, idiomas, simulações e montagem dos textos
 src/texts.js         textos em português, inglês, espanhol e italiano
 src/page.html        estrutura
 src/style.css        estilos
@@ -65,7 +65,7 @@ Feito com [Three.js](https://threejs.org) (MIT), [Blender](https://www.blender.o
 
 ## In English
 
-I'm an IT infrastructure analyst in Brazil working with access management, security, monitoring and automation. This site shows four real cases from my work, in four languages.
+I'm an IT infrastructure analyst in Brazil working with security, networks, cloud and support. This site shows what I do in each area, with real cases and projects you can try, in four languages.
 
 ## Contato
 

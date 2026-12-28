@@ -1,53 +1,8 @@
 // Textos do site nos quatro idiomas.
 export const T = {
   pt: {
-    flow: [
-      [
-        "Conta bloqueada",
-        "Sessões encerradas",
-        "Grupos e licenças fora",
-        "+Conferência no fim"
-      ],
-      [
-        "Equipamentos de rede",
-        "API",
-        "NOC em Python e Flask",
-        "+Tela do time"
-      ],
-      [
-        "Pedido da área",
-        "42 itens de risco",
-        [
-          "-Sem login único",
-          "-Sem MFA"
-        ],
-        "-Reprovado, com lista de correções"
-      ],
-      [
-        "Escritório",
-        [
-          "-Link principal desligado",
-          "+Link reserva assume"
-        ],
-        "+Internet de volta em cerca de 10 segundos"
-      ]
-    ],
-    figs: [
-      "Avisos do bot no Telegram",
-      "Tela do painel de rede com um ponto fora do ar",
-      "Trecho do script",
-      "Tela do portal com chamados inventados",
-      "Este site, com o rack montado"
-    ],
     cv: "Currículo em PDF",
     demo: "Abrir a demonstração",
-    tools: "Ferramentas",
-    ct_tools: [
-      "Entra ID, PowerShell, Microsoft Graph",
-      "Python, Flask, API REST",
-      "Matriz de risco, SSO, MFA",
-      "Dois links de internet, teste planejado de troca"
-    ],
     skip: "Pular para o conteúdo",
     role: "Infraestrutura, acessos e segurança de TI",
     lead: "Cuido dos acessos, da rede e da segurança dos computadores. Antes, fui o único responsável pela TI de uma indústria.",
@@ -59,10 +14,11 @@ export const T = {
     sim: "Simulação. Nenhum dado real da empresa.",
     menu: "Menu",
     nav: [
-      "Casos",
-      "Projetos",
+      "Segurança",
+      "Redes",
+      "Nuvem",
+      "Suporte",
       "Experiência",
-      "Sobre",
       "Contato"
     ],
     cases: [
@@ -95,7 +51,6 @@ export const T = {
         "A conexão voltou em cerca de 10 segundos. Agora o próprio time sabe repetir o teste."
       ]
     ],
-    sk_h: "Ferramentas",
     skills: [
       [
         "Suporte N1 e N2",
@@ -119,7 +74,6 @@ export const T = {
       ]
     ],
     pj_h: "Projetos",
-    dec: "Decisões técnicas",
     pj: [
       [
         "Bot de monitoramento e alertas",
@@ -169,14 +123,15 @@ export const T = {
         ]
       ],
       [
-        "Este portfólio",
-        "O corredor foi modelado e iluminado no Blender e roda ao vivo no navegador. Funciona no celular, em quatro idiomas e com as animações desligadas.",
-        "Three.js, Blender, JavaScript, CSS",
+        "Este site",
+        "Sem anúncio, sem cookie e sem rastreador. O corredor foi modelado no Blender e roda ao vivo no navegador.",
+        "CSP, SPF, DMARC, Three.js, Blender",
         "https://github.com/LuigiBertoldi/luigibertoldi.github.io",
         null,
         [
-          "Site e currículos em PDF saem do mesmo arquivo de textos, então nunca ficam diferentes.",
-          "Se o aparelho não tem 3D, a página continua completa."
+          "O navegador só roda código deste endereço. Um script de fora é bloqueado.",
+          "O domínio tem SPF e DMARC, para barrar e-mail falso em nome do site.",
+          "A página não abre dentro de outra, um golpe comum para roubar cliques."
         ]
       ]
     ],
@@ -284,7 +239,7 @@ export const T = {
       ]
     ],
     ct_h: "Contato",
-    ct_p: "Procuro vagas de nível pleno em infraestrutura, gestão de acessos, nuvem, segurança e suporte N2. Moro em Blumenau e aceito trabalho remoto, híbrido ou presencial.",
+    ct_p: "Quer saber mais sobre um projeto daqui ou conversar sobre infraestrutura e segurança? É só me chamar. Moro em Blumenau.",
     who: "Analista de infraestrutura na Paytrack, em Blumenau",
     mail: "E-mail",
     light: "Apagar a luz e usar a lanterna",
@@ -306,12 +261,6 @@ export const T = {
         "Um rack tem 42 posições. A matriz de risco, 42 itens.",
         "Item {} de 42",
         "Reprovado. As duas posições vermelhas são o login único e o MFA."
-      ],
-      noc: [
-        "Derrubar um ponto de acesso",
-        "O mapa é inventado. Escolha derrubar e veja o alerta.",
-        "Um ponto parou de responder…",
-        "Alerta na tela do time. O ponto já voltou."
       ]
     },
     w: {
@@ -332,24 +281,26 @@ export const T = {
       back: "Voltar",
       sim: "Rodar com um usuário inventado",
       again: "Rodar de novo",
-      open: "Usar o portal aqui"
+      open: "Usar o portal aqui",
+      sec: {
+        b: "Conferir este site agora",
+        r: [
+          "Conexão criptografada",
+          "Cookies gravados",
+          "Arquivos vindos de fora",
+          "Regra contra código estranho",
+          "Aberto dentro de outra página"
+        ],
+        ok: "Certo",
+        no: "Atenção",
+        wait: "A conferir",
+        yes: "Sim",
+        nao: "Não",
+        on: "Ativa"
+      }
     },
-    spec: [
-      [
-        "Procuro",
-        "Nível pleno em infraestrutura, acessos, nuvem e segurança"
-      ],
-      [
-        "Formato",
-        "Remoto, híbrido ou presencial"
-      ],
-      [
-        "Idiomas",
-        "Português, italiano, inglês e espanhol"
-      ]
-    ],
     sound: "Som",
-    map: "Corredor",
+    map: "Áreas",
     pn: {
       up: [
         "LUIGI",
@@ -382,56 +333,117 @@ export const T = {
         "1 ponto fora do ar",
         "Ponto"
       ]
-    }
+    },
+    cv_p: "Procuro vagas de nível pleno em infraestrutura, gestão de acessos, nuvem, segurança e suporte N2. Moro em Blumenau e aceito trabalho remoto, híbrido ou presencial.",
+    do_h: "O que eu faço",
+    tl_h: "Ferramentas",
+    op: "Projeto com código aberto",
+    lb: [
+      "Problema",
+      "O que fiz",
+      "Decisão",
+      "Resultado"
+    ],
+    ar: {
+      seg: {
+        h: "Segurança",
+        s: "Avalio software antes de liberar, corrijo falhas nos computadores e controlo quem acessa o quê.",
+        do: [
+          [
+            "Risco de software",
+            "Cada programa novo passa por uma matriz de 42 itens antes de entrar na empresa."
+          ],
+          [
+            "Proteção dos notebooks",
+            "Correção de falhas de criptografia, antivírus e firewall."
+          ],
+          [
+            "Navegação segura",
+            "Administração do Zscaler."
+          ],
+          [
+            "Acesso protegido",
+            "MFA, login único e permissões conforme a função da pessoa."
+          ]
+        ],
+        tl: "Zscaler, Acesso Condicional, MFA, SSO, análise de risco, LGPD"
+      },
+      red: {
+        h: "Redes",
+        s: "Mantenho Wi-Fi e links funcionando e sei quando algo cai antes do primeiro chamado.",
+        do: [
+          [
+            "Wi-Fi",
+            "Pontos de acesso, VLANs e sobrecarga, em UniFi e Ruijie Cloud."
+          ],
+          [
+            "Links de internet",
+            "Testes planejados de troca entre o link principal e o reserva."
+          ],
+          [
+            "Monitoramento",
+            "NOC criado em Python e Flask, com alertas e relatórios. Zabbix em implantação."
+          ],
+          [
+            "Conexão com clientes",
+            "Liberação de IPs, validação de rotas e análise de regras de firewall."
+          ]
+        ],
+        tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix (em implantação), Python, Flask"
+      },
+      nuv: {
+        h: "Nuvem",
+        s: "Cuido de contas, grupos e computadores pela nuvem, da entrada ao desligamento de cada pessoa.",
+        do: [
+          [
+            "Contas e grupos",
+            "Administração do Entra ID e do Google Workspace."
+          ],
+          [
+            "Computadores",
+            "Windows, macOS e Ubuntu no Intune, com aplicativos liberados por grupo."
+          ],
+          [
+            "Automação",
+            "Script que acabou com a configuração manual e piloto de entrada dos Macs."
+          ],
+          [
+            "Azure",
+            "Máquinas virtuais, em nível básico."
+          ]
+        ],
+        tl: "Entra ID, Intune, Microsoft 365, Google Workspace, Active Directory, Microsoft Graph, PowerShell, Azure (básico)"
+      },
+      sup: {
+        h: "Suporte",
+        s: "Atendo do primeiro contato à causa raiz e deixo o caminho escrito para o time.",
+        do: [
+          [
+            "Atendimento N1 e N2",
+            "Presencial e remoto, com análise do incidente até a causa raiz."
+          ],
+          [
+            "Chamados",
+            "Gestão da fila no Zendesk e no Jira."
+          ],
+          [
+            "Documentação",
+            "Manuais e base de conhecimento no Confluence."
+          ],
+          [
+            "TI de uma indústria",
+            "Servidores, estações, Active Directory, backup e impressão. Eu era o único da área."
+          ]
+        ],
+        tl: "Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence, SQL, Git"
+      }
+    },
+    snd_on: "Ligar o som",
+    snd_off: "Desligar o som"
   },
   en: {
-    flow: [
-      [
-        "Account blocked",
-        "Sessions ended",
-        "Groups and licences removed",
-        "+Final check"
-      ],
-      [
-        "Network equipment",
-        "API",
-        "NOC in Python and Flask",
-        "+The team’s screen"
-      ],
-      [
-        "Department request",
-        "42 risk items",
-        [
-          "-No single sign-on",
-          "-No MFA"
-        ],
-        "-Rejected, with a list of fixes"
-      ],
-      [
-        "Office",
-        [
-          "-Main link shut down",
-          "+Backup link takes over"
-        ],
-        "+Internet back in about 10 seconds"
-      ]
-    ],
-    figs: [
-      "Bot alerts on Telegram",
-      "Network dashboard screen with one access point down",
-      "Excerpt from the script",
-      "Portal screen with made-up tickets",
-      "This site, with the rack put together"
-    ],
     cv: "Résumé (PDF)",
     demo: "Open the demo",
-    tools: "Tools",
-    ct_tools: [
-      "Entra ID, PowerShell, Microsoft Graph",
-      "Python, Flask, REST API",
-      "Risk matrix, SSO, MFA",
-      "Two internet links, planned failover test"
-    ],
     skip: "Skip to content",
     role: "IT infrastructure, access and security",
     lead: "I look after access, the network and computer security. Before that, I was the only person running IT at a manufacturer.",
@@ -443,10 +455,11 @@ export const T = {
     sim: "Simulation. No real company data.",
     menu: "Menu",
     nav: [
-      "Cases",
-      "Projects",
+      "Security",
+      "Networks",
+      "Cloud",
+      "Support",
       "Experience",
-      "About",
       "Contact"
     ],
     cases: [
@@ -479,7 +492,6 @@ export const T = {
         "The connection came back in about 10 seconds. The team can now run the test itself."
       ]
     ],
-    sk_h: "Tools",
     skills: [
       [
         "Tier 1 and 2 support",
@@ -503,7 +515,6 @@ export const T = {
       ]
     ],
     pj_h: "Projects",
-    dec: "Technical decisions",
     pj: [
       [
         "Monitoring and alert bot",
@@ -553,14 +564,15 @@ export const T = {
         ]
       ],
       [
-        "This portfolio",
-        "The corridor was modelled and lit in Blender and runs live in the browser. It works on phones, in four languages and with animations turned off.",
-        "Three.js, Blender, JavaScript, CSS",
+        "This site",
+        "No ads, no cookies and no trackers. The corridor was modelled in Blender and runs live in the browser.",
+        "CSP, SPF, DMARC, Three.js, Blender",
         "https://github.com/LuigiBertoldi/luigibertoldi.github.io",
         null,
         [
-          "The site and the PDF résumés come from the same text file, so they never drift apart.",
-          "If the device has no 3D, the page is still complete."
+          "The browser only runs code from this address. Outside scripts are blocked.",
+          "The domain has SPF and DMARC, to stop fake email sent in the site’s name.",
+          "The page will not open inside another one, a common trick to steal clicks."
         ]
       ]
     ],
@@ -668,7 +680,7 @@ export const T = {
       ]
     ],
     ct_h: "Contact",
-    ct_p: "I’m looking for mid-level roles in infrastructure, access management, cloud, security and tier 2 support. I live in Blumenau, Brazil, and am open to remote, hybrid or on-site work.",
+    ct_p: "Want to know more about a project here, or talk about infrastructure and security? Just get in touch. I live in Blumenau, Brazil.",
     who: "Infrastructure analyst at Paytrack, in Blumenau, Brazil",
     mail: "Email",
     light: "Turn the lights off and use the torch",
@@ -690,12 +702,6 @@ export const T = {
         "A rack has 42 units. The risk matrix has 42 items.",
         "Item {} of 42",
         "Rejected. The two red units are single sign-on and MFA."
-      ],
-      noc: [
-        "Take an access point down",
-        "The map is made up. Take one down and watch the alert.",
-        "An access point stopped responding…",
-        "Alert on the team’s screen. The point is back."
       ]
     },
     w: {
@@ -716,24 +722,26 @@ export const T = {
       back: "Bring back",
       sim: "Run it on a made-up user",
       again: "Run again",
-      open: "Use the portal here"
+      open: "Use the portal here",
+      sec: {
+        b: "Check this site now",
+        r: [
+          "Encrypted connection",
+          "Cookies stored",
+          "Files from elsewhere",
+          "Rule against foreign code",
+          "Opened inside another page"
+        ],
+        ok: "Good",
+        no: "Attention",
+        wait: "Not checked",
+        yes: "Yes",
+        nao: "No",
+        on: "Active"
+      }
     },
-    spec: [
-      [
-        "Looking for",
-        "Mid-level roles in infrastructure, access, cloud and security"
-      ],
-      [
-        "Work",
-        "Remote, hybrid or on-site"
-      ],
-      [
-        "Languages",
-        "Portuguese, Italian, English and Spanish"
-      ]
-    ],
     sound: "Sound",
-    map: "Corridor",
+    map: "Areas",
     pn: {
       up: [
         "LUIGI",
@@ -766,56 +774,117 @@ export const T = {
         "1 access point down",
         "Point"
       ]
-    }
+    },
+    cv_p: "I’m looking for mid-level roles in infrastructure, access management, cloud, security and tier 2 support. I live in Blumenau, Brazil, and am open to remote, hybrid or on-site work.",
+    do_h: "What I do",
+    tl_h: "Tools",
+    op: "Open source project",
+    lb: [
+      "Problem",
+      "What I did",
+      "Decision",
+      "Result"
+    ],
+    ar: {
+      seg: {
+        h: "Security",
+        s: "I review software before it is allowed in, fix weak spots on computers and control who can access what.",
+        do: [
+          [
+            "Software risk",
+            "Every new program goes through a 42-item matrix before the company uses it."
+          ],
+          [
+            "Laptop protection",
+            "Fixes for encryption, antivirus and firewall issues."
+          ],
+          [
+            "Safe browsing",
+            "Zscaler administration."
+          ],
+          [
+            "Protected access",
+            "MFA, single sign-on and permissions that match each person’s role."
+          ]
+        ],
+        tl: "Zscaler, Conditional Access, MFA, SSO, risk reviews, LGPD"
+      },
+      red: {
+        h: "Networks",
+        s: "I keep Wi-Fi and internet links running, and I know something is down before the first ticket.",
+        do: [
+          [
+            "Wi-Fi",
+            "Access points, VLANs and overload, on UniFi and Ruijie Cloud."
+          ],
+          [
+            "Internet links",
+            "Planned tests of the switch between the main and backup links."
+          ],
+          [
+            "Monitoring",
+            "A NOC built in Python and Flask, with alerts and reports. Zabbix is being rolled out."
+          ],
+          [
+            "Client connections",
+            "IP allowlisting, route validation and firewall rule analysis."
+          ]
+        ],
+        tl: "UniFi, Ruijie Cloud, TCP/IP, VLANs, firewalls, Grafana, Zabbix (being rolled out), Python, Flask"
+      },
+      nuv: {
+        h: "Cloud",
+        s: "I manage accounts, groups and computers from the cloud, from each person’s first day to their last.",
+        do: [
+          [
+            "Accounts and groups",
+            "Entra ID and Google Workspace administration."
+          ],
+          [
+            "Computers",
+            "Windows, macOS and Ubuntu in Intune, with apps released by group."
+          ],
+          [
+            "Automation",
+            "A script that ended manual setup, and the pilot that brought Macs in."
+          ],
+          [
+            "Azure",
+            "Virtual machines, at a basic level."
+          ]
+        ],
+        tl: "Entra ID, Intune, Microsoft 365, Google Workspace, Active Directory, Microsoft Graph, PowerShell, Azure (basic)"
+      },
+      sup: {
+        h: "Support",
+        s: "I follow a problem from first contact to root cause, and write down the way for the team.",
+        do: [
+          [
+            "Tier 1 and 2",
+            "On-site and remote, with incidents analyzed down to the root cause."
+          ],
+          [
+            "Tickets",
+            "Queue management in Zendesk and Jira."
+          ],
+          [
+            "Documentation",
+            "Manuals and a knowledge base in Confluence."
+          ],
+          [
+            "IT for a manufacturer",
+            "Servers, workstations, Active Directory, backups and printing. I was the only IT person."
+          ]
+        ],
+        tl: "Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence, SQL, Git"
+      }
+    },
+    snd_on: "Turn sound on",
+    snd_off: "Turn sound off"
   },
   es: {
-    flow: [
-      [
-        "Cuenta bloqueada",
-        "Sesiones cerradas",
-        "Grupos y licencias fuera",
-        "+Verificación final"
-      ],
-      [
-        "Equipos de red",
-        "API",
-        "NOC en Python y Flask",
-        "+Pantalla del equipo"
-      ],
-      [
-        "Pedido del área",
-        "42 puntos de riesgo",
-        [
-          "-Sin inicio de sesión único",
-          "-Sin MFA"
-        ],
-        "-Rechazado, con lista de correcciones"
-      ],
-      [
-        "Oficina",
-        [
-          "-Enlace principal apagado",
-          "+Entra el enlace de reserva"
-        ],
-        "+Internet de vuelta en unos 10 segundos"
-      ]
-    ],
-    figs: [
-      "Avisos del bot en Telegram",
-      "Pantalla del panel de red con un punto caído",
-      "Fragmento del script",
-      "Pantalla del portal con tickets inventados",
-      "Este sitio, con el rack armado"
-    ],
     cv: "Currículum en PDF",
     demo: "Abrir la demostración",
-    tools: "Herramientas",
-    ct_tools: [
-      "Entra ID, PowerShell, Microsoft Graph",
-      "Python, Flask, API REST",
-      "Matriz de riesgo, SSO, MFA",
-      "Dos enlaces de internet, prueba planificada de cambio"
-    ],
     skip: "Saltar al contenido",
     role: "Infraestructura, accesos y seguridad de TI",
     lead: "Me ocupo de los accesos, la red y la seguridad de los equipos. Antes fui el único responsable de TI en una industria.",
@@ -827,10 +896,11 @@ export const T = {
     sim: "Simulación. Ningún dato real de la empresa.",
     menu: "Menú",
     nav: [
-      "Casos",
-      "Proyectos",
+      "Seguridad",
+      "Redes",
+      "Nube",
+      "Soporte",
       "Experiencia",
-      "Sobre mí",
       "Contacto"
     ],
     cases: [
@@ -863,7 +933,6 @@ export const T = {
         "La conexión volvió en unos 10 segundos. El propio equipo ya puede repetir la prueba."
       ]
     ],
-    sk_h: "Herramientas",
     skills: [
       [
         "Soporte N1 y N2",
@@ -887,7 +956,6 @@ export const T = {
       ]
     ],
     pj_h: "Proyectos",
-    dec: "Decisiones técnicas",
     pj: [
       [
         "Bot de monitoreo y alertas",
@@ -937,14 +1005,15 @@ export const T = {
         ]
       ],
       [
-        "Este portafolio",
-        "El pasillo se modeló e iluminó en Blender y funciona en vivo en el navegador. Va en el móvil, en cuatro idiomas y con las animaciones apagadas.",
-        "Three.js, Blender, JavaScript, CSS",
+        "Este sitio",
+        "Sin anuncios, sin cookies y sin rastreadores. El pasillo se modeló en Blender y funciona en vivo en el navegador.",
+        "CSP, SPF, DMARC, Three.js, Blender",
         "https://github.com/LuigiBertoldi/luigibertoldi.github.io",
         null,
         [
-          "El sitio y los currículums en PDF salen del mismo archivo de textos, así nunca quedan distintos.",
-          "Si el dispositivo no tiene 3D, la página sigue completa."
+          "El navegador solo ejecuta código de esta dirección. Un script de fuera queda bloqueado.",
+          "El dominio tiene SPF y DMARC, para frenar correos falsos en nombre del sitio.",
+          "La página no se abre dentro de otra, un engaño común para robar clics."
         ]
       ]
     ],
@@ -1052,7 +1121,7 @@ export const T = {
       ]
     ],
     ct_h: "Contacto",
-    ct_p: "Busco puestos de nivel intermedio en infraestructura, gestión de accesos, nube, seguridad y soporte N2. Vivo en Blumenau, Brasil, y acepto trabajo remoto, híbrido o presencial.",
+    ct_p: "¿Quieres saber más sobre un proyecto de aquí o hablar de infraestructura y seguridad? Escríbeme. Vivo en Blumenau, Brasil.",
     who: "Analista de infraestructura en Paytrack, en Blumenau, Brasil",
     mail: "Correo",
     light: "Apagar la luz y usar la linterna",
@@ -1074,12 +1143,6 @@ export const T = {
         "Un rack tiene 42 posiciones. La matriz de riesgo, 42 puntos.",
         "Punto {} de 42",
         "Rechazado. Las dos posiciones rojas son el inicio de sesión único y el MFA."
-      ],
-      noc: [
-        "Tirar un punto de acceso",
-        "El mapa es inventado. Tira uno y mira la alerta.",
-        "Un punto dejó de responder…",
-        "Alerta en la pantalla del equipo. El punto ya volvió."
       ]
     },
     w: {
@@ -1100,24 +1163,26 @@ export const T = {
       back: "Volver",
       sim: "Probar con un usuario inventado",
       again: "Probar otra vez",
-      open: "Usar el portal aquí"
+      open: "Usar el portal aquí",
+      sec: {
+        b: "Comprobar este sitio ahora",
+        r: [
+          "Conexión cifrada",
+          "Cookies guardadas",
+          "Archivos de fuera",
+          "Regla contra código ajeno",
+          "Abierto dentro de otra página"
+        ],
+        ok: "Bien",
+        no: "Atención",
+        wait: "Sin comprobar",
+        yes: "Sí",
+        nao: "No",
+        on: "Activa"
+      }
     },
-    spec: [
-      [
-        "Busco",
-        "Nivel intermedio en infraestructura, accesos, nube y seguridad"
-      ],
-      [
-        "Formato",
-        "Remoto, híbrido o presencial"
-      ],
-      [
-        "Idiomas",
-        "Portugués, italiano, inglés y español"
-      ]
-    ],
     sound: "Sonido",
-    map: "Pasillo",
+    map: "Áreas",
     pn: {
       up: [
         "LUIGI",
@@ -1149,56 +1214,117 @@ export const T = {
         "1 punto caído",
         "Punto"
       ]
-    }
+    },
+    cv_p: "Busco puestos de nivel intermedio en infraestructura, gestión de accesos, nube, seguridad y soporte N2. Vivo en Blumenau, Brasil, y acepto trabajo remoto, híbrido o presencial.",
+    do_h: "Lo que hago",
+    tl_h: "Herramientas",
+    op: "Proyecto de código abierto",
+    lb: [
+      "Problema",
+      "Qué hice",
+      "Decisión",
+      "Resultado"
+    ],
+    ar: {
+      seg: {
+        h: "Seguridad",
+        s: "Evalúo el software antes de habilitarlo, corrijo fallos en los equipos y controlo quién accede a qué.",
+        do: [
+          [
+            "Riesgo de software",
+            "Cada programa nuevo pasa por una matriz de 42 puntos antes de entrar en la empresa."
+          ],
+          [
+            "Protección de portátiles",
+            "Corrección de fallos de cifrado, antivirus y firewall."
+          ],
+          [
+            "Navegación segura",
+            "Administración de Zscaler."
+          ],
+          [
+            "Acceso protegido",
+            "MFA, inicio de sesión único y permisos según la función de cada persona."
+          ]
+        ],
+        tl: "Zscaler, Acceso Condicional, MFA, SSO, análisis de riesgo, LGPD"
+      },
+      red: {
+        h: "Redes",
+        s: "Mantengo el Wi-Fi y los enlaces funcionando y sé cuándo algo falla antes del primer ticket.",
+        do: [
+          [
+            "Wi-Fi",
+            "Puntos de acceso, VLAN y sobrecarga, en UniFi y Ruijie Cloud."
+          ],
+          [
+            "Enlaces de internet",
+            "Pruebas planificadas de cambio entre el enlace principal y el de respaldo."
+          ],
+          [
+            "Monitoreo",
+            "NOC creado en Python y Flask, con alertas e informes. Zabbix en implantación."
+          ],
+          [
+            "Conexión con clientes",
+            "Habilitación de IPs, validación de rutas y análisis de reglas de firewall."
+          ]
+        ],
+        tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix (en implantación), Python, Flask"
+      },
+      nuv: {
+        h: "Nube",
+        s: "Gestiono cuentas, grupos y equipos desde la nube, del ingreso a la baja de cada persona.",
+        do: [
+          [
+            "Cuentas y grupos",
+            "Administración de Entra ID y Google Workspace."
+          ],
+          [
+            "Equipos",
+            "Windows, macOS y Ubuntu en Intune, con aplicaciones habilitadas por grupo."
+          ],
+          [
+            "Automatización",
+            "Script que terminó con la configuración manual y piloto de registro de los Mac."
+          ],
+          [
+            "Azure",
+            "Máquinas virtuales, a nivel básico."
+          ]
+        ],
+        tl: "Entra ID, Intune, Microsoft 365, Google Workspace, Active Directory, Microsoft Graph, PowerShell, Azure (básico)"
+      },
+      sup: {
+        h: "Soporte",
+        s: "Atiendo desde el primer contacto hasta la causa raíz y dejo el camino escrito para el equipo.",
+        do: [
+          [
+            "Atención N1 y N2",
+            "Presencial y remota, con análisis del incidente hasta la causa raíz."
+          ],
+          [
+            "Tickets",
+            "Gestión de la cola en Zendesk y Jira."
+          ],
+          [
+            "Documentación",
+            "Manuales y base de conocimiento en Confluence."
+          ],
+          [
+            "TI de una industria",
+            "Servidores, equipos, Active Directory, copias de seguridad e impresión. Yo era el único del área."
+          ]
+        ],
+        tl: "Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence, SQL, Git"
+      }
+    },
+    snd_on: "Activar el sonido",
+    snd_off: "Quitar el sonido"
   },
   it: {
-    flow: [
-      [
-        "Account bloccato",
-        "Sessioni chiuse",
-        "Gruppi e licenze rimossi",
-        "+Verifica finale"
-      ],
-      [
-        "Apparati di rete",
-        "API",
-        "NOC in Python e Flask",
-        "+Schermo del team"
-      ],
-      [
-        "Richiesta del reparto",
-        "42 voci di rischio",
-        [
-          "-Senza accesso unico",
-          "-Senza MFA"
-        ],
-        "-Respinto, con elenco di correzioni"
-      ],
-      [
-        "Ufficio",
-        [
-          "-Collegamento principale spento",
-          "+Entra la riserva"
-        ],
-        "+Internet di nuovo in circa 10 secondi"
-      ]
-    ],
-    figs: [
-      "Avvisi del bot su Telegram",
-      "Schermata del pannello di rete con un punto fuori servizio",
-      "Estratto dello script",
-      "Schermata del portale con ticket inventati",
-      "Questo sito, con il rack montato"
-    ],
     cv: "Curriculum in PDF",
     demo: "Apri la demo",
-    tools: "Strumenti",
-    ct_tools: [
-      "Entra ID, PowerShell, Microsoft Graph",
-      "Python, Flask, API REST",
-      "Matrice di rischio, SSO, MFA",
-      "Due linee internet, test pianificato di passaggio"
-    ],
     skip: "Vai al contenuto",
     role: "Infrastruttura, accessi e sicurezza IT",
     lead: "Mi occupo degli accessi, della rete e della sicurezza dei computer. Prima ero l’unico responsabile dell’IT in un’azienda industriale.",
@@ -1210,10 +1336,11 @@ export const T = {
     sim: "Simulazione. Nessun dato reale dell’azienda.",
     menu: "Menu",
     nav: [
-      "Casi",
-      "Progetti",
+      "Sicurezza",
+      "Reti",
+      "Cloud",
+      "Supporto",
       "Esperienza",
-      "Su di me",
       "Contatti"
     ],
     cases: [
@@ -1246,7 +1373,6 @@ export const T = {
         "La connessione è tornata in circa 10 secondi. Ora il team può ripetere il test da solo."
       ]
     ],
-    sk_h: "Strumenti",
     skills: [
       [
         "Supporto di 1º e 2º livello",
@@ -1270,7 +1396,6 @@ export const T = {
       ]
     ],
     pj_h: "Progetti",
-    dec: "Scelte tecniche",
     pj: [
       [
         "Bot di monitoraggio e avvisi",
@@ -1320,14 +1445,15 @@ export const T = {
         ]
       ],
       [
-        "Questo portfolio",
-        "Il corridoio è stato modellato e illuminato in Blender e gira dal vivo nel browser. Funziona sul telefono, in quattro lingue e con le animazioni disattivate.",
-        "Three.js, Blender, JavaScript, CSS",
+        "Questo sito",
+        "Niente pubblicità, cookie o tracciamento. Il corridoio è stato modellato in Blender e gira dal vivo nel browser.",
+        "CSP, SPF, DMARC, Three.js, Blender",
         "https://github.com/LuigiBertoldi/luigibertoldi.github.io",
         null,
         [
-          "Sito e curriculum in PDF nascono dallo stesso file di testi, quindi restano sempre uguali.",
-          "Se il dispositivo non ha il 3D, la pagina resta completa."
+          "Il browser esegue solo codice di questo indirizzo. Uno script esterno viene bloccato.",
+          "Il dominio ha SPF e DMARC, per fermare le email false a nome del sito.",
+          "La pagina non si apre dentro un’altra, un trucco comune per rubare clic."
         ]
       ]
     ],
@@ -1435,7 +1561,7 @@ export const T = {
       ]
     ],
     ct_h: "Contatti",
-    ct_p: "Cerco ruoli di livello intermedio in infrastruttura, gestione degli accessi, cloud, sicurezza e supporto di secondo livello. Vivo a Blumenau, in Brasile, e accetto lavoro da remoto, ibrido o in sede.",
+    ct_p: "Vuoi sapere di più su un progetto o parlare di infrastruttura e sicurezza? Scrivimi. Vivo a Blumenau, in Brasile.",
     who: "Analista di infrastruttura in Paytrack, a Blumenau, in Brasile",
     mail: "Email",
     light: "Spegni la luce e usa la torcia",
@@ -1457,12 +1583,6 @@ export const T = {
         "Un rack ha 42 posizioni. La matrice di rischio, 42 voci.",
         "Voce {} di 42",
         "Respinto. Le due posizioni rosse sono l’accesso unico e la MFA."
-      ],
-      noc: [
-        "Stacca un punto di accesso",
-        "La mappa è inventata. Staccane uno e guarda l’avviso.",
-        "Un punto non risponde più…",
-        "Avviso sullo schermo del team. Il punto è già tornato."
       ]
     },
     w: {
@@ -1483,24 +1603,26 @@ export const T = {
       back: "Riattiva",
       sim: "Prova con un utente inventato",
       again: "Prova di nuovo",
-      open: "Usa il portale qui"
+      open: "Usa il portale qui",
+      sec: {
+        b: "Controlla questo sito ora",
+        r: [
+          "Connessione cifrata",
+          "Cookie salvati",
+          "File dall’esterno",
+          "Regola contro codice estraneo",
+          "Aperto dentro un’altra pagina"
+        ],
+        ok: "Bene",
+        no: "Attenzione",
+        wait: "Da controllare",
+        yes: "Sì",
+        nao: "No",
+        on: "Attiva"
+      }
     },
-    spec: [
-      [
-        "Cerco",
-        "Livello intermedio in infrastruttura, accessi, cloud e sicurezza"
-      ],
-      [
-        "Formula",
-        "Da remoto, ibrido o in sede"
-      ],
-      [
-        "Lingue",
-        "Portoghese, italiano, inglese e spagnolo"
-      ]
-    ],
     sound: "Suono",
-    map: "Corridoio",
+    map: "Aree",
     pn: {
       up: [
         "LUIGI",
@@ -1532,6 +1654,112 @@ export const T = {
         "1 punto non attivo",
         "Punto"
       ]
-    }
+    },
+    cv_p: "Cerco ruoli di livello intermedio in infrastruttura, gestione degli accessi, cloud, sicurezza e supporto di secondo livello. Vivo a Blumenau, in Brasile, e accetto lavoro da remoto, ibrido o in sede.",
+    do_h: "Cosa faccio",
+    tl_h: "Strumenti",
+    op: "Progetto open source",
+    lb: [
+      "Problema",
+      "Cosa ho fatto",
+      "Decisione",
+      "Risultato"
+    ],
+    ar: {
+      seg: {
+        h: "Sicurezza",
+        s: "Valuto il software prima di autorizzarlo, correggo i punti deboli dei computer e controllo chi accede a cosa.",
+        do: [
+          [
+            "Rischio del software",
+            "Ogni nuovo programma passa da una matrice di 42 voci prima di entrare in azienda."
+          ],
+          [
+            "Protezione dei portatili",
+            "Correzione di problemi di crittografia, antivirus e firewall."
+          ],
+          [
+            "Navigazione sicura",
+            "Amministrazione di Zscaler."
+          ],
+          [
+            "Accesso protetto",
+            "MFA, accesso unico e permessi in base al ruolo di ogni persona."
+          ]
+        ],
+        tl: "Zscaler, Accesso condizionale, MFA, SSO, analisi del rischio, LGPD"
+      },
+      red: {
+        h: "Reti",
+        s: "Tengo attivi Wi-Fi e linee internet e so quando qualcosa si ferma prima del primo ticket.",
+        do: [
+          [
+            "Wi-Fi",
+            "Punti di accesso, VLAN e sovraccarico, su UniFi e Ruijie Cloud."
+          ],
+          [
+            "Linee internet",
+            "Test pianificati di passaggio tra la linea principale e la riserva."
+          ],
+          [
+            "Monitoraggio",
+            "NOC creato in Python e Flask, con avvisi e report. Zabbix in fase di avvio."
+          ],
+          [
+            "Connessione con i clienti",
+            "Abilitazione di IP, verifica delle rotte e analisi delle regole firewall."
+          ]
+        ],
+        tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix (in fase di avvio), Python, Flask"
+      },
+      nuv: {
+        h: "Cloud",
+        s: "Gestisco account, gruppi e computer dal cloud, dall’ingresso all’uscita di ogni persona.",
+        do: [
+          [
+            "Account e gruppi",
+            "Amministrazione di Entra ID e Google Workspace."
+          ],
+          [
+            "Computer",
+            "Windows, macOS e Ubuntu in Intune, con le app rese disponibili per gruppo."
+          ],
+          [
+            "Automazione",
+            "Uno script che ha eliminato la configurazione manuale e il pilota per i Mac."
+          ],
+          [
+            "Azure",
+            "Macchine virtuali, a livello base."
+          ]
+        ],
+        tl: "Entra ID, Intune, Microsoft 365, Google Workspace, Active Directory, Microsoft Graph, PowerShell, Azure (base)"
+      },
+      sup: {
+        h: "Supporto",
+        s: "Seguo il problema dal primo contatto alla causa e lascio la strada scritta per il team.",
+        do: [
+          [
+            "1º e 2º livello",
+            "In sede e da remoto, con analisi dell’incidente fino alla causa."
+          ],
+          [
+            "Ticket",
+            "Gestione della coda in Zendesk e Jira."
+          ],
+          [
+            "Documentazione",
+            "Manuali e base di conoscenza in Confluence."
+          ],
+          [
+            "IT di un’azienda industriale",
+            "Server, postazioni, Active Directory, backup e stampa. Ero l’unico del reparto."
+          ]
+        ],
+        tl: "Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence, SQL, Git"
+      }
+    },
+    snd_on: "Attiva l’audio",
+    snd_off: "Disattiva l’audio"
   }
 };
