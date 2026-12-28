@@ -126,6 +126,13 @@ function text(l) {
       return r;
     }),
   );
+  $("#spec").replaceChildren(
+    ...d.spec.map(([k, v]) => {
+      const r = el("div");
+      r.append(el("dt", "", k), el("dd", "", v));
+      return r;
+    }),
+  );
   $("#langs").textContent = d.langs.map((x) => `${x[0]} (${x[1]})`).join(", ") + ".";
   $("#nav").replaceChildren(
     ...[

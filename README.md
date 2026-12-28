@@ -55,7 +55,7 @@ scripts/build.js  gera o index.html e a pasta assets
 scripts/cv.js     gera os currículos em PDF nos quatro idiomas
 ```
 
-Feito com [Three.js](https://threejs.org) (MIT) e a fonte [Archivo](https://github.com/Omnibus-Type/Archivo) (SIL OFL 1.1). Desenvolvido com apoio do Claude.
+Feito com [Three.js](https://threejs.org) (MIT) e as fontes [Archivo](https://github.com/Omnibus-Type/Archivo) e [IBM Plex Mono](https://github.com/IBM/plex) (SIL OFL 1.1). Desenvolvido com apoio do Claude.
 
 ## In English
 

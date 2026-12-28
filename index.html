@@ -40,13 +40,19 @@
       {"@context":"https://schema.org","@type":"Person","name":"Luigi Bertoldi","jobTitle":"Analista de Infraestrutura Jr","url":"https://luigibertoldi.com.br/","image":"https://luigibertoldi.com.br/og.jpg","worksFor":{"@type":"Organization","name":"Paytrack"},"address":{"@type":"PostalAddress","addressLocality":"Blumenau","addressRegion":"SC","addressCountry":"BR"},"knowsLanguage":["pt","it","en","es"],"knowsAbout":["Windows","Linux","macOS","Windows Server","Zendesk","Jira","Confluence","Entra ID","Intune","Microsoft 365","Google Workspace","Active Directory","Microsoft Graph","Azure (máquinas virtuais","básico)","Zscaler","Acesso Condicional","MFA","SSO","análise de risco","LGPD","Python","Flask","PowerShell","Shell","APIs REST","SQL","Git","NOC","UniFi","Ruijie Cloud","Grafana","Zabbix (em implantação)","TCP/IP","firewall","VLAN","conexão com clientes"],"sameAs":["https://www.linkedin.com/in/luigibertoldi","https://github.com/LuigiBertoldi"]}
     </script>
     <link rel="preload" href="assets/archivo-e3a28ead.woff2" as="font" type="font/woff2" crossorigin />
-    <script src="assets/app-4d142c6c.js" defer></script>
+    <script src="assets/app-b01d3ed6.js" defer></script>
     <style>
 @font-face {
   font-family: "Archivo Variable";
   src: url(assets/archivo-e3a28ead.woff2) format("woff2");
   font-weight: 100 900;
   font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url(assets/plex-mono-4ae77c15.woff2) format("woff2");
+  font-weight: 500;
   font-display: swap;
 }
 * {
@@ -62,6 +68,9 @@
   --card: #fff;
   --bad: #a51f07;
   --red: #d42a0c;
+  --mono: "Plex Mono", ui-monospace, Consolas, monospace;
+  /* mola: passa um pouco do ponto e volta */
+  --spring: linear(0, 0.38 12%, 0.86 24%, 1.09 34%, 1.12 40%, 1.04 54%, 0.99 66%, 1);
   --pad: clamp(20px, 5vw, 88px);
 }
 html.night {
@@ -82,6 +91,19 @@ body {
   color: var(--ink);
   background: var(--paper);
   overflow-x: hidden;
+}
+/* grao bem leve, para o fundo nao ficar chapado */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0.07;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.fail::after {
+  display: none;
 }
 a {
   color: inherit;
@@ -335,6 +357,40 @@ main :is(a, button, h1, h2, p, ol, li),
   margin-top: 8px;
   max-width: 31em;
 }
+#spec {
+  margin-top: 24px;
+  max-width: 560px;
+  border-top: 1px solid var(--line);
+}
+#spec div {
+  display: grid;
+  grid-template-columns: 8.4em 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.4;
+}
+#spec dt,
+.when,
+.tl,
+.say,
+.net span,
+output,
+.lang button {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.86em;
+  letter-spacing: -0.01em;
+}
+#spec dt {
+  color: var(--soft);
+  line-height: 1.65;
+}
+#spec dd {
+  color: inherit;
+  font-size: inherit;
+}
 .go {
   display: flex;
   flex-wrap: wrap;
@@ -357,6 +413,14 @@ main :is(a, button, h1, h2, p, ol, li),
   border: 1px solid var(--ink);
   background: transparent;
   font-weight: 600;
+  transition:
+    transform 0.45s var(--spring),
+    background 0.12s,
+    color 0.12s;
+}
+.btn:active:not([aria-disabled]) {
+  transform: scale(0.94);
+  transition-duration: 0.08s;
 }
 #call {
   background: #fff;
@@ -367,6 +431,7 @@ main :is(a, button, h1, h2, p, ol, li),
 }
 @media (hover: hover) {
   .btn:hover {
+    transform: translateY(-2px);
     background: var(--ink);
     border-color: var(--ink);
     color: var(--paper);
@@ -463,7 +528,18 @@ main :is(a, button, h1, h2, p, ol, li),
 }
 
 /* parte de leitura */
+/* linhas de estrutura nas margens e na coluna do meio */
+.solid::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--pad);
+  z-index: -1;
+  pointer-events: none;
+  border-inline: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
+  margin-inline: -18px;
+}
 .solid {
+  isolation: isolate;
   position: relative;
   background: var(--paper);
   padding: clamp(72px, 9vw, 140px) var(--pad) 0;
@@ -758,7 +834,23 @@ input[type="range"] {
     margin-top: 18px;
   }
   .lead {
-    line-height: 1.45;
+    line-height: 1.4;
+    font-size: 16px;
+  }
+  #spec {
+    margin-top: 12px;
+  }
+  #spec div {
+    grid-template-columns: 6.6em 1fr;
+    padding: 5px 0;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  #spec div:last-child {
+    display: none;
+  }
+  .hint {
+    display: none;
   }
   .go {
     margin-top: 12px;
@@ -866,7 +958,7 @@ input[type="range"] {
     font-size: 58px;
   }
   .lead {
-    font-size: 16px;
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -921,6 +1013,7 @@ input[type="range"] {
             <h1 id="h1" tabindex="-1">Luigi<br />Bertoldi</h1>
             <p class="who" data-t="who">Analista de infraestrutura na Paytrack, em Blumenau</p>
             <p class="lead" data-t="lead">Cuido dos acessos, da rede e da segurança dos computadores. Antes, fui o único responsável pela TI de uma indústria.</p>
+            <dl id="spec"></dl>
             <p class="go">
               <a data-cv data-t="cv" href="cv/luigi-bertoldi-pt.pdf" target="_blank">Currículo em PDF</a>
               <a href="https://www.linkedin.com/in/luigibertoldi" target="_blank" rel="noopener">LinkedIn</a>

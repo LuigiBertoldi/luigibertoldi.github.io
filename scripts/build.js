@@ -60,6 +60,10 @@ const fill = (html) =>
 const html = fill(readFileSync("src/page.html", "utf8"))
   .replace("__LD__", () => JSON.stringify(person))
   .replace("__CSS__", () => readFileSync("src/style.css", "utf8"))
+  .replaceAll(
+    "__MONO__",
+    asset(readFileSync("node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2"), "plex-mono", "woff2"),
+  )
   .replaceAll("__FONT__", asset(readFileSync(font), "archivo", "woff2"))
   .replace("__PHOTO__", asset(readFileSync(`src/${photo}`), "luigi", photo.split(".").pop()))
   .replaceAll("__JS__", asset(js.contents, "app", "js"));

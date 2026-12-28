@@ -344,7 +344,21 @@ export const T = {
       sim: "Rodar com um usuário inventado",
       again: "Rodar de novo",
       open: "Usar o portal aqui"
-    }
+    },
+    spec: [
+      [
+        "Procuro",
+        "Nível pleno em infraestrutura, acessos, nuvem e segurança"
+      ],
+      [
+        "Formato",
+        "Remoto, híbrido ou presencial"
+      ],
+      [
+        "Idiomas",
+        "Português, italiano, inglês e espanhol"
+      ]
+    ]
   },
   en: {
     flow: [
@@ -690,7 +704,21 @@ export const T = {
       sim: "Run it on a made-up user",
       again: "Run again",
       open: "Use the portal here"
-    }
+    },
+    spec: [
+      [
+        "Looking for",
+        "Mid-level roles in infrastructure, access, cloud and security"
+      ],
+      [
+        "Work",
+        "Remote, hybrid or on-site"
+      ],
+      [
+        "Languages",
+        "Portuguese, Italian, English and Spanish"
+      ]
+    ]
   },
   es: {
     flow: [
@@ -1036,7 +1064,21 @@ export const T = {
       sim: "Probar con un usuario inventado",
       again: "Probar otra vez",
       open: "Usar el portal aquí"
-    }
+    },
+    spec: [
+      [
+        "Busco",
+        "Nivel intermedio en infraestructura, accesos, nube y seguridad"
+      ],
+      [
+        "Formato",
+        "Remoto, híbrido o presencial"
+      ],
+      [
+        "Idiomas",
+        "Portugués, italiano, inglés y español"
+      ]
+    ]
   },
   it: {
     flow: [
@@ -1382,6 +1424,20 @@ export const T = {
       sim: "Prova con un utente inventato",
       again: "Prova di nuovo",
       open: "Usa il portale qui"
-    }
+    },
+    spec: [
+      [
+        "Cerco",
+        "Livello intermedio in infrastruttura, accessi, cloud e sicurezza"
+      ],
+      [
+        "Formula",
+        "Da remoto, ibrido o in sede"
+      ],
+      [
+        "Lingue",
+        "Portoghese, italiano, inglese e spagnolo"
+      ]
+    ]
   }
 };
