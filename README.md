@@ -43,6 +43,7 @@ src/look.js     materiais, luz de estúdio e texturas
 src/main.js     rolagem, cores, idiomas e janelas dos casos
 src/texts.js    textos em português, inglês, espanhol e italiano
 src/page.html   estrutura e estilos
+src/fig/        telas reais dos projetos
 scripts/build.js  junta tudo em um arquivo
 scripts/cv.js     gera os currículos em PDF nos quatro idiomas
 ```

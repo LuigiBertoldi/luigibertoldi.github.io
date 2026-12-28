@@ -608,6 +608,88 @@
         font-size: 18px;
         max-width: 34em;
       }
+      #dgf {
+        margin-top: 32px;
+      }
+      #dgf h3 {
+        font-size: 20px;
+        font-weight: 750;
+      }
+      #dgf > ol {
+        list-style: none;
+        display: flex;
+        gap: 34px;
+        margin-top: 12px;
+      }
+      #dgf li {
+        position: relative;
+        flex: 1 1 0;
+        display: grid;
+        gap: 8px;
+        align-content: stretch;
+      }
+      #dgf span {
+        display: grid;
+        align-content: center;
+        min-height: 76px;
+        padding: 10px 12px;
+        font-size: 15.5px;
+        font-weight: 650;
+        line-height: 1.22;
+        border: 2px solid #101214;
+        border-radius: 8px;
+        background: #fff;
+      }
+      #dgf .y {
+        color: #fff;
+        background: #0a6b3a;
+        border-color: #0a6b3a;
+      }
+      #dgf .z {
+        color: #8c2410;
+        border-color: #8c2410;
+        border-style: dashed;
+      }
+      #dgf .z.f {
+        color: #fff;
+        background: #8c2410;
+        border-style: solid;
+      }
+      #dgf svg {
+        position: absolute;
+        right: -28px;
+        top: 50%;
+        margin-top: -8px;
+      }
+      #cl figure {
+        margin-top: 20px;
+        max-width: 480px;
+      }
+      #cl figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 1px solid #c9d0d7;
+      }
+      #cl pre {
+        background: #0b0f16;
+        color: #e4eaf2;
+        border-radius: 10px;
+        padding: 20px 22px;
+        font:
+          500 14px/1.65 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #cl pre i {
+        font-style: normal;
+        color: #8fa0b3;
+      }
       #dgh:focus {
         outline: 0;
       }
@@ -887,6 +969,35 @@
         dialog {
           padding: 22px 20px 40px;
         }
+        #dgf {
+          margin-top: 24px;
+        }
+        #dgf > ol {
+          flex-direction: column;
+          gap: 30px;
+        }
+        #dgf span {
+          min-height: 52px;
+          font-size: 16px;
+        }
+        #dgf .two {
+          grid-template-columns: 1fr 1fr;
+        }
+        #dgf svg {
+          right: 50%;
+          margin-right: -8px;
+          top: auto;
+          bottom: -23px;
+          transform: rotate(90deg);
+        }
+        #cl figure {
+          margin-top: 16px;
+          max-width: none;
+        }
+        #cl pre {
+          padding: 16px;
+          font-size: 12.5px;
+        }
         #dg dl {
           margin-top: 28px;
           gap: 26px;
@@ -963,6 +1074,7 @@
       <button class="btn k" id="dgx" type="button" data-t="close"></button>
       <p class="role" id="dgn"></p>
       <h2 id="dgh" tabindex="-1"></h2>
+      <div id="dgf"></div>
       <dl id="dgl"></dl>
       <button class="btn k" id="dgnx" type="button" data-t="next"></button>
     </dialog>

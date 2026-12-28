@@ -1,5 +1,25 @@
 import { createScene } from "./scene.js";
 import { T } from "./texts.js";
+import painel from "./fig/painel.webp";
+import chamados from "./fig/chamados.webp";
+import site from "./fig/site.webp";
+
+/* o que aparece ao lado de cada projeto: tela real ou trecho do codigo publicado */
+const BOT = `⚠️ Calor em Blumenau: 34.1
+⏰ Calor em Blumenau continua: 34.6
+✅ Calor em Blumenau normalizou: 31.8`;
+const PS = `Invoke-Passo 'Bloquear entrada' {
+  Update-MgUser -UserId $conta.Id \`
+    -AccountEnabled:$false
+}
+
+# Vem depois do bloqueio. Antes,
+# a pessoa conseguiria entrar de novo.
+Invoke-Passo 'Encerrar sessões' {
+  $null = Revoke-MgUserSignInSession \`
+    -UserId $conta.Id
+}`;
+const FIG = [BOT, [painel, 760, 428], PS, [chamados, 760, 440], [site, 760, 440]];
 const $ = (s, e = document) => e.querySelector(s),
   $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const red = matchMedia("(prefers-reduced-motion:reduce)").matches,
@@ -55,7 +75,7 @@ function text(l) {
     $(".res2", s).textContent = c[4];
   });
   $("#cl").replaceChildren(
-    ...d.pj.map((c) => {
+    ...d.pj.map((c, n) => {
       const a = el("article"),
         b = el("div");
       b.append(el("p", "", c[1]), el("p", "tk", c[2]));
@@ -78,7 +98,25 @@ function text(l) {
         k.append(el("summary", "", d.dec), u);
         b.insertBefore(k, b.querySelector(".lk"));
       }
-      a.append(el("h3", "", c[0]), b);
+      const w = el("div"),
+        f = el("figure"),
+        g = FIG[n];
+      if (typeof g === "string") {
+        const q = el("pre");
+        q.setAttribute("role", "img");
+        q.setAttribute("aria-label", d.figs[n]);
+        g.split("\n").forEach((z) => q.append(el(z.startsWith("#") ? "i" : "span", "", z), "\n"));
+        f.append(q);
+      } else {
+        const m = el("img");
+        [m.src, m.width, m.height] = g;
+        m.alt = d.figs[n];
+        m.loading = "lazy";
+        m.decoding = "async";
+        f.append(m);
+      }
+      w.append(el("h3", "", c[0]), f);
+      a.append(w, b);
       return a;
     }),
   );
@@ -212,6 +250,28 @@ function openCase(n) {
     ...d.lab.map((k, i) => row(k, c[i + 1], i === 3 && "res")),
     row(d.tools, d.ct_tools[n]),
   );
+  /* desenho da solucao: + deu certo, - falhou */
+  const ol = document.createElement("ol"),
+    steps = d.flow[n],
+    h = document.createElement("h3");
+  h.textContent = d.flow_h;
+  steps.forEach((x, i) => {
+    const li = document.createElement("li");
+    li.className = Array.isArray(x) ? "two" : "";
+    [x].flat().forEach((z) => {
+      const e = document.createElement("span");
+      e.textContent = z.replace(/^[+-]/, "");
+      e.className = z[0] === "+" ? "y" : z[0] === "-" ? (i === steps.length - 1 ? "z f" : "z") : "";
+      li.append(e);
+    });
+    if (i < steps.length - 1)
+      li.insertAdjacentHTML(
+        "beforeend",
+        '<svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M1 8h19M13 1.5 20 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>',
+      );
+    ol.append(li);
+  });
+  $("#dgf").replaceChildren(h, ol);
   if (!dg.open) dg.showModal();
   dg.scrollTop = 0;
 }

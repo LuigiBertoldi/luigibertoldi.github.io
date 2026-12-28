@@ -10,6 +10,7 @@ const { outputFiles } = await build({
   bundle: true,
   minify: true,
   target: "es2020",
+  loader: { ".webp": "dataurl" },
   write: false,
 });
 

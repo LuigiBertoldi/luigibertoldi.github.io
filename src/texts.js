@@ -1,6 +1,39 @@
 // Textos do site nos quatro idiomas.
 export const T = {
   pt: {
+    flow_h: "Como funciona",
+    flow: [
+      [
+        "Conta bloqueada",
+        "Sessões encerradas",
+        "Grupos e licenças fora",
+        "+Conferência no fim"
+      ],
+      [
+        "Equipamentos de rede",
+        "API",
+        "NOC em Python e Flask",
+        "+Tela do time"
+      ],
+      [
+        "Pedido da área",
+        "42 itens de risco",
+        [
+          "-Sem login único",
+          "-Sem MFA"
+        ],
+        "-Reprovado, com lista de correções"
+      ],
+      [
+        "Escritório",
+        [
+          "-Link principal desligado",
+          "+Link reserva assume"
+        ],
+        "+Internet de volta em cerca de 10 segundos"
+      ]
+    ],
+    figs: ["Avisos do bot no Telegram", "Tela do painel de rede com um ponto fora do ar", "Trecho do script", "Tela do portal com chamados inventados", "A sala escura deste site"],
     lab_h: "A luz apagou.\nO que você faria?",
     lab_p: "Três situações do dia a dia de TI. Escolha e veja como eu decido.",
     play: {
@@ -255,6 +288,39 @@ export const T = {
     ct_p: "Procuro vagas de nível pleno em infraestrutura, gestão de acessos, nuvem, segurança e suporte N2. Moro em Blumenau e aceito trabalho remoto, híbrido ou presencial.",
   },
   en: {
+    flow_h: "How it works",
+    flow: [
+      [
+        "Account blocked",
+        "Sessions ended",
+        "Groups and licences removed",
+        "+Final check"
+      ],
+      [
+        "Network equipment",
+        "API",
+        "NOC in Python and Flask",
+        "+The team’s screen"
+      ],
+      [
+        "Department request",
+        "42 risk items",
+        [
+          "-No single sign-on",
+          "-No MFA"
+        ],
+        "-Rejected, with a list of fixes"
+      ],
+      [
+        "Office",
+        [
+          "-Main link shut down",
+          "+Backup link takes over"
+        ],
+        "+Internet back in about 10 seconds"
+      ]
+    ],
+    figs: ["Bot alerts on Telegram", "Network dashboard screen with one access point down", "Excerpt from the script", "Portal screen with made-up tickets", "The dark room on this site"],
     lab_h: "Lights out.\nWhat would you do?",
     lab_p: "Three everyday IT situations. Pick an answer and see how I decide.",
     play: {
@@ -512,6 +578,39 @@ export const T = {
     ct_p: "I’m looking for mid-level roles in infrastructure, access management, cloud, security and tier 2 support. I live in Blumenau, Brazil, and am open to remote, hybrid or on-site work.",
   },
   es: {
+    flow_h: "Cómo funciona",
+    flow: [
+      [
+        "Cuenta bloqueada",
+        "Sesiones cerradas",
+        "Grupos y licencias fuera",
+        "+Verificación final"
+      ],
+      [
+        "Equipos de red",
+        "API",
+        "NOC en Python y Flask",
+        "+Pantalla del equipo"
+      ],
+      [
+        "Pedido del área",
+        "42 puntos de riesgo",
+        [
+          "-Sin inicio de sesión único",
+          "-Sin MFA"
+        ],
+        "-Rechazado, con lista de correcciones"
+      ],
+      [
+        "Oficina",
+        [
+          "-Enlace principal apagado",
+          "+Entra el enlace de reserva"
+        ],
+        "+Internet de vuelta en unos 10 segundos"
+      ]
+    ],
+    figs: ["Avisos del bot en Telegram", "Pantalla del panel de red con un punto caído", "Fragmento del script", "Pantalla del portal con tickets inventados", "La sala oscura de este sitio"],
     lab_h: "Se apagó la luz.\n¿Qué harías?",
     lab_p: "Tres situaciones del día a día de TI. Elige y mira cómo decido.",
     play: {
@@ -772,6 +871,39 @@ export const T = {
     ct_p: "Busco puestos de nivel intermedio en infraestructura, gestión de accesos, nube, seguridad y soporte N2. Vivo en Blumenau, Brasil, y acepto trabajo remoto, híbrido o presencial.",
   },
   it: {
+    flow_h: "Come funziona",
+    flow: [
+      [
+        "Account bloccato",
+        "Sessioni chiuse",
+        "Gruppi e licenze rimossi",
+        "+Verifica finale"
+      ],
+      [
+        "Apparati di rete",
+        "API",
+        "NOC in Python e Flask",
+        "+Schermo del team"
+      ],
+      [
+        "Richiesta del reparto",
+        "42 voci di rischio",
+        [
+          "-Senza accesso unico",
+          "-Senza MFA"
+        ],
+        "-Respinto, con elenco di correzioni"
+      ],
+      [
+        "Ufficio",
+        [
+          "-Collegamento principale spento",
+          "+Entra la riserva"
+        ],
+        "+Internet di nuovo in circa 10 secondi"
+      ]
+    ],
+    figs: ["Avvisi del bot su Telegram", "Schermata del pannello di rete con un punto fuori servizio", "Estratto dello script", "Schermata del portale con ticket inventati", "La stanza buia di questo sito"],
     lab_h: "Si è spenta la luce.\nTu cosa faresti?",
     lab_p: "Tre situazioni di tutti i giorni nell’IT. Scegli e guarda come decido.",
     play: {
