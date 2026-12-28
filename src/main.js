@@ -21,6 +21,8 @@ const chamados = "assets/" + chamadosFile.replace("./", ""),
   site = "assets/" + siteFile.replace("./", "");
 /* ordem dos projetos na pagina */
 const SHOW = [1, 2, 3, 0, 4];
+/* ninguem pode colocar este site dentro de outra pagina para enganar quem clica */
+if (top !== self) document.documentElement.style.display = "none";
 const $ = (s, e = document) => e.querySelector(s),
   $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const el = (t, c, x) => {
@@ -198,7 +200,8 @@ function signs(o) {
   st === "fail"
     ? P.top.say(T[L].dn_h.toUpperCase().split("\n"), RED, { ...o, glitch: red ? 0 : 1 })
     : P.top.say(d.up, WHITE, o);
-  if (!busy.sup) P.sup.say(d.sup, AMBER, o);
+  if (st === "fail") P.sup.say([d.off], RED, o);
+  else if (!busy.sup) P.sup.say(d.sup, AMBER, o);
   if (!busy.acc) P.acc.say(d.acc, GREEN, o);
   P.end.say(d.end, WHITE, o);
   scene.wall.words(d.wall);

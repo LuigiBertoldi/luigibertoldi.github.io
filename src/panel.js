@@ -150,7 +150,7 @@ export function makeWall(S, { U, COMMON }, { x, y, z, metal }) {
     at = 0,
     words = ["NOC", "", "", ""];
   const OK = "#35e08a",
-    BAD = "#ff4326",
+    BAD = "#ff1c0a",
     color = new THREE.Color(0.25, 0.8, 0.6);
   function draw(T) {
     g.fillStyle = "#05090c";

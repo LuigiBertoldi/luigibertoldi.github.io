@@ -664,13 +664,22 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
     },
     render(t) {
       const dt = cl(t - last, 0.001, 0.05);
-      if (last && !fixed) {
-        avg = mix(avg, (t - last) * 1000, 0.05);
-        if (ready && t > 4 && avg > 27 && q < 3 && t - (api.lq || 0) > 2.5) {
+      const gap = (t - last) * 1000;
+      /* so conta quadro seguido: aba parada ou troca de janela nao e lentidao */
+      if (last && !fixed && gap < 90) {
+        avg = mix(avg, gap, 0.04);
+        const w = t - (api.lq || (api.lq = t));
+        if (w > 3 && avg > 27 && q < 3) {
           q++;
           avg = 16;
           api.lq = t;
-          if (q > 1) floor.visible = q < 3;
+          floor.visible = q < 3;
+          ratio();
+        } else if (w > 9 && avg < 11 && q > 0 && (api.up = api.up || 0) < 2) {
+          q--;
+          api.up++;
+          api.lq = t;
+          floor.visible = true;
           ratio();
         }
         slow = q >= 3 && avg > 45;
@@ -746,7 +755,7 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
       for (let i = 0; i < 42; i++) {
         const st = !scan ? -1 : i >= scan.n ? -1 : scan.bad.includes(i) ? 1 : 0;
         if (st < 0) col.setRGB(0.05, 0.055, 0.065);
-        else if (st) col.setRGB(6, 0.22, 0.08).multiplyScalar(0.7 + 0.3 * Math.sin(t * 9));
+        else if (st) col.setRGB(7, 0, 0).multiplyScalar(0.7 + 0.3 * Math.sin(t * 9));
         else col.setRGB(0.08, 1.7, 0.6);
         if (scan && i === scan.n - 1) col.setRGB(3, 3.6, 4);
         bars.setColorAt(i, col);
