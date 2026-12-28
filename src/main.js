@@ -125,6 +125,7 @@ function text(l) {
   });
   $$(".lang [data-l]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === l));
   setAp();
+  ask();
   fit();
   try {
     localStorage.setItem("lb-l", l);
@@ -256,6 +257,72 @@ $("#rv").onclick = () => {
 };
 $$(".lang [data-l]").forEach((b) => (b.onclick = () => text(b.dataset.l)));
 
+/* sala escura: tres decisoes, e o rack reage a cada uma */
+let qi = 0,
+  got = -1,
+  labT;
+function ask() {
+  const d = T[L].play,
+    [q, op, good] = d.q[qi];
+  $("#pn").textContent = d.n.replace("{}", qi + 1);
+  $("#pq").textContent = q;
+  $("#po").replaceChildren(
+    ...op.map((o, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = o[0];
+      b.disabled = got >= 0;
+      if (got >= 0 && i === good) b.className = "y";
+      else if (got === i) b.className = "z";
+      b.onclick = () => answer(i);
+      return b;
+    }),
+  );
+  const r = $("#pr");
+  r.replaceChildren();
+  $("#pf").hidden = got < 0;
+  if (got < 0) return;
+  const last = qi === d.q.length - 1,
+    a = document.createElement("b"),
+    e = document.createElement("p");
+  a.textContent = got === good ? d.ok : d.no;
+  e.textContent = op[got][1];
+  r.append(a, e);
+  if (last) {
+    const z = document.createElement("p");
+    z.textContent = d.end;
+    r.append(z);
+  }
+  $("#px").textContent = last ? d.ag : d.nx;
+  $("#px").className = last ? "btn o" : "btn";
+  $("#pc").hidden = !last;
+  $("#pc").className = "btn";
+}
+function answer(i) {
+  got = i;
+  const right = i === T[L].play.q[qi][2];
+  ask();
+  measure();
+  $("#px").focus({ preventScroll: true });
+  if (!scene) return;
+  clearTimeout(labT);
+  scene.calm();
+  /* conta: cabos soltam. ponto: um cai na tela. link: tudo pisca e volta */
+  if (qi === 0) scene.unplug(right);
+  else if (qi === 1) scene.drop();
+  else scene.blink(right);
+  if (!right) scene.drop();
+  labT = setTimeout(() => scene.calm(), right ? 3800 : 5200);
+}
+$("#px").onclick = () => {
+  qi = (qi + 1) % 3;
+  got = -1;
+  scene && scene.calm();
+  ask();
+  measure();
+  $("#pq").focus({ preventScroll: true });
+};
+
 const secs = $$(".ch"),
   cv = $("#c"),
   stage = $("#stage"),
@@ -276,11 +343,12 @@ const colors = [
   "#e9edf0",
   "#e9edf0",
   "#ffffff",
+  "#07090d",
   "#15181b",
   "#e9edf0",
   "#1d4dff",
 ].map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
-const dark = [1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1];
+const dark = [1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1];
 function measure() {
   vh = innerHeight;
   vw = innerWidth;

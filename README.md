@@ -21,6 +21,9 @@ O site abre com uma queda: o rack explode e a página pergunta quem resolve. Ao 
 | Abre no idioma do navegador | Recrutador de fora já lê em inglês, espanhol ou italiano |
 | Texto escrito também no HTML | Buscador e leitor sem JavaScript encontram o conteúdo |
 | O 3D para de desenhar quando está coberto | Economiza bateria no celular |
+| A resolução do 3D baixa sozinha em aparelho lento | O site continua fluido em vez de travar |
+| Materiais, reflexos e telas desenhados em código | Nenhuma imagem pesada para baixar |
+| Uma sala escura com três situações para decidir | Mostra o raciocínio, não só a lista de ferramentas |
 | Simulações com dados inventados | Nenhuma informação das empresas é exposta |
 
 ## Rodar
@@ -36,6 +39,7 @@ O resultado é o `index.html` na raiz. Os currículos em PDF saem dos mesmos tex
 
 ```
 src/scene.js    cena 3D: rack, gavetas, braço, explosão e câmera
+src/look.js     materiais, luz de estúdio e texturas
 src/main.js     rolagem, cores, idiomas e janelas dos casos
 src/texts.js    textos em português, inglês, espanhol e italiano
 src/page.html   estrutura e estilos

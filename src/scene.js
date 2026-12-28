@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { mats, studio, decal, redraw, socket, mesh as grille, glow } from "./look.js";
 
 const C = {
   blue: 0x1d4dff,
@@ -27,15 +27,15 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     powerPreference: "high-performance",
   });
   R.outputColorSpace = THREE.SRGBColorSpace;
-  R.toneMapping = THREE.LinearToneMapping;
-  R.toneMappingExposure = 0.92;
+  R.toneMapping = THREE.NeutralToneMapping;
+  R.toneMappingExposure = 1;
   R.shadowMap.enabled = true;
-  R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.shadowMap.type = THREE.PCFShadowMap;
   const S = new THREE.Scene(),
     cam = new THREE.PerspectiveCamera(28, 1, 0.1, 120);
   const pm = new THREE.PMREMGenerator(R);
-  S.environment = pm.fromScene(new RoomEnvironment(R), 0.03).texture;
-  const key = new THREE.DirectionalLight(0xfff4e6, 2.6);
+  S.environment = pm.fromScene(studio(), 0.02).texture;
+  const key = new THREE.DirectionalLight(0xfffaf3, 2.1);
   key.position.set(-6, 13, 11);
   key.castShadow = true;
   key.shadow.mapSize.setScalar(small ? 1024 : 2048);
@@ -48,29 +48,12 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
   const rim = new THREE.DirectionalLight(0xffffff, 1.3);
   rim.position.set(9, 6, -5);
   S.add(rim);
+  /* luz que sai da tela e dos leds quando a sala apaga */
+  const lamp = new THREE.PointLight(0x5f8bff, 0, 9, 1.6),
+    warm = new THREE.PointLight(0x3dffa0, 0, 6, 1.8);
+  S.add(lamp, warm);
 
-  const M = (color, o = {}) =>
-    new THREE.MeshPhysicalMaterial({
-      color,
-      roughness: 0.42,
-      metalness: 0.05,
-      clearcoat: 0.35,
-      clearcoatRoughness: 0.35,
-      envMapIntensity: 0.75,
-      ...o,
-    });
-  const mat = {
-    white: M(C.white),
-    graph: M(C.graph, { roughness: 0.5, metalness: 0.35 }),
-    dark: M(0x0e1012, { roughness: 0.7, clearcoat: 0 }),
-    steel: M(0xc9cdd2, { metalness: 1, roughness: 0.24, clearcoat: 0, envMapIntensity: 1.1 }),
-    gold: M(0xffb648, { metalness: 1, roughness: 0.25, clearcoat: 0 }),
-    blue: M(C.blue),
-    orange: M(C.orange),
-    green: M(C.green),
-    brown: M(C.brown),
-    yellow: M(C.yellow),
-  };
+  const mat = mats(C, small);
   const mesh = (g, m, x = 0, y = 0, z = 0, p) => {
     const o = new THREE.Mesh(g, m);
     o.position.set(x, y, z);
@@ -137,11 +120,24 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     for (const a of [-1, 1])
       for (const b of [-1, 1]) sc.push([a * (W / 2 + 0.13), b * (h / 2 - 0.16), F + 0.28, Math.PI / 2]);
     inst(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 18), mat.steel, sc, g);
+    const vents = [];
+    for (const a of [-1, 1])
+      for (let k = 0; k < 9; k++) vents.push([a * (W / 2 - 0.045), 0, -1.05 + k * 0.23]);
+    inst(new THREE.BoxGeometry(0.012, Math.max(0.2, h - 0.42), 0.09), mat.dark, vents, g);
     g.userData = { name, h, y0: g.position.y, out: 0, pull: 0 };
     mods.push(g);
     return g;
   };
   const fz = F + 0.28;
+
+  /* serigrafia dos paineis */
+  const tag = (g, w, h, x, y, draw, px = 512) => {
+    const o = decal(w, h, draw, px);
+    o.position.set(x, y, fz + 0.004);
+    g.add(o);
+    return o;
+  };
+  const type = (x, s, w = 700) => (x.font = `${w} ${s}px "Archivo Variable",sans-serif`);
 
   /* nobreak com placa do nome */
   const ups = mod("ups", 1, mat.graph);
@@ -167,9 +163,28 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     ups.add(p);
     ups.userData.plate = [c, x, t];
   }
-  const knob = mesh(new THREE.CylinderGeometry(0.27, 0.29, 0.2, 48), mat.orange, 1.72, 0, fz + 0.09, ups);
-  knob.rotation.x = Math.PI / 2;
-  mesh(rb(0.05, 0.02, 0.2, 0.01), mat.white, 0, 0.105, -0.13, knob);
+  mesh(rb(0.98, 0.56, 0.05, 0.05), mat.dark, 1.42, 0, fz, ups);
+  const lcd = decal(
+    0.86,
+    0.44,
+    (x, w, h) => {
+      x.fillStyle = "#06180f";
+      x.fillRect(0, 0, w, h);
+      x.fillStyle = "#5dffa8";
+      type(x, h * 0.36, 750);
+      x.fillText("100%", w * 0.07, h * 0.44);
+      type(x, h * 0.15, 600);
+      x.fillText("220 V   60 Hz", w * 0.07, h * 0.66);
+      for (let i = 0; i < 8; i++) x.fillRect(w * (0.07 + i * 0.108), h * 0.77, w * 0.085, h * 0.12);
+    },
+    384,
+    true,
+  );
+  lcd.position.set(1.42, 0, fz + 0.03);
+  ups.add(lcd);
+  mesh(new THREE.TorusGeometry(0.105, 0.016, 12, 40), mat.ledOn, 2.13, 0, fz + 0.012, ups).castShadow = false;
+  mesh(new THREE.CylinderGeometry(0.085, 0.09, 0.05, 32), mat.steel, 2.13, 0, fz + 0.02, ups).rotation.x =
+    Math.PI / 2;
 
   /* servidor (bot) */
   const srv = mod("bot", 1.02, mat.white);
@@ -179,10 +194,12 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     d.position.set(-1.88 + i * 0.47, 0, fz - 0.02);
     srv.add(d);
     mesh(rb(0.41, 0.76, 0.3, 0.04), mat.graph, 0, 0, 0, d);
-    mesh(rb(0.3, 0.13, 0.09, 0.03), mat[["orange", "blue", "green", "brown"][i % 4]], 0, 0.22, 0.17, d);
-    const v = [];
-    for (let k = 0; k < 4; k++) v.push([0, 0.04 - k * 0.09, 0.152]);
-    inst(new THREE.BoxGeometry(0.25, 0.035, 0.01), mat.dark, v, d);
+    mesh(rb(0.3, 0.1, 0.06, 0.02), mat[["orange", "blue", "green", "brown"][i % 4]], 0, 0.2, 0.16, d);
+    const gr = new THREE.Mesh(new THREE.PlaneGeometry(0.31, 0.36), grille());
+    gr.position.set(0, -0.12, 0.1525);
+    const dl = new THREE.Mesh(new THREE.CircleGeometry(0.018, 14), mat.ledOn);
+    dl.position.set(0.13, 0.335, 0.153);
+    d.add(gr, dl);
     drives.push(d);
   }
   const kn2 = mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.08, 32), mat.green, 2.02, 0.18, fz + 0.03, srv);
@@ -191,26 +208,58 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
   /* 42 lampadas (homologacao) */
   const hom = mod("hom", 1.36, mat.white);
   const lamps = [];
-  mesh(rb(4.42, 1.14, 0.05, 0.05), mat.graph, 0, 0, fz, hom);
+  mesh(rb(4.42, 1.14, 0.05, 0.05), mat.panel, 0, 0, fz, hom);
   for (let r = 0; r < 3; r++)
     for (let c = 0; c < 14; c++) lamps.push([-2.02 + c * 0.311, 0.35 - r * 0.35, fz + 0.05, Math.PI / 2]);
-  inst(new THREE.CylinderGeometry(0.135, 0.135, 0.05, 28), mat.steel, lamps, hom);
+  inst(new THREE.CylinderGeometry(0.098, 0.104, 0.05, 28), mat.steel, lamps, hom);
   const bulbs = inst(
-    new THREE.SphereGeometry(0.105, 20, 14),
+    new THREE.SphereGeometry(0.07, 20, 14),
     new THREE.MeshBasicMaterial({ toneMapped: false }),
     lamps.map((q) => [q[0], q[1], fz + 0.075]),
     hom,
   );
   bulbs.castShadow = false;
+  const halo = inst(
+    new THREE.PlaneGeometry(0.62, 0.62),
+    glow(),
+    lamps.map((q) => [q[0], q[1], fz + 0.15]),
+    hom,
+  );
+  halo.castShadow = halo.receiveShadow = false;
+  tag(
+    hom,
+    4.42,
+    1.14,
+    0,
+    0,
+    (x, w, h) => {
+      x.fillStyle = "#aeb6be";
+      x.textAlign = "center";
+      type(x, h * 0.062, 600);
+      for (let r = 0; r < 3; r++)
+        for (let c = 0; c < 14; c++)
+          x.fillText(
+            r * 14 + c + 1,
+            ((-2.02 + c * 0.311) / 4.42 + 0.5) * w,
+            (0.5 - (0.35 - r * 0.35 - 0.165) / 1.14) * h,
+          );
+    },
+    1600,
+  ).position.z = fz + 0.028;
   const cOn = new THREE.Color(0x19e07a),
-    cOff = new THREE.Color(0x46504b);
+    cOff = new THREE.Color(0x1d2320),
+    hOn = new THREE.Color(0x0f8a4a),
+    hOff = new THREE.Color(0);
   let lit = -1;
   const setLit = (n) => {
     n = Math.round(n);
     if (n === lit) return;
     lit = n;
-    for (let i = 0; i < 42; i++) bulbs.setColorAt(i, i < n ? cOn : cOff);
-    bulbs.instanceColor.needsUpdate = true;
+    for (let i = 0; i < 42; i++) {
+      bulbs.setColorAt(i, i < n ? cOn : cOff);
+      halo.setColorAt(i, i < n ? hOn : hOff);
+    }
+    bulbs.instanceColor.needsUpdate = halo.instanceColor.needsUpdate = true;
   };
   setLit(0);
 
@@ -218,8 +267,9 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
   const noc = mod("noc", 1.78, mat.white);
   mesh(rb(3.72, 1.52, 0.12, 0.08), mat.dark, -0.35, 0, fz, noc);
   const sc = document.createElement("canvas");
-  sc.width = 1024;
-  sc.height = 400;
+  const sq = small ? 1 : 1.5;
+  sc.width = 1024 * sq;
+  sc.height = 400 * sq;
   const sx = sc.getContext("2d"),
     stx = new THREE.CanvasTexture(sc);
   stx.colorSpace = THREE.SRGBColorSpace;
@@ -230,6 +280,10 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
   );
   screen.position.set(-0.35, 0, fz + 0.064);
   noc.add(screen);
+  /* vidro por cima da tela: so reflexo */
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(3.5, 1.367), mat.glass);
+  glass.position.set(-0.35, 0, fz + 0.068);
+  noc.add(glass);
   const kn = [mat.orange, mat.blue].map((m, i) => {
     const k = mesh(
       new THREE.CylinderGeometry(0.21, 0.225, 0.17, 40),
@@ -295,36 +349,96 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
   ];
   let down = -1,
     allDown = false;
+  const txt = (s, x, y, size, color = "#8fa6d6", w = 600, al = "left") => {
+    sx.fillStyle = color;
+    sx.textAlign = al;
+    sx.font = `${w} ${size}px "Archivo Variable",sans-serif`;
+    sx.fillText(s, x, y);
+  };
+  const dot = (x, y, r, c, a = 1) => {
+    sx.fillStyle = c;
+    sx.globalAlpha = a;
+    sx.beginPath();
+    sx.arc(x, y, r, 0, 7);
+    sx.fill();
+    sx.globalAlpha = 1;
+  };
+  const wave = (i) => 0.5 + 0.22 * Math.sin(i * 0.5) + 0.16 * Math.sin(i * 1.3) + 0.1 * Math.sin(i * 2.9);
+  const chart = (x, y, w, h, k, color, dead) => {
+    const n = 26;
+    sx.beginPath();
+    for (let i = 0; i <= n; i++) sx.lineTo(x + (i / n) * w, y + h - (dead && i > n - 7 ? 0.03 : wave(i + k)) * h);
+    sx.strokeStyle = color;
+    sx.lineWidth = 3;
+    sx.lineJoin = "round";
+    sx.stroke();
+    sx.lineTo(x + w, y + h);
+    sx.lineTo(x, y + h);
+    sx.globalAlpha = 0.16;
+    sx.fillStyle = color;
+    sx.fill();
+    sx.globalAlpha = 1;
+  };
   const drawNoc = (t) => {
-    sx.fillStyle = "#07102b";
+    sx.setTransform(sq, 0, 0, sq, 0, 0);
+    const bad = allDown || down > 0,
+      up = allDown ? 0 : bad ? 11 : 12,
+      tick = Math.floor(t * 2);
+    sx.fillStyle = "#070d1c";
     sx.fillRect(0, 0, 1024, 400);
+    sx.fillStyle = "#0c1530";
+    sx.fillRect(0, 0, 1024, 46);
+    txt("NOC", 22, 32, 24, "#fff", 800);
+    txt(new Date(1e3 * (36120 + Math.floor(t))).toISOString().slice(11, 19), 1002, 32, 22, "#c9d6f5", 650, "right");
+    sx.fillStyle = bad ? "#e03a1e" : "#0f8f4d";
+    sx.beginPath();
+    sx.roundRect(98, 11, 96, 25, 12);
+    sx.fill();
+    txt(bad ? "ALERT" : "OK", 146, 30, 17, "#fff", 800, "center");
+    /* mapa da rede */
+    sx.save();
+    sx.translate(-32, 62);
+    sx.scale(0.66, 0.8);
     sx.lineCap = "round";
     links.forEach(([a, b], i) => {
       const A = nodes[a],
         B = nodes[b],
-        dead = allDown || b === down;
-      sx.strokeStyle = dead ? "#ff4b2e" : "#3f63d8";
-      sx.lineWidth = dead ? 6 : 4;
-      sx.setLineDash(dead ? [4, 16] : []);
+        cut = allDown || b === down;
+      sx.strokeStyle = cut ? "#ff4b2e" : "#35508f";
+      sx.lineWidth = cut ? 6 : 4;
+      sx.setLineDash(cut ? [4, 16] : []);
       sx.beginPath();
       sx.moveTo(A[0], A[1]);
       sx.lineTo(B[0], B[1]);
       sx.stroke();
       sx.setLineDash([]);
-      if (!dead) {
+      if (!cut) {
         const k = (t * 0.55 + i * 0.27) % 1;
-        sx.fillStyle = "#fff";
-        sx.beginPath();
-        sx.arc(lerp(A[0], B[0], k), lerp(A[1], B[1], k), 6, 0, 7);
-        sx.fill();
+        dot(lerp(A[0], B[0], k), lerp(A[1], B[1], k), 5.5, "#dfe9ff");
       }
     });
     nodes.forEach((n, i) => {
-      const dead = allDown || i === down;
-      sx.fillStyle = dead ? "#ff4b2e" : i < 3 ? "#ffc21a" : "#36e08a";
-      sx.beginPath();
-      sx.arc(n[0], n[1], n[2] * (dead ? 1.5 + 0.4 * Math.sin(t * 9) : 1.35), 0, 7);
-      sx.fill();
+      const cut = allDown || i === down,
+        c = cut ? "#ff4b2e" : i < 3 ? "#ffc21a" : "#36e08a",
+        k = n[2] * (cut ? 1.6 + 0.4 * Math.sin(t * 9) : 1.35);
+      dot(n[0], n[1], k * 2, c, 0.22);
+      dot(n[0], n[1], k, c);
+    });
+    sx.restore();
+    /* numeros e graficos */
+    const X = 632;
+    txt("AP", X, 82, 19);
+    txt(up + "/12", X, 128, 46, bad ? "#ff8a73" : "#fff", 800);
+    txt("PING", X + 190, 82, 19);
+    txt(allDown ? "--" : 9 + Math.round(wave(Math.floor(t)) * 5) + " ms", X + 190, 128, 46, "#fff", 800);
+    ["#4d8dff", "#36e08a"].forEach((c, k) => {
+      const y = 158 + k * 114;
+      sx.fillStyle = "#0b1329";
+      sx.fillRect(X, y, 370, 100);
+      sx.fillStyle = "#172445";
+      for (let q = 1; q < 4; q++) sx.fillRect(X, y + q * 25, 370, 1);
+      chart(X, y + 24, 370, 76, tick + k * 40, allDown ? "#ff4b2e" : c, allDown);
+      txt(k ? "LINK B" : "LINK A", X + 10, y + 22, 17, "#c9d6f5", 700);
     });
     stx.needsUpdate = true;
   };
@@ -340,7 +454,29 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     mesh(rb(W + 0.5, 0.54, 0.16, 0.05), k ? mat.graph : mat.white, 0, py, F + 0.2, net);
     for (let i = 0; i < 16; i++) ports.push([-1.95 + i * 0.26, py, fz + 0.004]);
   });
-  inst(rb(0.2, 0.2, 0.06, 0.02), mat.dark, ports, net);
+  inst(rb(0.215, 0.215, 0.05, 0.02), mat.steel, ports, net);
+  inst(
+    new THREE.PlaneGeometry(0.19, 0.19),
+    socket(),
+    ports.map((q) => [q[0], q[1], q[2] + 0.027]),
+    net,
+  ).castShadow = false;
+  rowY.forEach((py, k) =>
+    tag(
+      net,
+      4.4,
+      0.13,
+      0,
+      py + (k ? 0.19 : -0.19),
+      (x, w, h) => {
+        x.fillStyle = k ? "#c5cbd1" : "#33383d";
+        x.textAlign = "center";
+        type(x, h * 0.78, 650);
+        for (let i = 0; i < 16; i++) x.fillText(i + 1, ((-1.95 + i * 0.26) / 4.4 + 0.5) * w, h * 0.78);
+      },
+      1400,
+    ),
+  );
   for (let i = 0; i < 16; i++) leds.push([-1.95 + i * 0.26, -0.35, fz + 0.01]);
   const ledM = inst(
     new THREE.BoxGeometry(0.07, 0.035, 0.02),
@@ -366,7 +502,8 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     "blue",
     "orange",
   ];
-  const plug = rb(0.17, 0.17, 0.24, 0.03);
+  const plug = rb(0.15, 0.14, 0.2, 0.015),
+    boot = new THREE.CylinderGeometry(0.058, 0.088, 0.17, 14);
   const loom = new THREE.Group();
   net.add(loom);
   let off = 0,
@@ -388,8 +525,13 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
       ].map((p) => new THREE.Vector3(...p)),
     );
     mesh(new THREE.TubeGeometry(cv, 40, 0.048, 10), mat[w], 0, 0, 0, loom);
-    mesh(plug, mat[w], x, 0.52, fz + 0.12, loom);
-    mesh(plug, mat[w], x2, -0.52, fz + 0.12, loom);
+    for (const [a, b] of [
+      [x, 0.52],
+      [x2, -0.52],
+    ]) {
+      mesh(plug, mat.clear, a, b, fz + 0.09, loom);
+      mesh(boot, mat[w], a, b, fz + 0.22, loom).rotation.x = Math.PI / 2;
+    }
   });
 
   /* feixe de cabos no chao: 4 pares */
@@ -501,7 +643,8 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
       });
       return o;
     });
-  const tmp = new THREE.Object3D();
+  const tmp = new THREE.Object3D(),
+    tc = new THREE.Color();
   const spread = [
     [-0.9, -0.3, 2.2, 0.05, 0.35, -0.1],
     [1.5, -0.1, 3.2, 0.1, -0.4, 0.12],
@@ -523,6 +666,11 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     vw = 1,
     vh = 1,
     exploS = 0,
+    res = 1,
+    blinkAt = -99,
+    blinkFor = 1,
+    slow = 0,
+    prev = 0,
     focus = -1,
     downT = 0;
   /* quadros da camera: alvo y, meia largura, meia altura, azimute, elevacao, modulo, explosao */
@@ -535,6 +683,7 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     { y: 9.0, x: -0.6, z: 0.3, hw: 2.0, hh: 2.2, az: -0.55, el: 0.05, arm: 1 },
     { y: 5.95, x: -0.1, hw: 3.9, hh: 6.75, az: -0.6, el: 0.17, ex: 1 },
     { y: 5.0, hw: 3.3, hh: 5.5, az: 0.45, el: 0.13 },
+    { y: 4.55, x: 0.1, hw: 2.95, hh: 3.75, az: -0.36, el: 0.06, nt: 1 },
     { y: 5.0, hw: 3.3, hh: 5.5, az: 0.45, el: 0.13 },
     { y: 5.0, hw: 3.3, hh: 5.5, az: 0.45, el: 0.13 },
     { y: 5.0, x: -0.1, hw: 3.3, hh: 5.5, az: 0.4, el: 0.12 },
@@ -569,6 +718,15 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     restore() {
       down = -1;
     },
+    calm() {
+      down = -1;
+      off = 0;
+      blinkAt = -99;
+    },
+    blink(ok) {
+      blinkAt = t;
+      blinkFor = ok ? 1.1 : 2.6;
+    },
     unplug(v) {
       off = v ? 1 : 0;
     },
@@ -582,7 +740,7 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     resize(w, h) {
       vw = w;
       vh = h;
-      R.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.8 : 2));
+      R.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.8 : 2) * res);
       R.setSize(w, h, false);
       cam.aspect = w / h;
       cam.updateProjectionMatrix();
@@ -592,6 +750,7 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
       x.clearRect(0, 0, c.width, c.height);
       x.fillText("BERTOLDI", 6, 92);
       tx.needsUpdate = true;
+      redraw();
     },
     hit(nx, ny) {
       const rc = new THREE.Raycaster();
@@ -599,6 +758,17 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
       return rc.intersectObject(rack, true).length > 0;
     },
     render(now) {
+      /* aparelho lento: baixa a resolucao em vez de travar */
+      const dt = now - prev;
+      prev = now;
+      if (dt > 0 && dt < 0.4 && !reduced) {
+        slow = Math.max(0, slow + (dt > 0.034 ? dt : -0.6 * dt));
+        if (slow > 1.4 && res > 0.55) {
+          res -= 0.15;
+          slow = 0;
+          api.resize(vw, vh);
+        }
+      }
       t = now;
       const i = Math.min(K.length - 2, Math.floor(p)),
         f = ss(clamp((p - i - 0.18) / 0.64)),
@@ -623,6 +793,15 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
         tz + Math.cos(az) * Math.cos(elv) * dist,
       );
       cam.lookAt(tx, ty, tz);
+      const nt = g("nt");
+      key.intensity = lerp(2.1, 0.05, nt);
+      rim.intensity = lerp(1.3, 0.55, nt);
+      S.environmentIntensity = lerp(0.62, 0.075, nt);
+      lamp.intensity = nt * 16;
+      lamp.position.set(-0.35, 5.4, F + 2.1);
+      warm.intensity = nt * 7;
+      warm.position.set(0, 3.2, F + 1.5);
+      floor.material.opacity = lerp(0.3, 0, nt);
       cam.setViewOffset(vw, vh, (0.5 - cx) * vw, (0.5 - cy) * vh, vw, vh);
       /* explosao */
       const bt = t - burst,
@@ -687,10 +866,11 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
         }
       });
       rack.position.x = bt > 0 && bt < 0.5 ? Math.sin(bt * 70) * 0.05 * (1 - bt * 2) : 0;
+      const out = t - blinkAt < blinkFor;
       /* vida */ offS += (off - offS) * 0.14;
       loom.position.set(0, -offS * 0.28, offS * 0.75);
       loom.rotation.x = offS * 0.35;
-      setLit(p < 0.9 ? (dead > 0.3 ? 0 : clamp((rt - 0.9) / 1.1) * 42) : clamp((p - 1.4) / 0.5) * 42);
+      setLit(out ? 0 : p < 0.9 ? (dead > 0.3 ? 0 : clamp((rt - 0.9) / 1.1) * 42) : clamp((p - 1.4) / 0.5) * 42);
       drives.forEach((d, n) => {
         const c = (t * 1.4 - n * 0.42) % 3.4;
         d.position.z = fz - 0.02 + (c > 0 && c < 1 ? Math.sin(c * Math.PI) * 0.3 : 0);
@@ -700,17 +880,17 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
         const on = Math.sin(t * (5 + (n % 5)) + n * 2.3) > -0.2;
         ledM.setColorAt(
           n,
-          new THREE.Color(
-            off || dead > 0.4 || (down > 0 && n === down) ? 0xff3a1f : on ? 0x4dff9e : 0x1b3a2a,
+          tc.set(
+            off || out || dead > 0.4 || (down > 0 && n === down) ? 0xff3a1f : on ? 0x4dff9e : 0x1b3a2a,
           ),
         );
       }
       ledM.instanceColor.needsUpdate = true;
-      alarm.material.color.set(down > 0 || dead > 0.4 ? 0xff3a1f : 0x2bd67b);
+      alarm.material.color.set(down > 0 || out || dead > 0.4 ? 0xff3a1f : 0x2bd67b);
       alarm.material.emissive.copy(alarm.material.color);
-      alarm.material.emissiveIntensity = down > 0 || dead > 0.4 ? 1.3 + Math.sin(t * 12) : 0.9;
-      if (t - lastDraw > 0.05 || t < lastDraw) {
-        allDown = dead > 0.4;
+      alarm.material.emissiveIntensity = down > 0 || out || dead > 0.4 ? 1.3 + Math.sin(t * 12) : 0.9;
+      if (reduced || t - lastDraw > (small ? 0.09 : 0.05) || t < lastDraw) {
+        allDown = dead > 0.4 || out;
         drawNoc(t);
         lastDraw = t;
       }
@@ -720,7 +900,7 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
       sh.rotation.x = -0.42 + idle * 0.35 + pop * -0.4;
       el.rotation.x = 1.28 - ptS.y * 0.16 + idle * 0.5 + pop * 0.9;
       wr.rotation.x = -0.78 + ptS.y * 0.35 - idle * 0.6 + dead * 0.7;
-      iris.material.emissiveIntensity = 0.8 * (1 - dead);
+      iris.material.emissiveIntensity = (0.8 + g("nt") * 1.6) * (1 - dead);
       head.rotation.z = Math.sin(t * 0.9) * 0.13;
       const bl = t % 4.3;
       iris.scale.y = bl < 0.14 ? 0.12 : 1;

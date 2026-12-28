@@ -381,6 +381,102 @@
         background: #1d4dff;
         color: #fff;
       }
+      ::selection {
+        background: #ffc21a;
+        color: #101214;
+      }
+      #lb h2 {
+        white-space: pre-line;
+      }
+      #lb .in > * {
+        max-width: min(44vw, 640px);
+      }
+      #play {
+        margin-top: 30px;
+        display: grid;
+        align-content: start;
+        min-height: 330px;
+      }
+      #pn {
+        font-size: 16px;
+        color: #aeb8c4;
+      }
+      #pq {
+        margin-top: 6px;
+        font-size: clamp(20px, 1.75vw, 27px);
+        font-weight: 750;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+      }
+      #pq:focus {
+        outline: 0;
+      }
+      #po {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      #po button {
+        min-height: 56px;
+        padding: 10px 16px;
+        text-align: left;
+        font-weight: 700;
+        line-height: 1.2;
+        color: #fff;
+        background: #1a2029;
+        border: 2px solid #4b5766;
+        border-radius: 8px;
+        transition:
+          background 0.16s,
+          border-color 0.16s,
+          transform 0.16s;
+      }
+      @media (hover: hover) {
+        #po button:not([disabled]):hover {
+          border-color: #fff;
+          transform: translateY(-2px);
+        }
+      }
+      #po button[disabled] {
+        cursor: default;
+        color: #aeb8c4;
+      }
+      #po .y {
+        background: #0b6b3a;
+        border-color: #3dffa0;
+        color: #fff !important;
+      }
+      #po .z {
+        background: #8c2410;
+        border-color: #ff8a73;
+        color: #fff !important;
+      }
+      #pr {
+        margin-top: 16px;
+        max-width: 36em;
+      }
+      #pr b {
+        display: block;
+      }
+      #pr p {
+        margin-top: 2px;
+      }
+      #pr > * {
+        animation: rise 0.45s cubic-bezier(0.1, 0.8, 0.2, 1) backwards;
+      }
+      #play .row {
+        margin-top: 18px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .sm {
+        margin-top: 14px;
+        font-size: 15px;
+        color: #aeb8c4;
+      }
       .solid {
         z-index: 2;
         padding: clamp(88px, 12vw, 170px) var(--pad);
@@ -749,6 +845,36 @@
         .lang button {
           min-width: 36px;
         }
+        #lb .in > * {
+          max-width: none;
+        }
+        #play {
+          margin-top: 14px;
+          min-height: 292px;
+        }
+        #po {
+          margin-top: 12px;
+          gap: 8px;
+        }
+        #po button {
+          padding: 8px 12px;
+          font-size: 16px;
+        }
+        #pr p + p {
+          display: none;
+        }
+        #pr {
+          margin-top: 12px;
+          font-size: 16px;
+          line-height: 1.38;
+        }
+        #play .row {
+          margin-top: 12px;
+        }
+        .sm {
+          margin-top: 6px;
+          font-size: 14px;
+        }
         .res2 {
           max-width: none;
           font-size: 16.5px;
@@ -780,6 +906,7 @@
         }
       }
       @media (max-aspect-ratio: 1/1) and (max-height: 690px) {
+        #lb .t,
         #acc .t,
         #noc .t,
         #hom .t {
@@ -805,6 +932,7 @@
         }
         * {
           transition: none !important;
+          animation: none !important;
         }
       }
     </style>
@@ -925,6 +1053,23 @@
       <section class="ch solid" id="pj">
         <h2 data-t="pj_h"></h2>
         <div id="cl"></div>
+      </section>
+      <section class="ch pin w" id="lb">
+        <div class="in">
+          <h2 data-t="lab_h"></h2>
+          <p class="t" data-t="lab_p"></p>
+          <div id="play">
+            <p id="pn"></p>
+            <h3 id="pq" tabindex="-1"></h3>
+            <div id="po"></div>
+            <div id="pr" role="status"></div>
+            <div class="row" id="pf" hidden>
+              <button class="btn" id="px" type="button"></button>
+              <a class="btn o" id="pc" href="#ct" data-t="cta" hidden></a>
+            </div>
+          </div>
+          <small class="sm" data-t="sim"></small>
+        </div>
       </section>
       <section class="ch solid" id="ex">
         <h2 data-t="ex_h"></h2>

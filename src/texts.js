@@ -1,6 +1,60 @@
 // Textos do site nos quatro idiomas.
 export const T = {
   pt: {
+    lab_h: "A luz apagou.\nO que você faria?",
+    lab_p: "Três situações do dia a dia de TI. Escolha e veja como eu decido.",
+    play: {
+      "n": "Situação {} de 3",
+      "nx": "Próxima situação",
+      "ag": "Começar de novo",
+      "ok": "É assim que eu faço.",
+      "no": "Eu faria diferente.",
+      "end": "Três de três vistas. Quer conversar sobre as próximas?",
+      "q": [
+        [
+          "Uma pessoa saiu da empresa agora. O que vem primeiro?",
+          [
+            [
+              "Encerrar as sessões",
+              "A senha ainda funciona. A pessoa entra de novo em segundos, e as sessões voltam."
+            ],
+            [
+              "Bloquear a conta",
+              "Conta bloqueada, sessões encerradas depois. Na ordem contrária, a pessoa entraria de novo."
+            ]
+          ],
+          1
+        ],
+        [
+          "Um ponto de Wi-Fi não respondeu uma vez. Aviso o time?",
+          [
+            [
+              "Avisar na hora",
+              "Uma leitura perdida pode ser só uma oscilação. Com alarme falso demais, o time para de olhar."
+            ],
+            [
+              "Esperar três falhas",
+              "Três leituras seguidas com falha são uma queda de verdade. Aí o aviso vale a atenção."
+            ]
+          ],
+          1
+        ],
+        [
+          "Desliguei o link principal e a reserva assumiu em 10 segundos. Acabou?",
+          [
+            [
+              "Testar ao contrário",
+              "Cada rede do escritório usa um link principal diferente. Só testando os dois lados dá para confiar."
+            ],
+            [
+              "Acabou, funciona",
+              "Só metade foi provada. Cada rede do escritório usa um link principal diferente."
+            ]
+          ],
+          0
+        ]
+      ]
+    },
     cv: "Currículo em PDF",
     next: "Próximo caso",
     demo: "Abrir a demonstração",
@@ -201,6 +255,60 @@ export const T = {
     ct_p: "Procuro vagas de nível pleno em infraestrutura, gestão de acessos, nuvem, segurança e suporte N2. Moro em Blumenau e aceito trabalho remoto, híbrido ou presencial.",
   },
   en: {
+    lab_h: "Lights out.\nWhat would you do?",
+    lab_p: "Three everyday IT situations. Pick an answer and see how I decide.",
+    play: {
+      "n": "Situation {} of 3",
+      "nx": "Next situation",
+      "ag": "Start over",
+      "ok": "That is what I do.",
+      "no": "I would do it differently.",
+      "end": "You have seen all three. Shall we talk about the next ones?",
+      "q": [
+        [
+          "Someone has just left the company. What comes first?",
+          [
+            [
+              "End the sessions",
+              "The password still works. They sign in again within seconds and the sessions are back."
+            ],
+            [
+              "Block the account",
+              "Account blocked, then sessions ended. The other way round, they could sign in again."
+            ]
+          ],
+          1
+        ],
+        [
+          "A Wi-Fi access point missed one reply. Do I alert the team?",
+          [
+            [
+              "Alert right away",
+              "One missed reading can be a blip. Too many false alarms and the team stops looking."
+            ],
+            [
+              "Wait for three failures",
+              "Three failed readings in a row is a real outage. Then the alert deserves attention."
+            ]
+          ],
+          1
+        ],
+        [
+          "I shut down the main link and the backup took over in 10 seconds. Done?",
+          [
+            [
+              "Test the other way round",
+              "Each office network uses a different main link. You can only trust it after testing both sides."
+            ],
+            [
+              "Done, it works",
+              "Only half of it is proven. Each office network uses a different main link."
+            ]
+          ],
+          0
+        ]
+      ]
+    },
     cv: "Résumé (PDF)",
     next: "Next case",
     demo: "Open the demo",
@@ -404,6 +512,60 @@ export const T = {
     ct_p: "I’m looking for mid-level roles in infrastructure, access management, cloud, security and tier 2 support. I live in Blumenau, Brazil, and am open to remote, hybrid or on-site work.",
   },
   es: {
+    lab_h: "Se apagó la luz.\n¿Qué harías?",
+    lab_p: "Tres situaciones del día a día de TI. Elige y mira cómo decido.",
+    play: {
+      "n": "Situación {} de 3",
+      "nx": "Siguiente situación",
+      "ag": "Empezar de nuevo",
+      "ok": "Así lo hago yo.",
+      "no": "Yo lo haría distinto.",
+      "end": "Ya viste las tres. ¿Hablamos de las próximas?",
+      "q": [
+        [
+          "Una persona acaba de dejar la empresa. ¿Qué va primero?",
+          [
+            [
+              "Cerrar las sesiones",
+              "La contraseña todavía funciona. La persona entra otra vez en segundos y las sesiones vuelven."
+            ],
+            [
+              "Bloquear la cuenta",
+              "Cuenta bloqueada y después sesiones cerradas. En el orden contrario, la persona podría entrar otra vez."
+            ]
+          ],
+          1
+        ],
+        [
+          "Un punto de Wi-Fi no respondió una vez. ¿Aviso al equipo?",
+          [
+            [
+              "Avisar enseguida",
+              "Una lectura perdida puede ser solo una oscilación. Con demasiadas falsas alarmas, el equipo deja de mirar."
+            ],
+            [
+              "Esperar tres fallos",
+              "Tres lecturas seguidas con fallo son una caída de verdad. Ahí el aviso merece atención."
+            ]
+          ],
+          1
+        ],
+        [
+          "Apagué el enlace principal y el de reserva entró en 10 segundos. ¿Listo?",
+          [
+            [
+              "Probar al revés",
+              "Cada red de la oficina usa un enlace principal distinto. Solo probando los dos lados se puede confiar."
+            ],
+            [
+              "Listo, funciona",
+              "Solo está probada la mitad. Cada red de la oficina usa un enlace principal distinto."
+            ]
+          ],
+          0
+        ]
+      ]
+    },
     cv: "Currículum en PDF",
     next: "Siguiente caso",
     demo: "Abrir la demostración",
@@ -610,6 +772,60 @@ export const T = {
     ct_p: "Busco puestos de nivel intermedio en infraestructura, gestión de accesos, nube, seguridad y soporte N2. Vivo en Blumenau, Brasil, y acepto trabajo remoto, híbrido o presencial.",
   },
   it: {
+    lab_h: "Si è spenta la luce.\nTu cosa faresti?",
+    lab_p: "Tre situazioni di tutti i giorni nell’IT. Scegli e guarda come decido.",
+    play: {
+      "n": "Situazione {} di 3",
+      "nx": "Prossima situazione",
+      "ag": "Ricomincia",
+      "ok": "Io faccio così.",
+      "no": "Io farei diversamente.",
+      "end": "Le hai viste tutte e tre. Parliamo delle prossime?",
+      "q": [
+        [
+          "Una persona ha appena lasciato l’azienda. Cosa viene prima?",
+          [
+            [
+              "Chiudere le sessioni",
+              "La password funziona ancora. La persona rientra in pochi secondi e le sessioni tornano."
+            ],
+            [
+              "Bloccare l’account",
+              "Account bloccato e poi sessioni chiuse. Nell’ordine contrario, la persona potrebbe rientrare."
+            ]
+          ],
+          1
+        ],
+        [
+          "Un punto Wi-Fi non ha risposto una volta. Avviso il team?",
+          [
+            [
+              "Avvisare subito",
+              "Una lettura persa può essere solo un’oscillazione. Con troppi falsi allarmi, il team smette di guardare."
+            ],
+            [
+              "Aspettare tre errori",
+              "Tre letture fallite di seguito sono un guasto vero. A quel punto l’avviso merita attenzione."
+            ]
+          ],
+          1
+        ],
+        [
+          "Ho spento il collegamento principale e la riserva è entrata in 10 secondi. Finito?",
+          [
+            [
+              "Provare al contrario",
+              "Ogni rete dell’ufficio usa un collegamento principale diverso. Ci si può fidare solo dopo aver provato i due lati."
+            ],
+            [
+              "Finito, funziona",
+              "È provata solo metà. Ogni rete dell’ufficio usa un collegamento principale diverso."
+            ]
+          ],
+          0
+        ]
+      ]
+    },
     cv: "Curriculum in PDF",
     next: "Prossimo caso",
     demo: "Apri la demo",
