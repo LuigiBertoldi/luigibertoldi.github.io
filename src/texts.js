@@ -392,7 +392,7 @@ export const T = {
         tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix (em implantação), Python, Flask"
       },
       nuv: {
-        h: "Nuvem",
+        h: "Nuvem e acessos",
         s: "Cuido de contas, grupos e computadores pela nuvem, da entrada ao desligamento de cada pessoa.",
         do: [
           [
@@ -833,7 +833,7 @@ export const T = {
         tl: "UniFi, Ruijie Cloud, TCP/IP, VLANs, firewalls, Grafana, Zabbix (being rolled out), Python, Flask"
       },
       nuv: {
-        h: "Cloud",
+        h: "Cloud and access",
         s: "I manage accounts, groups and computers from the cloud, from each person’s first day to their last.",
         do: [
           [
@@ -1273,7 +1273,7 @@ export const T = {
         tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix (en implantación), Python, Flask"
       },
       nuv: {
-        h: "Nube",
+        h: "Nube y accesos",
         s: "Gestiono cuentas, grupos y equipos desde la nube, del ingreso a la baja de cada persona.",
         do: [
           [
@@ -1713,7 +1713,7 @@ export const T = {
         tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix (in fase di avvio), Python, Flask"
       },
       nuv: {
-        h: "Cloud",
+        h: "Cloud e accessi",
         s: "Gestisco account, gruppi e computer dal cloud, dall’ingresso all’uscita di ogni persona.",
         do: [
           [

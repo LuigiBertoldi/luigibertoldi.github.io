@@ -133,7 +133,7 @@ let st = "up",
   vw = innerWidth,
   tall = vw <= vh;
 const RED = "#ff1206",
-  WHITE = "#cddbe6",
+  WHITE = "#8d9ba6",
   AMBER = "#ffa31a",
   GREEN = "#3dff9a";
 /* o que cada letreiro do corredor diz agora */
