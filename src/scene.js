@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { createCables } from "./cables.js";
 import { mats, studio, decal, redraw, socket, mesh as grille, glow } from "./look.js";
 
 const C = {
@@ -48,7 +49,10 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
   const rim = new THREE.DirectionalLight(0xffffff, 1.3);
   rim.position.set(9, 6, -5);
   S.add(rim);
-  S.environmentIntensity = 0.62;
+  /* luz que sai da tela e dos leds quando a sala apaga */
+  const lamp = new THREE.PointLight(0x5f8bff, 0, 9, 1.6),
+    warm = new THREE.PointLight(0x3dffa0, 0, 6, 1.8);
+  S.add(lamp, warm);
 
   const mat = mats(C, small);
   const mesh = (g, m, x = 0, y = 0, z = 0, p) => {
@@ -247,14 +251,21 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     cOff = new THREE.Color(0x1d2320),
     hOn = new THREE.Color(0x0f8a4a),
     hOff = new THREE.Color(0);
-  let lit = -1;
+  const cBad = new THREE.Color(0xff3a1f),
+    hBad = new THREE.Color(0x9a1d0a);
+  let lit = "";
+  const flip = new Set();
+  let show = null;
   const setLit = (n) => {
-    n = Math.round(n);
-    if (n === lit) return;
-    lit = n;
+    n = Math.round(show ? show.n : n);
+    const key = n + "|" + [...flip] + "|" + (show ? show.bad : "");
+    if (key === lit) return;
+    lit = key;
     for (let i = 0; i < 42; i++) {
-      bulbs.setColorAt(i, i < n ? cOn : cOff);
-      halo.setColorAt(i, i < n ? hOn : hOff);
+      const on = i < n !== (flip.has(i) && !show),
+        bad = show && i < n && show.bad.includes(i);
+      bulbs.setColorAt(i, bad ? cBad : on ? cOn : cOff);
+      halo.setColorAt(i, bad ? hBad : on ? hOn : hOff);
     }
     bulbs.instanceColor.needsUpdate = halo.instanceColor.needsUpdate = true;
   };
@@ -376,10 +387,13 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     sx.fill();
     sx.globalAlpha = 1;
   };
+  const lostNodes = () => new Set(cables.lost.map((c) => 3 + (c.i % 12)));
   const drawNoc = (t) => {
     sx.setTransform(sq, 0, 0, sq, 0, 0);
-    const bad = allDown || down > 0,
-      up = allDown ? 0 : bad ? 11 : 12,
+    const lost = lostNodes();
+    if (down > 0) lost.add(down);
+    const bad = allDown || lost.size > 0,
+      up = allDown ? 0 : 12 - lost.size,
       tick = Math.floor(t * 2);
     sx.fillStyle = "#070d1c";
     sx.fillRect(0, 0, 1024, 400);
@@ -400,7 +414,7 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     links.forEach(([a, b], i) => {
       const A = nodes[a],
         B = nodes[b],
-        cut = allDown || b === down;
+        cut = allDown || lost.has(b);
       sx.strokeStyle = cut ? "#ff4b2e" : "#35508f";
       sx.lineWidth = cut ? 6 : 4;
       sx.setLineDash(cut ? [4, 16] : []);
@@ -415,7 +429,7 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
       }
     });
     nodes.forEach((n, i) => {
-      const cut = allDown || i === down,
+      const cut = allDown || lost.has(i),
         c = cut ? "#ff4b2e" : i < 3 ? "#ffc21a" : "#36e08a",
         k = n[2] * (cut ? 1.6 + 0.4 * Math.sin(t * 9) : 1.35);
       dot(n[0], n[1], k * 2, c, 0.22);
@@ -481,55 +495,7 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     leds,
     net,
   );
-  const wires = [
-    "orange",
-    "white",
-    "green",
-    "blue",
-    "yellow",
-    "orange",
-    "blue",
-    "green",
-    "white",
-    "orange",
-    "green",
-    "blue",
-    "yellow",
-    "white",
-    "blue",
-    "orange",
-  ];
-  const plug = rb(0.15, 0.14, 0.2, 0.015),
-    boot = new THREE.CylinderGeometry(0.058, 0.088, 0.17, 14);
-  const loom = new THREE.Group();
-  net.add(loom);
-  let off = 0,
-    offS = 0;
-  wires.forEach((w, i) => {
-    if (i === 6 || i === 11) return;
-    const x = -1.95 + i * 0.26,
-      j = clamp(i + [0, 1, -1, 2, 0, -1, 1, 0][i % 8], 0, 15),
-      x2 = -1.95 + j * 0.26,
-      o = 0.55 + (i % 4) * 0.13;
-    const cv = new THREE.CatmullRomCurve3(
-      [
-        [x, 0.52, fz + 0.1],
-        [x, 0.5, fz + 0.36],
-        [lerp(x, x2, 0.25) + 0.05 * ((i % 3) - 1), 0.2, fz + o],
-        [lerp(x, x2, 0.75), -0.2, fz + o],
-        [x2, -0.5, fz + 0.36],
-        [x2, -0.52, fz + 0.1],
-      ].map((p) => new THREE.Vector3(...p)),
-    );
-    mesh(new THREE.TubeGeometry(cv, 40, 0.048, 10), mat[w], 0, 0, 0, loom);
-    for (const [a, b] of [
-      [x, 0.52],
-      [x2, -0.52],
-    ]) {
-      mesh(plug, mat.clear, a, b, fz + 0.09, loom);
-      mesh(boot, mat[w], a, b, fz + 0.22, loom).rotation.x = Math.PI / 2;
-    }
-  });
+  const cables = createCables(net, mat, fz, rb, { small, reduced });
 
   /* feixe de cabos no chao: 4 pares */
   const trunk = new THREE.Group();
@@ -616,6 +582,64 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     f.rotation.y = s * -0.12;
   }
 
+  /* alcas de puxar, uma de cada lado das gavetas */
+  mods.forEach((g) => {
+    if (g === net) return;
+    const h = Math.min(0.62, g.userData.h * 0.55);
+    for (const a of [-1, 1]) {
+      const c = new THREE.CatmullRomCurve3(
+        [
+          [0, -h / 2, 0],
+          [0, -h / 2, 0.17],
+          [0, h / 2, 0.17],
+          [0, h / 2, 0],
+        ].map((p) => new THREE.Vector3(...p)),
+        false,
+        "catmullrom",
+        0.08,
+      );
+      mesh(new THREE.TubeGeometry(c, 28, 0.03, 10), mat.steel, a * (W / 2 + 0.17), 0, F + 0.26, g);
+    }
+  });
+
+  /* sombra de contato: escurece onde uma peca encosta na outra */
+  {
+    const c = document.createElement("canvas");
+    c.width = c.height = 128;
+    const x = c.getContext("2d"),
+      gr = x.createRadialGradient(64, 64, 18, 64, 64, 64);
+    gr.addColorStop(0, "rgba(0,0,0,.62)");
+    gr.addColorStop(0.55, "rgba(0,0,0,.26)");
+    gr.addColorStop(1, "rgba(0,0,0,0)");
+    x.fillStyle = gr;
+    x.fillRect(0, 0, 128, 128);
+    const m = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false });
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(W + 2.6, D + 2.4), m);
+    p.rotation.x = -Math.PI / 2;
+    p.position.y = -0.115;
+    rack.add(p);
+  }
+
+  /* areas de toque: caixas invisiveis, mais baratas que testar cada peca */
+  const picks = [],
+    ghost = new THREE.MeshBasicMaterial({ visible: false });
+  const touch = (k, w, h, d, x, y, z, parent, i = 0) => {
+    const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), ghost);
+    o.position.set(x, y, z);
+    o.userData = { k, i };
+    parent.add(o);
+    picks.push(o);
+  };
+  touch("cable", 4.5, 1.75, 0.95, 0, -0.1, fz + 0.52, net);
+  touch("light", 0.52, 0.52, 0.42, 1.98, 0.42, fz + 0.1, noc);
+  touch("spin", 0.52, 0.52, 0.42, 1.98, -0.18, fz + 0.1, noc);
+  touch("screen", 3.6, 1.45, 0.16, -0.35, 0, fz, noc);
+  touch("lamp", 4.42, 1.14, 0.16, 0, 0, fz, hom);
+  drives.forEach((d, i) => touch("drive", 0.44, 0.8, 0.5, 0, 0, 0, d, i));
+  touch("power", 0.42, 0.42, 0.3, 2.13, 0, fz, ups);
+  touch("arm", 1.5, 3.3, 1.6, 0, 1.7, 0.4, arm);
+  touch("body", W + 0.8, H + 0.6, D + 0.1, 0, H / 2 + 0.2, -0.05, rack);
+
   /* pecas soltas da explosao */
   const nb = small ? 70 : 120,
     bits = ["orange", "blue", "green", "yellow", "white", "steel"].map((k, i) => {
@@ -669,11 +693,50 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     slow = 0,
     prev = 0,
     focus = -1,
-    downT = 0;
+    downT = 0,
+    n0 = 0,
+    nt = 0,
+    spin = 0,
+    spinS = 0,
+    armAt = -9,
+    hand = null;
+  const ejected = drives.map(() => 0),
+    ejectS = drives.map(() => 0),
+    rc = new THREE.Raycaster(),
+    vec = new THREE.Vector3();
+  const aimRay = (nx, ny) => rc.setFromCamera({ x: nx, y: ny }, cam);
+  /* cabo mais perto do dedo, medido na tela */
+  const nearCable = (nx, ny) => {
+    let best = null,
+      bd = small ? 34 : 22;
+    cables.list.forEach((c) =>
+      c.pts.forEach((q, k) => {
+        if (k < 2) return;
+        vec.copy(q);
+        net.localToWorld(vec).project(cam);
+        const d = Math.hypot(((vec.x - nx) * vw) / 2, ((vec.y - ny) * vh) / 2) - (k > 9 ? 8 : 0);
+        if (d < bd) {
+          bd = d;
+          best = c;
+        }
+      }),
+    );
+    return best;
+  };
+  const cablePoint = (nx, ny) => {
+    aimRay(nx, ny);
+    vec.set(0, 0, fz + 0.45);
+    net.localToWorld(vec);
+    const o = rc.ray.origin,
+      d = rc.ray.direction,
+      k = (vec.z - o.z) / d.z,
+      p = new THREE.Vector3(o.x + d.x * k, o.y + d.y * k, vec.z);
+    return net.worldToLocal(p);
+  };
   /* quadros da camera: alvo y, meia largura, meia altura, azimute, elevacao, modulo, explosao */
   const K = [
     { y: 5.0, x: -0.1, hw: 3.3, hh: 5.5, az: -0.42, el: 0.13 },
-    { y: 1.75, x: 0.15, hw: 3.15, hh: 1.9, az: -0.3, el: 0.2, m: "ups" },
+{ y: 6.15, x: 0.15, hw: 3.15, hh: 2.1, az: 0.3, el: 0.08, m: "net" },
     { y: 6.4, x: 0.15, hw: 3.15, hh: 1.8, az: -0.36, el: 0.12, m: "net" },
     { y: 3.1, x: -0.1, hw: 3.15, hh: 1.8, az: 0.3, el: 0.13, m: "hom" },
     { y: 5.0, x: -0.1, hw: 3.15, hh: 1.8, az: 0.27, el: 0.1, m: "noc" },
@@ -686,17 +749,13 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
   const kv = (k, n) => K[k][n] || 0;
   const api = {
     setProgress(v) {
+      if (Math.round(v) !== Math.round(p)) spin = 0;
       p = v;
+      nt += (n0 - nt) * (reduced ? 1 : 0.09);
     },
     pointer(x, y) {
       pt.x = x;
       pt.y = y;
-    },
-    explode() {
-      if (!reduced) {
-        burst = t;
-        fixAt = t + 1.25;
-      }
     },
     blow() {
       burst = t;
@@ -713,20 +772,77 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
     restore() {
       down = -1;
     },
-    calm() {
-      down = -1;
-      off = 0;
-      blinkAt = -99;
-    },
     blink() {
       blinkAt = t;
-      blinkFor = 1.1;
+      blinkFor = 1.4;
     },
-    unplug(v) {
-      off = v ? 1 : 0;
+    cables,
+    /* avaliacao de software: n lampadas acesas, as de bad em vermelho */
+    lamps(v) {
+      show = v;
     },
-    focus(i) {
-      focus = i;
+    light(v) {
+      n0 = v;
+    },
+    get night() {
+      return nt;
+    },
+    turn(v) {
+      spin = v;
+    },
+    /* o que esta debaixo do ponteiro */
+    pick(nx, ny) {
+      aimRay(nx, ny);
+      rack.updateMatrixWorld();
+      for (const h of rc.intersectObjects(picks, false)) {
+        const { k, i } = h.object.userData;
+        if (k === "cable") {
+          const c = nearCable(nx, ny);
+          if (c) return { k, c };
+          continue;
+        }
+        if (k === "lamp") {
+          const q = h.object.worldToLocal(h.point.clone()),
+            col = Math.round((q.x + 2.02) / 0.311),
+            row = Math.round((0.35 - q.y) / 0.35);
+          return { k, i: clamp(row, 0, 2) * 14 + clamp(col, 0, 13) };
+        }
+        return { k, i };
+      }
+      return null;
+    },
+    press(h) {
+      hand = { ...h, moved: 0, wasOut: h.c && h.c.state !== "in" };
+      if (h.k === "cable") cables.grab(h.c);
+    },
+    drag(nx, ny, dx) {
+      if (!hand) return;
+      hand.moved += Math.abs(dx);
+      if (hand.k === "cable") {
+        const q = cablePoint(nx, ny);
+        cables.move(q.x, q.y);
+      } else if (hand.k === "light") n0 = clamp(n0 - dx / 170);
+      else if (hand.k === "spin" || hand.k === "body") spin = clamp(spin - dx / 260, -1.15, 1.15);
+    },
+    /* solta: se quase nao mexeu, vale como toque. devolve o que foi tocado */
+    drop1() {
+      const h = hand;
+      hand = null;
+      if (!h) return null;
+      if (h.k === "cable") {
+        if (h.moved < 5) {
+          cables.drop();
+          h.wasOut ? cables.plug(h.c) : cables.pull(h.c);
+        } else cables.release();
+        return h;
+      }
+      if (h.moved > 5) return null;
+      if (h.k === "light") n0 = n0 > 0.5 ? 0 : 1;
+      if (h.k === "spin") spin = Math.abs(spin) > 0.2 ? 0 : 0.8;
+      if (h.k === "lamp") flip.has(h.i) ? flip.delete(h.i) : flip.add(h.i);
+      if (h.k === "drive") ejected[h.i] = ejected[h.i] ? 0 : 1;
+      if (h.k === "arm") armAt = t;
+      return h;
     },
     area(a, b) {
       aT = a;
@@ -746,11 +862,6 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
       x.fillText("BERTOLDI", 6, 92);
       tx.needsUpdate = true;
       redraw();
-    },
-    hit(nx, ny) {
-      const rc = new THREE.Raycaster();
-      rc.setFromCamera({ x: nx, y: ny }, cam);
-      return rc.intersectObject(rack, true).length > 0;
     },
     render(now) {
       /* aparelho lento: baixa a resolucao em vez de travar */
@@ -776,8 +887,9 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
         cx = wide ? 0.735 : 0.5,
         cy = wide ? 0.52 : (aT + aB) / 2,
         tn = Math.tan((cam.fov * Math.PI) / 360);
+      spinS += (spin - spinS) * 0.12;
       const dist = Math.max(g("hh") / tn / ph, g("hw") / (tn * cam.aspect) / pw) + 1.6,
-        az = g("az") + ptS.x * 0.13,
+        az = g("az") + spinS + ptS.x * 0.13,
         elv = g("el") - ptS.y * 0.05,
         tx = g("x"),
         ty = g("y"),
@@ -788,6 +900,14 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
         tz + Math.cos(az) * Math.cos(elv) * dist,
       );
       cam.lookAt(tx, ty, tz);
+      key.intensity = lerp(2.1, 0.05, nt);
+      rim.intensity = lerp(1.3, 0.55, nt);
+      S.environmentIntensity = lerp(0.62, 0.075, nt);
+      lamp.intensity = nt * 16;
+      lamp.position.set(-0.35, 5.4, F + 2.1);
+      warm.intensity = nt * 7;
+      warm.position.set(0, 3.2, F + 1.5);
+      floor.material.opacity = lerp(0.22, 0, nt);
       cam.setViewOffset(vw, vh, (0.5 - cx) * vw, (0.5 - cy) * vh, vw, vh);
       /* explosao */
       const bt = t - burst,
@@ -853,39 +973,42 @@ export function createScene(canvas, { reduced = false, small = false } = {}) {
       });
       rack.position.x = bt > 0 && bt < 0.5 ? Math.sin(bt * 70) * 0.05 * (1 - bt * 2) : 0;
       const out = t - blinkAt < blinkFor;
-      /* vida */ offS += (off - offS) * 0.14;
-      loom.position.set(0, -offS * 0.28, offS * 0.75);
-      loom.rotation.x = offS * 0.35;
+      cables.update(dt > 0 ? dt : 0, t);
+      const lost = cables.lost;
       setLit(out ? 0 : p < 0.9 ? (dead > 0.3 ? 0 : clamp((rt - 0.9) / 1.1) * 42) : p < 2.15 ? 42 : clamp((p - 2.4) / 0.5) * 42);
       drives.forEach((d, n) => {
         const c = (t * 1.4 - n * 0.42) % 3.4;
-        d.position.z = fz - 0.02 + (c > 0 && c < 1 ? Math.sin(c * Math.PI) * 0.3 : 0);
+        ejectS[n] += (ejected[n] - ejectS[n]) * 0.16;
+        d.position.z = fz - 0.02 + ejectS[n] * 0.62 + (c > 0 && c < 1 ? Math.sin(c * Math.PI) * 0.07 : 0) * (1 - ejectS[n]);
       });
-      kn.forEach((k, n) => (k.rotation.y = Math.sin(t * 0.5 + n * 2) * 0.9));
+      kn[0].rotation.y = lerp(-2.1, 2.1, nt);
+      kn[1].rotation.y = spinS * 2;
       for (let n = 0; n < 16; n++) {
         const on = Math.sin(t * (5 + (n % 5)) + n * 2.3) > -0.2;
         ledM.setColorAt(
           n,
           tc.set(
-            off || out || dead > 0.4 || (down > 0 && n === down) ? 0xff3a1f : on ? 0x4dff9e : 0x1b3a2a,
+            out || dead > 0.4 || lost.some((c) => c.home === n) || (down > 0 && n === down) ? 0xff3a1f : on ? 0x4dff9e : 0x1b3a2a,
           ),
         );
       }
       ledM.instanceColor.needsUpdate = true;
-      alarm.material.color.set(down > 0 || out || dead > 0.4 ? 0xff3a1f : 0x2bd67b);
+      const bad = lost.length || down > 0 || out || dead > 0.4;
+      alarm.material.color.set(bad ? 0xff3a1f : 0x2bd67b);
       alarm.material.emissive.copy(alarm.material.color);
-      alarm.material.emissiveIntensity = down > 0 || out || dead > 0.4 ? 1.3 + Math.sin(t * 12) : 0.9;
+      alarm.material.emissiveIntensity = bad ? 1.3 + Math.sin(t * 12) : 0.9;
       if (reduced || t - lastDraw > (small ? 0.09 : 0.05) || t < lastDraw) {
         allDown = dead > 0.4 || out;
         drawNoc(t);
         lastDraw = t;
       }
       const idle = Math.sin(t * 0.7) * 0.12;
+      const wave = clamp(1 - (t - armAt) / 1.6) * Math.sin((t - armAt) * 11);
       yaw.rotation.y += (ptS.x * 1.0 - 0.35 + Math.sin(t * 0.45) * 0.22 - yaw.rotation.y) * 0.08;
       sh.rotation.x = -0.42 + idle * 0.35 + pop * -0.4;
       el.rotation.x = 1.28 - ptS.y * 0.16 + idle * 0.5 + pop * 0.9;
-      wr.rotation.x = -0.78 + ptS.y * 0.35 - idle * 0.6 + dead * 0.7;
-      iris.material.emissiveIntensity = 0.8 * (1 - dead);
+      wr.rotation.x = -0.78 + wave * 0.5 + ptS.y * 0.35 - idle * 0.6 + dead * 0.7;
+      iris.material.emissiveIntensity = (0.8 + nt * 1.6) * (1 - dead);
       head.rotation.z = Math.sin(t * 0.9) * 0.13;
       const bl = t % 4.3;
       iris.scale.y = bl < 0.14 ? 0.12 : 1;

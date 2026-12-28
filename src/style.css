@@ -15,8 +15,16 @@
   --soft: #50565d;
   --line: #c3c9ce;
   --paper: #e6e9eb;
+  --card: #fff;
+  --bad: #a51f07;
   --red: #d42a0c;
   --pad: clamp(20px, 5vw, 88px);
+}
+html.night {
+  color-scheme: dark;
+  --ink: #eef1f4;
+  --soft: #a9b3be;
+  --bad: #ff8f78;
 }
 html {
   -webkit-text-size-adjust: 100%;
@@ -165,8 +173,8 @@ header {
   font-size: 16px;
 }
 .off header {
-  /* 98%: com fundo opaco o Chrome corta a base do canvas */
-  background: rgb(230 233 235 / 0.98);
+  /* quase opaco: com fundo opaco o Chrome corta a base do canvas */
+  background: color-mix(in srgb, var(--paper) 99.5%, transparent);
 }
 .fail header {
   color: #fff;
@@ -210,14 +218,40 @@ header {
 }
 
 main {
+  pointer-events: none;
   position: relative;
   z-index: 1;
 }
-.see {
-  pointer-events: none;
-}
-.see :is(a, button) {
+main > .solid,
+main :is(a, button, h1, h2, p, ol, li),
+.bd {
   pointer-events: auto;
+}
+#c {
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+#tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9;
+  pointer-events: none;
+  padding: 5px 10px;
+  font-size: 15px;
+  font-weight: 600;
+  background: #15171a;
+  color: #fff;
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+#tip.on {
+  opacity: 1;
+}
+#lt {
+  display: grid;
+  place-items: center;
 }
 .hero {
   height: 100svh;
@@ -292,7 +326,7 @@ main {
   .btn:hover {
     background: var(--ink);
     border-color: var(--ink);
-    color: #fff;
+    color: var(--paper);
   }
 }
 
@@ -302,7 +336,7 @@ main {
   padding: 17svh var(--pad);
 }
 .case .bd {
-  max-width: min(41vw, 590px);
+  max-width: min(38vw, 590px);
 }
 .case p {
   margin-top: 20px;
@@ -352,19 +386,37 @@ main {
   background: repeating-linear-gradient(var(--w) 0 5px, transparent 5px 10px);
 }
 .cb .z {
-  color: #a51f07;
+  color: var(--bad);
+}
+.cb li {
+  transition: opacity 0.25s;
+}
+.cb .wait {
+  opacity: 0.28;
 }
 .tl {
   color: var(--soft);
   font-size: 16px;
 }
 .sim {
-  margin-top: 28px;
+  margin-top: 26px;
 }
 .sim p {
-  margin-top: 10px;
-  font-size: 16px;
+  margin-top: 12px;
+  min-height: 3.1em;
+  font-variant-numeric: tabular-nums;
+}
+.sim small {
+  font-size: 15px;
   color: var(--soft);
+}
+.sim .btn {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn[aria-disabled] {
+  opacity: 0.45;
+  cursor: default;
 }
 
 /* parte de leitura */
@@ -417,7 +469,7 @@ dt {
   font-weight: 650;
 }
 dd {
-  color: #33383d;
+  color: var(--soft);
   font-size: 17px;
   line-height: 1.5;
 }
@@ -438,16 +490,12 @@ dd {
   height: auto;
   box-shadow: 0 0 0 1px #0002;
 }
-#cl figcaption {
-  margin-top: 10px;
-  font-size: 16px;
-  color: var(--soft);
-}
 #cl pre {
-  background: #fff;
-  padding: clamp(18px, 2.4vw, 38px);
+  background: var(--card);
+  padding: clamp(18px, 2.2vw, 34px);
+  min-height: 21em;
   font:
-    500 clamp(14px, 1.15vw, 18px) / 1.65 ui-monospace,
+    500 clamp(14px, 1.05vw, 17px) / 1.65 ui-monospace,
     SFMono-Regular,
     Menlo,
     Consolas,
@@ -457,20 +505,115 @@ dd {
 }
 #cl pre i {
   font-style: normal;
-  color: #6a5a12;
+  color: #7a6a1c;
+}
+.night #cl pre i {
+  color: #d9c46a;
+}
+.demo > .btn,
+.ctl .btn {
+  margin-top: 14px;
+  flex: none;
 }
 #cl .msg {
-  background: #cfd8de;
-  padding: clamp(20px, 3.4vw, 54px);
+  background: color-mix(in srgb, #6f93ad 32%, var(--paper));
+  padding: clamp(18px, 2.4vw, 38px);
+  min-height: 256px;
   display: grid;
   gap: 8px;
+  align-content: end;
   justify-items: start;
 }
 #cl .msg p {
   margin: 0;
-  background: #fff;
+  background: var(--card);
   border-radius: 4px 14px 14px 14px;
-  padding: 11px 16px;
+  padding: 10px 16px;
+}
+#cl .msg .none {
+  background: none;
+  padding: 0;
+}
+.ctl {
+  display: flex;
+  align-items: end;
+  gap: 24px;
+}
+.ctl label {
+  flex: 1;
+  margin-top: 14px;
+  font-weight: 600;
+}
+.ctl output {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 34px;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+.net {
+  background: var(--card);
+}
+#cl .net .sum {
+  margin: 0;
+  padding: 16px 22px;
+  font-weight: 700;
+  font-size: clamp(20px, 1.7vw, 28px);
+  color: #fff;
+  background: #0a6b3a;
+}
+#cl .net.alerta .sum {
+  background: #b9230a;
+}
+#cl .net ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 22px 14px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 26px;
+}
+.net li {
+  display: grid;
+  align-content: start;
+  padding: 16px 0;
+  font-size: 16px;
+}
+.net strong {
+  color: #0a6b3a;
+}
+.night .net strong {
+  color: #5fd596;
+}
+.net .atencao strong {
+  color: #8a5a00;
+}
+.night .net .atencao strong {
+  color: #f0bd4a;
+}
+.net .fora strong,
+.night .net .fora strong {
+  color: var(--bad);
+}
+.net span {
+  min-height: 3em;
+  white-space: pre-wrap;
+  color: var(--soft);
+}
+.net .btn {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 14px;
+}
+.portal iframe {
+  display: block;
+  width: 100%;
+  height: min(640px, 78svh);
+  border: 0;
+  background: #fff;
 }
 #cl h3 {
   font-size: clamp(23px, 2vw, 33px);
@@ -594,6 +737,15 @@ dd {
     max-width: none;
     background: var(--paper);
     padding: 30px var(--pad) 56px;
+    display: flex;
+    flex-direction: column;
+  }
+  /* botao perto do rack, para ver o que ele faz */
+  .case .bd > :not(h2, .sim) {
+    order: 1;
+  }
+  .sim .btn {
+    width: 100%;
   }
   .nav {
     display: none;
@@ -629,6 +781,18 @@ dd {
   #skills div,
   #ab {
     grid-template-columns: 1fr;
+  }
+  #cl .net ul {
+    grid-template-columns: 1fr 1fr;
+    padding: 0 16px 10px;
+    gap: 0 18px;
+  }
+  .ctl {
+    flex-wrap: wrap;
+    gap: 0 16px;
+  }
+  .ctl label {
+    flex-basis: 100%;
   }
   #jobs dl {
     gap: 16px;

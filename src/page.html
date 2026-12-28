@@ -48,6 +48,10 @@ __CSS__
         ><button data-l="en" lang="en" aria-label="English">EN</button
         ><button data-l="es" lang="es" aria-label="Español">ES</button
         ><button data-l="it" lang="it" aria-label="Italiano">IT</button
+        ><button id="lt" type="button" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M7 14.5h6M8 17.5h4M7.2 12.2a5 5 0 1 1 5.6 0c-.6.5-.8 1-.8 2.3H8c0-1.3-.2-1.8-.8-2.3Z" />
+          </svg></button
         ><button id="mb" type="button" aria-expanded="false" aria-controls="nav">
           <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true">
             <path d="M0 2h22M0 8h22M0 14h22" stroke="currentColor" stroke-width="2.4" />
@@ -55,6 +59,7 @@ __CSS__
         </button>
       </nav>
     </header>
+    <div id="tip" aria-hidden="true"></div>
     <main>
       <section class="ch hero" id="top">
         <div id="tx">
@@ -83,6 +88,11 @@ __CSS__
           <h2></h2>
           <p class="p1"></p>
           <p class="p2"></p>
+          <div class="sim">
+            <button class="btn go1" type="button"></button>
+            <p class="say" role="status"></p>
+            <small data-t="sim"></small>
+          </div>
           <ol class="cb"></ol>
           <p class="res2"></p>
           <p class="tl"></p>
@@ -93,13 +103,14 @@ __CSS__
           <h2></h2>
           <p class="p1"></p>
           <p class="p2"></p>
+          <div class="sim">
+            <button class="btn go1" type="button"></button>
+            <p class="say" role="status"></p>
+            <small data-t="sim"></small>
+          </div>
           <ol class="cb"></ol>
           <p class="res2"></p>
           <p class="tl"></p>
-          <div class="sim">
-            <button class="btn" id="rv" type="button" data-t="rv"></button>
-            <p id="rvmsg" role="status"></p>
-          </div>
         </div>
       </section>
       <section class="ch see case" id="hom" data-c="2" style="--w: #ffc21a">
@@ -107,6 +118,11 @@ __CSS__
           <h2></h2>
           <p class="p1"></p>
           <p class="p2"></p>
+          <div class="sim">
+            <button class="btn go1" type="button"></button>
+            <p class="say" role="status"></p>
+            <small data-t="sim"></small>
+          </div>
           <ol class="cb"></ol>
           <p class="res2"></p>
           <p class="tl"></p>
@@ -117,13 +133,14 @@ __CSS__
           <h2></h2>
           <p class="p1"></p>
           <p class="p2"></p>
+          <div class="sim">
+            <button class="btn go1" type="button"></button>
+            <p class="say" role="status"></p>
+            <small data-t="sim"></small>
+          </div>
           <ol class="cb"></ol>
           <p class="res2"></p>
           <p class="tl"></p>
-          <div class="sim">
-            <button class="btn" id="ap" type="button" data-t="ap"></button>
-            <p id="apmsg" role="status"></p>
-          </div>
         </div>
       </section>
       <section class="ch solid" id="ex">

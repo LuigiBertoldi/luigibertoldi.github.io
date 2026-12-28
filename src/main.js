@@ -1,13 +1,10 @@
 import { createScene } from "./scene.js";
 import { T } from "./texts.js";
-import painel from "./fig/painel.webp";
+import { botDemo, netDemo, psDemo, portalDemo, stopDemos } from "./demos.js";
 import chamados from "./fig/chamados.webp";
 import site from "./fig/site.webp";
 
-/* o que aparece ao lado de cada projeto: tela real ou trecho do codigo publicado */
-const BOT = `⚠️ Calor em Blumenau: 34.1
-⏰ Calor em Blumenau continua: 34.6
-✅ Calor em Blumenau normalizou: 31.8`;
+/* trecho do script publicado, mostrado antes da simulacao */
 const PS = `Invoke-Passo 'Bloquear entrada' {
   Update-MgUser -UserId $conta.Id \`
     -AccountEnabled:$false
@@ -19,7 +16,6 @@ Invoke-Passo 'Encerrar sessões' {
   $null = Revoke-MgUserSignInSession \`
     -UserId $conta.Id
 }`;
-const FIG = [BOT, [painel, 1100, 619], PS, [chamados, 1100, 637], [site, 1100, 688]];
 /* ordem dos projetos na pagina */
 const SHOW = [1, 2, 3, 0, 4];
 const $ = (s, e = document) => e.querySelector(s),
@@ -40,9 +36,7 @@ try {
   L = q && T[q] ? q : localStorage.getItem("lb-l") || nav || "en";
 } catch (e) {}
 if (!T[L]) L = "pt";
-let scene = null,
-  apState = "ok",
-  rvState = "ok";
+let scene = null;
 
 function menu(v) {
   $("#nav").classList.toggle("on", v);
@@ -53,24 +47,16 @@ const steps = (list) =>
   list.flat().map((z) => el("li", z[0] === "-" ? "z" : "", z.replace(/^[+-]/, "")));
 function figure(n, d) {
   const f = el("figure"),
-    g = FIG[n];
-  if (n === 0) {
-    const q = el("div", "msg");
-    g.split("\n").forEach((z) => q.append(el("p", "", z)));
-    f.append(q);
-  } else if (typeof g === "string") {
-    const q = el("pre");
-    g.split("\n").forEach((z) => q.append(el(z.startsWith("#") ? "i" : "span", "", z), "\n"));
-    f.append(q);
-  } else {
-    const m = el("img");
-    [m.src, m.width, m.height] = g;
-    m.alt = "";
-    m.loading = "lazy";
-    m.decoding = "async";
-    f.append(m);
-  }
-  f.append(el("figcaption", "", d.figs[n] + "."));
+    pic = (src, h) => {
+      const m = el("img");
+      Object.assign(m, { src, width: 1100, height: h, alt: "", loading: "lazy", decoding: "async" });
+      return m;
+    };
+  if (n === 0) f.append(botDemo(L));
+  else if (n === 1) f.append(netDemo(L));
+  else if (n === 2) f.append(psDemo(L, PS));
+  else if (n === 3) f.append(portalDemo(L, pic(chamados, 637), d.pj[3][4], d.pj[3][0]));
+  else f.append(pic(site, 688));
   return f;
 }
 function project(n, d) {
@@ -117,6 +103,7 @@ function text(l) {
   L = l;
   document.documentElement.lang = l === "pt" ? "pt-BR" : l;
   const d = T[l];
+  stopDemos();
   $$("[data-t]").forEach((e) => (e.textContent = d[e.dataset.t] ?? ""));
   $$("[data-c]").forEach((s) => {
     const n = +s.dataset.c,
@@ -153,9 +140,10 @@ function text(l) {
     }),
   );
   $("#mb").setAttribute("aria-label", d.menu);
+  $("#lt").setAttribute("aria-label", d.light);
   $$("[data-cv]").forEach((a) => (a.href = `cv/luigi-bertoldi-${l}.pdf`));
   $$(".lang [data-l]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === l));
-  say();
+  Object.keys(runs).forEach(idle);
   measure();
   try {
     localStorage.setItem("lb-l", l);
@@ -215,35 +203,176 @@ $("#mb").onclick = () => menu(!$("#nav").classList.contains("on"));
 addEventListener("keydown", (e) => e.key === "Escape" && menu(false));
 addEventListener("scroll", () => menu(false), { passive: true });
 
-/* os dois botoes que mexem no rack */
-function say() {
-  const d = T[L];
-  $("#apmsg").textContent = d["ap_" + apState] + " " + d.sim;
-  $("#rvmsg").textContent = d["rv_" + rvState] + " " + d.sim;
+/* cada caso roda no rack: os passos do texto acendem junto com as pecas */
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const step = (id, n) =>
+  $$(`#${id} .cb li`).forEach((x, i) => x.classList.toggle("wait", n != null && i > n));
+const tell = (id, k, v) => ($(`#${id} .say`).textContent = T[L].run[id][k].replace("{}", v));
+function idle(id) {
+  const b = $(`#${id} .go1`);
+  b.textContent = T[L].run[id][0];
+  if (!busy[id]) {
+    tell(id, 1);
+    step(id, null);
+  }
 }
-let apT, rvT;
-$("#ap").onclick = () => {
-  clearTimeout(apT);
-  scene.drop();
-  apState = "down";
-  say();
-  apT = setTimeout(() => {
+const num = (s) => s.toLocaleString(L === "pt" ? "pt-BR" : L, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const busy = {};
+let won = null;
+/* o cabo laranja do meio faz o papel do link principal */
+const main1 = () => scene.cables.list.find((c) => c.i === 9);
+const runs = {
+  /* o link cai; quem visita religa o cabo, ou a reserva entra em 10 segundos */
+  async sup() {
+    const c = scene.cables,
+      w = main1(),
+      t1 = performance.now();
+    c.pull(w);
+    c.aim = 11;
+    step("sup", 1);
+    const took = await new Promise((ok) => {
+      won = () => ok((performance.now() - t1) / 1000);
+      const id = setInterval(() => {
+        const s = (performance.now() - t1) / 1000;
+        if (won && s < 10) return tell("sup", 2, num(s));
+        clearInterval(id);
+        ok(null);
+      }, 100);
+    });
+    won = null;
+    c.aim = -1;
+    if (took == null) c.plug(w, 11);
+    step("sup", 3);
+    took == null ? tell("sup", 4) : tell("sup", 3, num(took));
+    await wait(5200);
+    c.plug(w, w.home);
+  },
+  async acc() {
+    const c = scene.cables;
+    tell("acc", 2);
+    for (let k = 0; k < 3; k++) {
+      step("acc", k);
+      c.list.filter((x, i) => i % 3 === k).forEach((x) => c.pull(x));
+      await wait(900);
+    }
+    step("acc", 3);
+    tell("acc", 3);
+    await wait(3400);
+    c.reset();
+  },
+  async hom() {
+    const bad = [16, 30];
+    step("hom", 1);
+    for (let n = 0; n <= 42; n++) {
+      scene.lamps({ n, bad });
+      tell("hom", 2, n);
+      if (n === 17) step("hom", 2);
+      if (n === 31) step("hom", 3);
+      await wait(n === 17 || n === 31 ? 700 : 62);
+    }
+    step("hom", 4);
+    tell("hom", 3);
+    await wait(4800);
+    scene.lamps(null);
+  },
+  async noc() {
+    scene.drop();
+    tell("noc", 2);
+    for (let k = 0; k < 4; k++) {
+      step("noc", k);
+      await wait(700);
+    }
+    await wait(900);
     scene.restore();
-    apState = "back";
-    say();
-  }, 3600);
+    tell("noc", 3);
+    await wait(3600);
+  },
 };
-$("#rv").onclick = () => {
-  clearTimeout(rvT);
-  scene.unplug(true);
-  rvState = "down";
-  say();
-  rvT = setTimeout(() => {
-    scene.unplug(false);
-    rvState = "back";
-    say();
-  }, 3600);
+Object.keys(runs).forEach((id) => {
+  $(`#${id} .go1`).onclick = async (e) => {
+    if (busy[id] || !scene) return;
+    busy[id] = true;
+    e.currentTarget.setAttribute("aria-disabled", "true");
+    const b = e.currentTarget;
+    await runs[id]();
+    busy[id] = false;
+    b.removeAttribute("aria-disabled");
+    idle(id);
+  };
+});
+
+/* mao no rack: passa, clica e arrasta */
+const tip = $("#tip"),
+  norm = (e) => [(e.clientX / vw) * 2 - 1, 1 - (e.clientY / vh) * 2];
+let drag = null,
+  pointer = null;
+function look(e) {
+  const h = scene.pick(...norm(e));
+  cv.style.cursor = h ? (h.k === "cable" || h.k === "body" ? "grab" : h.k === "light" || h.k === "spin" ? "ew-resize" : "pointer") : "";
+  const x = h && h.k !== "body" && T[L].tip[h.k];
+  tip.textContent = x || "";
+  tip.classList.toggle("on", !!x);
+  tip.style.transform = `translate(${Math.min(e.clientX + 16, vw - 210)}px,${e.clientY + 18}px)`;
+}
+cv.addEventListener("pointermove", (e) => {
+  if (!scene) return;
+  if (drag) {
+    scene.drag(...norm(e), Math.abs(e.clientX - drag.x) > Math.abs(e.clientY - drag.y) ? e.clientX - drag.x : drag.k === "cable" ? e.clientY - drag.y : 0);
+    drag.x = e.clientX;
+    drag.y = e.clientY;
+  } else if (e.pointerType === "mouse") pointer = e;
+});
+cv.addEventListener("pointerleave", () => {
+  pointer = null;
+  tip.classList.remove("on");
+});
+cv.addEventListener("pointerdown", (e) => {
+  if (!scene || st === "fail" || e.button) return;
+  const h = scene.pick(...norm(e));
+  if (!h) return;
+  drag = { k: h.k, x: e.clientX, y: e.clientY };
+  cv.setPointerCapture(e.pointerId);
+  cv.style.cursor = "grabbing";
+  tip.classList.remove("on");
+  scene.press(h);
+});
+const let1 = () => {
+  if (!drag) return;
+  drag = null;
+  cv.style.cursor = "";
+  const h = scene.drop1();
+  if (!h) return;
+  if (h.k === "power") scrollY < vh * 0.14 && !red ? fail() : scene.blink();
+  if (h.k === "screen") $("#noc .go1").click();
 };
+cv.addEventListener("pointerup", let1);
+cv.addEventListener("pointercancel", let1);
+/* no celular, segurar um cabo ou botao nao pode rolar a pagina */
+cv.addEventListener(
+  "touchstart",
+  (e) => {
+    if (!scene || st === "fail") return;
+    const h = scene.pick(...norm(e.touches[0]));
+    if (h && (h.k === "cable" || h.k === "light" || h.k === "spin")) e.preventDefault();
+  },
+  { passive: false },
+);
+$("#lt").onclick = () => scene && scene.light(scene.night > 0.5 ? 0 : 1);
+
+/* a luz da sala muda a pagina junto com o rack */
+const DAY = { paper: [230, 233, 235], card: [255, 255, 255], line: [195, 201, 206] },
+  NIGHT = { paper: [13, 17, 23], card: [27, 33, 42], line: [52, 61, 73] };
+let shade = -1;
+function theme() {
+  const n = scene ? scene.night : 0;
+  if (Math.abs(n - shade) < 0.004) return;
+  shade = n;
+  const rs = document.documentElement.style;
+  for (const k in DAY)
+    rs.setProperty("--" + k, `rgb(${DAY[k].map((v, i) => Math.round(v + (NIGHT[k][i] - v) * n))})`);
+  document.documentElement.classList.toggle("night", n > 0.45);
+  $("#lt").setAttribute("aria-pressed", n > 0.45);
+}
 $$(".lang [data-l]").forEach((b) => (b.onclick = () => text(b.dataset.l)));
 
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -278,6 +407,11 @@ function paint() {
     scene.area(64 / vh, (t0 - 10) / vh);
   }
   scene && scene.setProgress(p);
+  if (pointer && !drag) {
+    look(pointer);
+    pointer = null;
+  }
+  theme();
 }
 let shown = true;
 function loop(ms) {
@@ -297,15 +431,12 @@ addEventListener(
   (e) => scene && scene.pointer((e.clientX / vw) * 2 - 1, (e.clientY / vh) * 2 - 1),
   { passive: true },
 );
-$(".hero").addEventListener("click", (e) => {
-  if (e.target.closest("a,button")) return;
-  scene && scene.hit((e.clientX / vw) * 2 - 1, 1 - (e.clientY / vh) * 2) && fail();
-});
 try {
   scene = createScene(cv, { reduced: red, small });
 } catch (e) {
   bd.add("no3d");
 }
+if (scene) scene.cables.onPlug = (c) => c.i === 9 && won && won();
 text(L);
 paint();
 document.fonts &&

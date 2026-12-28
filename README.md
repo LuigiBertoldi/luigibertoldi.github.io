@@ -8,7 +8,7 @@ Sou analista de infraestrutura em Blumenau (SC) e trabalho com gestão de acesso
 
 ## Como funciona
 
-O site abre com uma queda: o rack explode e a página pergunta quem resolve. Ao chamar, tudo volta para o lugar. Cada caso puxa uma gaveta do rack enquanto o texto corre ao lado.
+O site abre com uma queda: o rack explode e a página pergunta quem resolve. Ao chamar, tudo volta para o lugar. O rack funciona: dá para puxar os cabos, girar os botões, abrir as baias, apagar a luz da sala e desligar tudo no power. Cada caso roda no rack ao apertar um botão, e os projetos têm uma versão pequena que funciona na própria página, com as mesmas regras do código publicado.
 
 ## Decisões
 
@@ -24,6 +24,8 @@ O site abre com uma queda: o rack explode e a página pergunta quem resolve. Ao 
 | A resolução do 3D baixa sozinha em aparelho lento | O site continua fluido em vez de travar |
 | Materiais, reflexos e telas desenhados em código | Nenhuma imagem pesada para baixar |
 | Uma cor de fundo e o texto do caso inteiro na página | Quem recruta lê sem abrir janela nem clicar |
+| Cabos com física própria, sem biblioteca | Balançam e encaixam na porta sem pesar o arquivo |
+| Tudo que se arrasta também funciona com um toque ou botão | Celular e teclado fazem o mesmo que o mouse |
 | Simulações com dados inventados | Nenhuma informação das empresas é exposta |
 
 ## Rodar
@@ -39,6 +41,8 @@ O resultado é o `index.html` na raiz. Os currículos em PDF saem dos mesmos tex
 
 ```
 src/scene.js    cena 3D: rack, gavetas, braço, explosão e câmera
+src/cables.js   cabos que dá para puxar e religar
+src/demos.js    versões dos projetos que rodam na página
 src/look.js     materiais, luz de estúdio e texturas
 src/main.js     rolagem, idiomas e montagem dos textos
 src/texts.js    textos em português, inglês, espanhol e italiano

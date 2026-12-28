@@ -51,18 +51,10 @@ export const T = {
     skip: "Pular para o conteúdo",
     role: "Infraestrutura, acessos e segurança de TI",
     lead: "Cuido dos acessos, da rede e da segurança dos computadores. Antes, fui o único responsável pela TI de uma indústria.",
-    hint: "Toque no rack para derrubar de novo.",
+    hint: "O rack funciona. Puxe um cabo, gire um botão ou aperte o power.",
     dn_h: "Caiu\ntudo.",
     dn_p: "E agora, quem resolve?",
     dn_b: "Chamar o Luigi",
-    rv: "Desligar um usuário",
-    rv_ok: "Usuário ativo, com os acessos do cargo.",
-    rv_down: "Sessões encerradas. Acessos removidos.",
-    rv_back: "Pronto para o próximo usuário.",
-    ap: "Derrubar um ponto de acesso",
-    ap_ok: "Todos os pontos respondendo.",
-    ap_down: "Um ponto parou de responder. Alerta na tela.",
-    ap_back: "Ponto de volta. Rede normal.",
     sim: "Simulação. Nenhum dado real da empresa.",
     menu: "Menu",
     nav: [
@@ -293,7 +285,66 @@ export const T = {
     ct_h: "Contato",
     ct_p: "Procuro vagas de nível pleno em infraestrutura, gestão de acessos, nuvem, segurança e suporte N2. Moro em Blumenau e aceito trabalho remoto, híbrido ou presencial.",
     who: "Analista de infraestrutura na Paytrack, em Blumenau",
-    mail: "E-mail"
+    mail: "E-mail",
+    light: "Luz da sala",
+    tip: {
+      cable: "Puxe o cabo",
+      light: "Gire: luz da sala",
+      spin: "Gire: vira o rack",
+      body: "Arraste para virar",
+      power: "Desliga tudo",
+      drive: "Abre a baia",
+      lamp: "Liga e desliga",
+      screen: "Derruba um ponto",
+      arm: "Cutuque"
+    },
+    run: {
+      sup: [
+        "Derrubar o link principal",
+        "O cabo laranja sai da porta. Religue antes da reserva.",
+        "Sem internet há {} s. Leve o cabo laranja até a porta marcada.",
+        "Você religou em {} s. A reserva entraria em cerca de 10 s.",
+        "A reserva entrou sozinha em 10 s."
+      ],
+      acc: [
+        "Desligar um usuário",
+        "Cada cabo é um acesso da pessoa.",
+        "Cortando os acessos…",
+        "Nenhum acesso sobrou. Pronto para o próximo."
+      ],
+      hom: [
+        "Avaliar o software",
+        "Cada lâmpada é um item da matriz de risco.",
+        "Item {} de 42",
+        "Reprovado. As duas lâmpadas vermelhas são o login único e o MFA."
+      ],
+      noc: [
+        "Derrubar um ponto de acesso",
+        "O ponto que cair fica vermelho na tela do rack.",
+        "Um ponto parou de responder…",
+        "Alerta na tela do time. O ponto já voltou."
+      ]
+    },
+    w: {
+      temp: "Temperatura em Blumenau",
+      hour: "Passar 2 horas",
+      rule: "Regra: avisar com 33 °C ou mais, e lembrar a cada 2 horas.",
+      none: "Suba a temperatura para o bot avisar.",
+      st: {
+        ok: "Normal",
+        atencao: "Atenção",
+        fora: "Fora do ar"
+      },
+      up: "Tudo no ar",
+      d1: "1 ponto fora do ar",
+      dn: "{} pontos fora do ar",
+      noresp: "Sem resposta, leitura {} de 3",
+      drop: "Derrubar",
+      back: "Voltar",
+      sim: "Rodar com um usuário inventado",
+      again: "Rodar de novo",
+      open: "Usar o portal aqui"
+    }
   },
   en: {
     flow: [
@@ -346,18 +397,10 @@ export const T = {
     skip: "Skip to content",
     role: "IT infrastructure, access and security",
     lead: "I look after access, the network and computer security. Before that, I was the only person running IT at a manufacturer.",
-    hint: "Tap the rack to bring it down again.",
+    hint: "The rack works. Pull a cable, turn a knob or press power.",
     dn_h: "It’s all\ndown.",
     dn_p: "So, who do you call?",
     dn_b: "Call Luigi",
-    rv: "Offboard a user",
-    rv_ok: "User active, with the access their role needs.",
-    rv_down: "Sessions closed. Access removed.",
-    rv_back: "Ready for the next user.",
-    ap: "Take an access point down",
-    ap_ok: "Every access point is responding.",
-    ap_down: "One access point stopped responding. Alert on screen.",
-    ap_back: "Access point is back. Network normal.",
     sim: "Simulation. No real company data.",
     menu: "Menu",
     nav: [
@@ -588,7 +631,66 @@ export const T = {
     ct_h: "Contact",
     ct_p: "I’m looking for mid-level roles in infrastructure, access management, cloud, security and tier 2 support. I live in Blumenau, Brazil, and am open to remote, hybrid or on-site work.",
     who: "Infrastructure analyst at Paytrack, in Blumenau, Brazil",
-    mail: "Email"
+    mail: "Email",
+    light: "Room light",
+    tip: {
+      cable: "Pull the cable",
+      light: "Turn: room light",
+      spin: "Turn: spins the rack",
+      body: "Drag to turn",
+      power: "Shuts it all down",
+      drive: "Opens the bay",
+      lamp: "On and off",
+      screen: "Takes a point down",
+      arm: "Give it a poke"
+    },
+    run: {
+      sup: [
+        "Take the main link down",
+        "The orange cable comes out. Plug it back before the backup kicks in.",
+        "No internet for {} s. Bring the orange cable to the marked port.",
+        "You reconnected in {} s. The backup would take about 10 s.",
+        "The backup took over by itself in 10 s."
+      ],
+      acc: [
+        "Offboard a user",
+        "Each cable is one of the person’s accesses.",
+        "Cutting access…",
+        "No access left. Ready for the next one."
+      ],
+      hom: [
+        "Assess the software",
+        "Each lamp is an item in the risk matrix.",
+        "Item {} of 42",
+        "Rejected. The two red lamps are single sign-on and MFA."
+      ],
+      noc: [
+        "Take an access point down",
+        "The point that fails turns red on the rack’s screen.",
+        "One access point stopped responding…",
+        "Alert on the team’s screen. The point is already back."
+      ]
+    },
+    w: {
+      temp: "Temperature in Blumenau",
+      hour: "Skip 2 hours",
+      rule: "Rule: alert at 33 °C or more, and remind every 2 hours.",
+      none: "Raise the temperature to make the bot speak.",
+      st: {
+        ok: "Normal",
+        atencao: "Warning",
+        fora: "Down"
+      },
+      up: "Everything is up",
+      d1: "1 access point down",
+      dn: "{} access points down",
+      noresp: "No answer, reading {} of 3",
+      drop: "Take down",
+      back: "Bring back",
+      sim: "Run it on a made-up user",
+      again: "Run again",
+      open: "Use the portal here"
+    }
   },
   es: {
     flow: [
@@ -641,18 +743,10 @@ export const T = {
     skip: "Saltar al contenido",
     role: "Infraestructura, accesos y seguridad de TI",
     lead: "Me ocupo de los accesos, la red y la seguridad de los equipos. Antes fui el único responsable de TI en una industria.",
-    hint: "Toca el rack para tirarlo otra vez.",
+    hint: "El rack funciona. Tira de un cable, gira una perilla o pulsa el botón de encendido.",
     dn_h: "Se cayó\ntodo.",
     dn_p: "¿Y ahora quién lo arregla?",
     dn_b: "Llamar a Luigi",
-    rv: "Dar de baja a un usuario",
-    rv_ok: "Usuario activo, con los accesos de su puesto.",
-    rv_down: "Sesiones cerradas. Accesos eliminados.",
-    rv_back: "Listo para el próximo usuario.",
-    ap: "Tumbar un punto de acceso",
-    ap_ok: "Todos los puntos responden.",
-    ap_down: "Un punto dejó de responder. Alerta en pantalla.",
-    ap_back: "El punto volvió. Red normal.",
     sim: "Simulación. Ningún dato real de la empresa.",
     menu: "Menú",
     nav: [
@@ -883,7 +977,66 @@ export const T = {
     ct_h: "Contacto",
     ct_p: "Busco puestos de nivel intermedio en infraestructura, gestión de accesos, nube, seguridad y soporte N2. Vivo en Blumenau, Brasil, y acepto trabajo remoto, híbrido o presencial.",
     who: "Analista de infraestructura en Paytrack, en Blumenau, Brasil",
-    mail: "Correo"
+    mail: "Correo",
+    light: "Luz de la sala",
+    tip: {
+      cable: "Tira del cable",
+      light: "Gira: luz de la sala",
+      spin: "Gira: mueve el rack",
+      body: "Arrastra para girar",
+      power: "Apaga todo",
+      drive: "Abre la bahía",
+      lamp: "Enciende y apaga",
+      screen: "Tumba un punto",
+      arm: "Tócalo"
+    },
+    run: {
+      sup: [
+        "Tumbar el enlace principal",
+        "El cable naranja sale del puerto. Conéctalo antes que el respaldo.",
+        "Sin internet hace {} s. Lleva el cable naranja al puerto marcado.",
+        "Lo conectaste en {} s. El respaldo tardaría unos 10 s.",
+        "El respaldo entró solo en 10 s."
+      ],
+      acc: [
+        "Dar de baja a un usuario",
+        "Cada cable es un acceso de la persona.",
+        "Cortando los accesos…",
+        "No quedó ningún acceso. Listo para el próximo."
+      ],
+      hom: [
+        "Evaluar el software",
+        "Cada lámpara es un punto de la matriz de riesgo.",
+        "Punto {} de 42",
+        "Rechazado. Las dos lámparas rojas son el inicio de sesión único y el MFA."
+      ],
+      noc: [
+        "Tumbar un punto de acceso",
+        "El punto que caiga se pone rojo en la pantalla del rack.",
+        "Un punto dejó de responder…",
+        "Alerta en la pantalla del equipo. El punto ya volvió."
+      ]
+    },
+    w: {
+      temp: "Temperatura en Blumenau",
+      hour: "Pasar 2 horas",
+      rule: "Regla: avisar con 33 °C o más, y recordar cada 2 horas.",
+      none: "Sube la temperatura para que el bot avise.",
+      st: {
+        ok: "Normal",
+        atencao: "Atención",
+        fora: "Caído"
+      },
+      up: "Todo en marcha",
+      d1: "1 punto caído",
+      dn: "{} puntos caídos",
+      noresp: "Sin respuesta, lectura {} de 3",
+      drop: "Tumbar",
+      back: "Volver",
+      sim: "Probar con un usuario inventado",
+      again: "Probar otra vez",
+      open: "Usar el portal aquí"
+    }
   },
   it: {
     flow: [
@@ -936,18 +1089,10 @@ export const T = {
     skip: "Vai al contenuto",
     role: "Infrastruttura, accessi e sicurezza IT",
     lead: "Mi occupo degli accessi, della rete e della sicurezza dei computer. Prima ero l’unico responsabile dell’IT in un’azienda industriale.",
-    hint: "Tocca il rack per farlo cadere di nuovo.",
+    hint: "Il rack funziona. Tira un cavo, gira una manopola o premi il tasto di accensione.",
     dn_h: "È caduto\ntutto.",
     dn_p: "E adesso, chi lo risolve?",
     dn_b: "Chiama Luigi",
-    rv: "Disattiva un utente",
-    rv_ok: "Utente attivo, con gli accessi del suo ruolo.",
-    rv_down: "Sessioni chiuse. Accessi rimossi.",
-    rv_back: "Pronto per il prossimo utente.",
-    ap: "Spegni un access point",
-    ap_ok: "Tutti i punti rispondono.",
-    ap_down: "Un punto non risponde più. Allarme sullo schermo.",
-    ap_back: "Punto ripristinato. Rete normale.",
     sim: "Simulazione. Nessun dato reale dell’azienda.",
     menu: "Menu",
     nav: [
@@ -1178,6 +1323,65 @@ export const T = {
     ct_h: "Contatti",
     ct_p: "Cerco ruoli di livello intermedio in infrastruttura, gestione degli accessi, cloud, sicurezza e supporto di secondo livello. Vivo a Blumenau, in Brasile, e accetto lavoro da remoto, ibrido o in sede.",
     who: "Analista di infrastruttura in Paytrack, a Blumenau, in Brasile",
-    mail: "Email"
+    mail: "Email",
+    light: "Luce della stanza",
+    tip: {
+      cable: "Tira il cavo",
+      light: "Gira: luce della stanza",
+      spin: "Gira: ruota il rack",
+      body: "Trascina per ruotare",
+      power: "Spegne tutto",
+      drive: "Apre il cassetto",
+      lamp: "Accende e spegne",
+      screen: "Spegne un punto",
+      arm: "Toccalo"
+    },
+    run: {
+      sup: [
+        "Stacca la linea principale",
+        "Il cavo arancione esce dalla porta. Ricollegalo prima della riserva.",
+        "Senza internet da {} s. Porta il cavo arancione alla porta segnata.",
+        "Hai ricollegato in {} s. La riserva ci metterebbe circa 10 s.",
+        "La riserva è entrata da sola in 10 s."
+      ],
+      acc: [
+        "Disattiva un utente",
+        "Ogni cavo è un accesso della persona.",
+        "Sto togliendo gli accessi…",
+        "Nessun accesso rimasto. Pronto per il prossimo."
+      ],
+      hom: [
+        "Valuta il software",
+        "Ogni lampada è una voce della matrice di rischio.",
+        "Voce {} di 42",
+        "Bocciato. Le due lampade rosse sono l’accesso unico e l’MFA."
+      ],
+      noc: [
+        "Spegni un access point",
+        "Il punto che cade diventa rosso sullo schermo del rack.",
+        "Un punto non risponde più…",
+        "Allarme sullo schermo del team. Il punto è già tornato."
+      ]
+    },
+    w: {
+      temp: "Temperatura a Blumenau",
+      hour: "Passano 2 ore",
+      rule: "Regola: avvisare da 33 °C in su, e ricordare ogni 2 ore.",
+      none: "Alza la temperatura per far parlare il bot.",
+      st: {
+        ok: "Normale",
+        atencao: "Attenzione",
+        fora: "Fuori servizio"
+      },
+      up: "Tutto attivo",
+      d1: "1 punto fuori servizio",
+      dn: "{} punti fuori servizio",
+      noresp: "Nessuna risposta, lettura {} di 3",
+      drop: "Spegni",
+      back: "Riattiva",
+      sim: "Prova con un utente inventato",
+      again: "Prova di nuovo",
+      open: "Usa il portale qui"
+    }
   }
 };
