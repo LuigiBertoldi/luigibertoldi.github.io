@@ -142,8 +142,8 @@ export const T = {
       [
         "Diagnóstico de integração",
         "O cliente diz que não conecta. O teste segue uma ordem, para em quem falhou e diz com quem falar.",
-        "DNS, rota, porta, TLS, HTTP, JavaScript",
-        null,
+        "DNS, rota, porta, TLS, HTTP, Python",
+        "https://github.com/LuigiBertoldi/diagnostico-de-conexao",
         null,
         [
           "Testa a rede antes da API. Um 401 já prova que rede e porta funcionam.",
@@ -699,8 +699,8 @@ export const T = {
       [
         "Integration troubleshooting",
         "The client says it does not connect. The test follows an order, stops at what failed and says who to talk to.",
-        "DNS, routing, ports, TLS, HTTP, JavaScript",
-        null,
+        "DNS, routing, ports, TLS, HTTP, Python",
+        "https://github.com/LuigiBertoldi/diagnostico-de-conexao",
         null,
         [
           "It tests the network before the API. A 401 already proves network and port work.",
@@ -1256,8 +1256,8 @@ export const T = {
       [
         "Diagnóstico de integración",
         "El cliente dice que no conecta. La prueba sigue un orden, se detiene en lo que falló y dice con quién hablar.",
-        "DNS, rutas, puertos, TLS, HTTP, JavaScript",
-        null,
+        "DNS, rutas, puertos, TLS, HTTP, Python",
+        "https://github.com/LuigiBertoldi/diagnostico-de-conexao",
         null,
         [
           "Prueba la red antes que la API. Un 401 ya demuestra que red y puerto funcionan.",
@@ -1812,8 +1812,8 @@ export const T = {
       [
         "Diagnosi di integrazione",
         "Il cliente dice che non si collega. Il test segue un ordine, si ferma su ciò che non va e dice con chi parlare.",
-        "DNS, rotte, porte, TLS, HTTP, JavaScript",
-        null,
+        "DNS, rotte, porte, TLS, HTTP, Python",
+        "https://github.com/LuigiBertoldi/diagnostico-de-conexao",
         null,
         [
           "Prova la rete prima dell'API. Un 401 dimostra già che rete e porta funzionano.",
