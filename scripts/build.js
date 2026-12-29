@@ -44,7 +44,6 @@ const person = {
   jobTitle: T.pt.jobs[0][0],
   url: "https://luigibertoldi.com.br/",
   image: "https://luigibertoldi.com.br/capa.jpg",
-  worksFor: { "@type": "Organization", name: "Paytrack" },
   address: { "@type": "PostalAddress", addressLocality: "Blumenau", addressRegion: "SC", addressCountry: "BR" },
   knowsLanguage: ["pt", "it", "en", "es"],
   knowsAbout: T.pt.skills.flatMap((s) => s[1].split(/, (?![^(]*\))/)),
@@ -60,11 +59,12 @@ const ld = {
   ],
 };
 
-/* as quatro areas tem sempre a mesma forma: resumo, caso, o que faço, ferramentas e um projeto */
+/* as areas tem sempre a mesma forma: resumo, caso, o que faço, ferramentas e um projeto */
 const t = (path, tag = "p", cls = "") => `<${tag}${cls ? ` class="${cls}"` : ""} data-p="${path}"></${tag}>`;
 const AREAS = [
   { id: "seg", caso: 2, sim: "hom", projeto: 4 },
   { id: "red", caso: 3, sim: "sup", projeto: 1 },
+  { id: "int", mostra: 5 },
   { id: "nuv", caso: 0, sim: "acc", projeto: 2 },
   { id: "sup", mostra: 3, projeto: 0 },
 ];
@@ -92,11 +92,11 @@ ${
         </div>
         <div class="faz">
           ${t("do_h", "h3")}
-          <dl>${[0, 1, 2, 3].map((k) => `<div>${t(`ar.${id}.do.${k}.0`, "dt")}${t(`ar.${id}.do.${k}.1`, "dd")}</div>`).join("")}</dl>
+          <dl>${T.pt.ar[id].do.map((_, k) => `<div>${t(`ar.${id}.do.${k}.0`, "dt")}${t(`ar.${id}.do.${k}.1`, "dd")}</div>`).join("")}</dl>
           <p class="fer">${t("tl_h", "b")} ${t(`ar.${id}.tl`, "span")}</p>
         </div>
-        ${project(projeto)}
-      </section>`;
+${projeto == null ? "" : `        ${project(projeto)}
+`}      </section>`;
 const home = AREAS.map(({ id }) => `              <a href="#${id}">${t(`ar.${id}.h`, "b")}${t(`ar.${id}.g`, "span")}</a>`).join("\n");
 
 // O texto em portugues ja vai escrito no HTML, para buscadores e leitores sem JavaScript.

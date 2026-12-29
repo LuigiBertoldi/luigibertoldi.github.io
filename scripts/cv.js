@@ -10,10 +10,10 @@ const font = readFileSync(
   "node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2",
 ).toString("base64");
 const H = {
-  pt: { ed: "Formação", la: "Idiomas", ca: "Resultados", sk: "O que sei operar", cv: "Currículo" },
-  en: { ed: "Education", la: "Languages", ca: "Results", sk: "Skills", cv: "Résumé" },
-  es: { ed: "Formación", la: "Idiomas", ca: "Resultados", sk: "Competencias", cv: "Currículum" },
-  it: { ed: "Formazione", la: "Lingue", ca: "Risultati", sk: "Competenze", cv: "Curriculum" },
+  pt: { ed: "Formação", la: "Idiomas", sk: "O que sei operar", cv: "Currículo" },
+  en: { ed: "Education", la: "Languages", sk: "Skills", cv: "Résumé" },
+  es: { ed: "Formación", la: "Idiomas", sk: "Competencias", cv: "Currículum" },
+  it: { ed: "Formazione", la: "Lingue", sk: "Competenze", cv: "Curriculum" },
 };
 const ED = {
   pt: ["Ciência da Computação, UniSociesc (cursando)", "Técnico em Desenvolvimento de Sistemas, SENAI"],
@@ -26,6 +26,8 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 mkdirSync("cv", { recursive: true });
 for (const [l, d] of Object.entries(T)) {
   const h = H[l];
+  /* no site a empresa atual aparece sem nome; no curriculo o nome fica, porque faz parte do historico */
+  const jobs = d.jobs.map((j, i) => (i ? j : [j[0], "Paytrack, Blumenau", ...j.slice(2)]));
   const job = (j) => `<article><h3>${esc(j[0])}</h3><p class="w">${esc(j[1])} · ${esc(j[2])}</p><p>${esc(j[3])}</p>${
     j[4] ? `<ul>${j[4].map((r) => `<li><b>${esc(r[0])}:</b> ${esc(r[1])}</li>`).join("")}</ul>` : ""
   }</article>`;
@@ -41,8 +43,7 @@ article{margin-bottom:11px;break-inside:avoid}ul{margin:4px 0 0 15px}li{margin-t
 </style><h1>Luigi Bertoldi</h1><p class="r">${esc(d.role)}</p>
 <p class="k">Blumenau, SC, Brasil · <a href="mailto:luigigbertoldi@gmail.com">luigigbertoldi@gmail.com</a> · <a href="https://www.linkedin.com/in/luigibertoldi">linkedin.com/in/luigibertoldi</a> · <a href="https://github.com/LuigiBertoldi">github.com/LuigiBertoldi</a> · <a href="https://luigibertoldi.com.br/?l=${l}">luigibertoldi.com.br</a></p>
 <p style="margin-top:10px">${esc(d.cv_p)}</p>
-<h2>${h.ca}</h2><ul>${[3, 2, 1, 0].map((n) => `<li><b>${esc(d.cases[n][0].replace(/\.?$/, "."))}</b> ${esc(d.cases[n][4])}</li>`).join("")}</ul>
-<h2>${esc(d.ex_h)}</h2>${d.jobs.map(job).join("")}
+<h2>${esc(d.ex_h)}</h2>${jobs.map(job).join("")}
 <h2>${h.sk}</h2><ul>${d.skills.map((s) => `<li><b>${esc(s[0])}:</b> ${esc(s[1])}</li>`).join("")}</ul>
 <h2>${esc(d.pj_h)}</h2><ul>${d.pj.map((p) => `<li><b>${esc(p[0])}.</b> ${esc(p[1])}</li>`).join("")}</ul>
 <h2>${h.ed}</h2><ul>${ED[l].map((e) => `<li>${esc(e)}</li>`).join("")}</ul>

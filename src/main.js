@@ -1,7 +1,7 @@
 import { createScene } from "./dc.js";
 import { sound } from "./sound.js";
 import { T } from "./texts.js";
-import { botDemo, netDemo, portalDemo, psDemo, secDemo, stopDemos } from "./demos.js";
+import { botDemo, intDemo, netDemo, portalDemo, psDemo, secDemo, stopDemos } from "./demos.js";
 import chamadosFile from "./fig/chamados.webp";
 
 /* trecho do script publicado, mostrado antes da simulacao */
@@ -17,8 +17,9 @@ Invoke-Passo 'Encerrar sessões' {
     -UserId $conta.Id
 }`;
 const chamados = "assets/" + chamadosFile.replace("./", "");
-/* areas do trabalho, na mesma ordem em que aparecem no corredor */
-const AREAS = ["seg", "red", "nuv", "sup"];
+/* areas do trabalho. Integracoes nao tem parada no corredor: a demonstracao dela e o teste de conexao */
+const AREAS = ["seg", "red", "int", "nuv", "sup"],
+  STOPS = AREAS.filter((id) => id !== "int");
 /* ninguem pode colocar este site dentro de outra pagina para enganar quem clica */
 if (top !== self) document.documentElement.style.display = "none";
 const $ = (s, e = document) => e.querySelector(s),
@@ -51,6 +52,7 @@ function figure(n, d) {
   if (n === 1) return netDemo(L);
   if (n === 2) return psDemo(L, PS);
   if (n === 4) return secDemo(L);
+  if (n === 5) return intDemo(L);
   const m = el("img");
   Object.assign(m, { src: chamados, width: 1100, height: 637, alt: "", loading: "lazy", decoding: "async" });
   return portalDemo(L, m, d.pj[3][4], d.pj[3][0]);
@@ -192,7 +194,7 @@ const num = (s) => s.toLocaleString(L === "pt" ? "pt-BR" : L, { minimumFractionD
 /* itens reprovados na simulacao */
 const BAD = [16, 30];
 const runs = {
-  /* a troca de verdade levou cerca de 10 segundos; aqui tambem leva */
+  /* na simulacao a reserva assume em 10 segundos */
   async sup() {
     const P = scene.panels.sup,
       t1 = performance.now();
@@ -283,11 +285,11 @@ let road = [[0, 0]],
 function lay() {
   const y = (e) => e.getBoundingClientRect().top + scrollY;
   road = [[0, 0]];
-  AREAS.forEach((id, i) => {
+  STOPS.forEach((id, i) => {
     const t = y($("#" + id));
     road.push([t, i + 0.94], [t + vh * 0.4, i + 1.03]);
   });
-  road.push([Math.max(y($("#ct")), road.at(-1)[0] + 1), AREAS.length + 1]);
+  road.push([Math.max(y($("#ct")), road.at(-1)[0] + 1), STOPS.length + 1]);
 }
 function walk(y) {
   let k = road.findIndex((x) => x[0] > y);

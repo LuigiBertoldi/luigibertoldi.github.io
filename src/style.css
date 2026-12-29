@@ -193,7 +193,7 @@ main {
   z-index: 1;
 }
 main > .solid,
-main :is(a, button, h1, h2, p, ol, li),
+main :is(a, button, label, h1, h2, p, ol, li),
 .bd {
   pointer-events: auto;
 }
@@ -435,7 +435,7 @@ body:not(.no3d) #h1 {
   display: none;
 }
 
-/* as quatro areas, logo na abertura */
+/* as areas, logo na abertura */
 #ars {
   display: grid;
 }
@@ -781,6 +781,79 @@ input[type="range"] {
   min-height: 44px;
   padding: 0 14px;
 }
+.int fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.int legend {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.int label {
+  cursor: pointer;
+}
+.int input {
+  position: absolute;
+  opacity: 0;
+}
+.int label span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.int input:checked + span {
+  background: #fff;
+  color: #0b0d10;
+  font-weight: 700;
+}
+.int input:focus-visible + span {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+.pj .int ul {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 4px 18px;
+  gap: 0;
+  background: var(--card);
+}
+.int li {
+  display: grid;
+  grid-template-columns: 7.5em 1fr auto;
+  gap: 4px 16px;
+  padding: 12px 0;
+  color: var(--soft);
+}
+.int li + li {
+  border-top: 1px solid var(--line);
+}
+.int li b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.int .ok strong {
+  color: #5fd596;
+}
+.int .ruim strong {
+  color: var(--bad);
+}
+.pj .int .sum {
+  margin: 0;
+  padding: 16px 18px;
+  min-height: 7.2em;
+  background: #16242e;
+  color: #fff;
+}
+#int .faz {
+  padding-bottom: clamp(72px, 9vw, 150px);
+}
 .portal iframe {
   display: block;
   width: 100%;
@@ -879,9 +952,9 @@ input[type="range"] {
     box-shadow: 0 1px 0 var(--line);
   }
   #map a {
-    padding: 10px 6px;
+    padding: 12px 3px;
     min-height: 44px;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
     text-decoration: none;
   }
@@ -896,7 +969,7 @@ input[type="range"] {
     height: 100svh;
   }
   #ars a {
-    grid-template-columns: 5.4em 1fr;
+    grid-template-columns: 6.9em 1fr;
     gap: 12px;
     align-items: center;
     min-height: 52px;
@@ -948,6 +1021,13 @@ input[type="range"] {
   }
   .pj {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .int li {
+    grid-template-columns: 1fr auto;
+  }
+  .int li span {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
   .sec li {
     grid-template-columns: 1fr auto auto;

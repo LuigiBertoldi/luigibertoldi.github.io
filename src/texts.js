@@ -1,21 +1,22 @@
-// Textos do site nos quatro idiomas.
+// Textos do site nos quatro idiomas. Os cenarios sao ficticios.
 export const T = {
   pt: {
     cv: "Currículo em PDF",
     demo: "Abrir a demonstração",
     skip: "Pular para o conteúdo",
     role: "Infraestrutura, acessos e segurança de TI",
-    lead: "Cuido dos acessos, da rede e da segurança dos computadores. Antes, fui o único responsável pela TI de uma indústria.",
+    lead: "Cuido de redes, integrações, acessos e segurança de TI. Os cenários deste site são fictícios e mostram como eu trabalho.",
     hint: "O mouse é a sua lanterna.",
     hint2: "Arraste o dedo de lado: ele é a lanterna.",
     dn_h: "Caiu\ntudo.",
     dn_p: "E agora, quem resolve?",
     dn_b: "Chamar o Luigi",
-    sim: "Simulação. Nenhum dado real da empresa.",
+    sim: "Cenário fictício. Nenhum dado de empresa.",
     menu: "Menu",
     nav: [
       "Segurança",
       "Redes",
+      "Integrações",
       "Nuvem",
       "Suporte",
       "Experiência",
@@ -23,54 +24,58 @@ export const T = {
     ],
     cases: [
       [
-        "Contas na entrada e na saída de pessoas",
-        "Cada pessoa que entra precisa de conta, grupos e gestor corretos. Cada pessoa que sai não pode deixar acesso aberto.",
-        "Documentei a criação de contas no Entra ID com PowerShell e Microsoft Graph e escrevi o roteiro de desligamento.",
-        "Revisei o código antes de documentar, procurando falhas de segurança e o que acontece se ele parar no meio.",
-        "Um procedimento com conferência item a item, que qualquer pessoa autorizada do time consegue seguir."
+        "A pessoa saiu da empresa. O acesso também?",
+        "Ana foi desligada às 14h. Ela tem e-mail, grupos, licenças, arquivos e sessões abertas em dois aparelhos.",
+        "Um roteiro em ordem: bloquear a conta, encerrar as sessões, tirar grupos e licenças e passar os arquivos ao gestor.",
+        "Bloquear vem antes de encerrar as sessões. Na ordem contrária, ela entraria de novo.",
+        "A conta é lida outra vez no fim. Só termina quando a conferência não acha acesso aberto."
       ],
       [
-        "O painel que vigia a rede",
-        "O time precisava saber que um ponto de Wi-Fi falhou antes de alguém abrir chamado.",
-        "Criei um NOC em Python e Flask que lê a API dos equipamentos e mostra pontos de acesso e links.",
-        "A sobrecarga é medida por rádio, não por aparelho, para evitar alarme falso. Nenhuma ação na rede roda sem autorização.",
-        "O painel fica ligado 24 horas e a falha aparece na tela do time."
+        "O Wi-Fi está cheio ou caiu?",
+        "Um escritório inventado só descobre a falha quando alguém abre chamado.",
+        "Um painel que lê a rede e mostra os pontos de Wi-Fi e os links.",
+        "A sobrecarga é medida por rádio, e o painel nunca age na rede sozinho.",
+        "A falha aparece na tela do time antes do primeiro chamado."
       ],
       [
-        "Por que reprovei um software com IA",
-        "Uma área pediu um sistema em nuvem que teria acesso a dados fiscais da empresa.",
-        "Avaliei os 42 itens da matriz de risco e escrevi o parecer.",
-        "Não aprovei com ressalvas porque faltavam login único e MFA, e as permissões eram altas demais. Pela política, isso reprova.",
-        "Risco quase três vezes acima do teto, software reprovado e uma lista do que o fornecedor precisa corrigir para nova análise."
+        "Um software com IA quer os dados fiscais. Aprovar?",
+        "Uma área pede um sistema em nuvem que lê notas fiscais e usa IA. A compra está quase fechada.",
+        "Matriz de risco com 42 itens: dados pessoais, uso dos dados pela IA, acesso, registros e contrato.",
+        "Sem login único e sem MFA, não existe aprovação com ressalva. São itens críticos.",
+        "Reprovado, com a lista do que o fornecedor precisa corrigir para uma nova análise."
       ],
       [
-        "Desliguei a internet do escritório para testar a reserva",
-        "O escritório depende de dois links de internet, e era preciso provar que um assume quando o outro falha.",
-        "Desliguei o link principal em um teste planejado com o fornecedor e medi a troca.",
-        "Repeti no sentido contrário, porque cada rede do escritório usa um link principal diferente.",
-        "A conexão voltou em cerca de 10 segundos. Agora o próprio time sabe repetir o teste."
+        "O link principal caiu no meio do expediente. E agora?",
+        "O escritório depende de dois links de internet, e ninguém sabe se a reserva assume de verdade.",
+        "Um teste planejado: avisar as áreas, derrubar o link principal, medir a troca e voltar.",
+        "Repetir no sentido contrário. Testar só um lado não prova que a volta funciona.",
+        "Nesta simulação a reserva assume em 10 segundos, e o passo a passo fica escrito para o time repetir."
       ]
     ],
     skills: [
       [
-        "Suporte N1 e N2",
-        "Windows, Linux, macOS, Windows Server, Zendesk, Jira, Confluence"
+        "Redes e integrações",
+        "TCP/IP, DNS, rotas, portas, firewall, VLAN, VPN, Zscaler, APIs REST, códigos HTTP, UniFi, Ruijie Cloud"
+      ],
+      [
+        "Segurança",
+        "Zscaler, Acesso Condicional, MFA, SSO, análise de risco de software, LGPD"
       ],
       [
         "Nuvem e acessos",
         "Entra ID, Intune, Microsoft 365, Google Workspace, Active Directory, Microsoft Graph, Azure (máquinas virtuais, básico)"
       ],
       [
-        "Segurança",
-        "Zscaler, Acesso Condicional, MFA, SSO, análise de risco, LGPD"
-      ],
-      [
         "Automação",
         "Python, Flask, PowerShell, Shell, APIs REST, SQL, Git"
       ],
       [
-        "Monitoramento e redes",
-        "NOC, UniFi, Ruijie Cloud, Grafana, Zabbix (em implantação), TCP/IP, firewall, VLAN, conexão com clientes"
+        "Monitoramento",
+        "NOC, Grafana, Zabbix, alertas e relatórios"
+      ],
+      [
+        "Suporte N1 e N2",
+        "Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence"
       ]
     ],
     pj_h: "Projetos",
@@ -133,6 +138,18 @@ export const T = {
           "O domínio tem SPF e DMARC, para barrar e-mail falso em nome do site.",
           "A página não abre dentro de outra, um golpe comum para roubar cliques."
         ]
+      ],
+      [
+        "Diagnóstico de integração",
+        "O cliente diz que não conecta. O teste segue uma ordem, para em quem falhou e diz com quem falar.",
+        "DNS, rota, porta, TLS, HTTP, JavaScript",
+        null,
+        null,
+        [
+          "Testa a rede antes da API. Um 401 já prova que rede e porta funcionam.",
+          "401 é credencial, 403 é permissão e 404 é endereço. Cada um tem um dono diferente.",
+          "Porta sem resposta costuma ser firewall. Porta recusada costuma ser serviço parado."
+        ]
       ]
     ],
     code: "Ver o código",
@@ -141,37 +158,37 @@ export const T = {
     jobs: [
       [
         "Analista de Infraestrutura Jr",
-        "Paytrack, Blumenau",
+        "Empresa de software, Blumenau",
         "Março de 2026 até hoje",
-        "Empresa de software. Atuo no time de infraestrutura, dentro da área de Segurança.",
+        "Atuo com infraestrutura, dentro da área de Segurança.",
         [
           [
-            "Identidade e acessos",
-            "Administração do Entra ID e do Google Workspace: contas, grupos, permissões e MFA, da entrada ao desligamento."
-          ],
-          [
-            "Computadores",
-            "Windows, macOS e Ubuntu no Intune, com aplicativos liberados por grupo. Script que acabou com a configuração manual e piloto de entrada dos Macs."
-          ],
-          [
-            "Segurança",
-            "Administração do Zscaler, avaliação de risco de software e correção de falhas de criptografia, antivírus e firewall nos notebooks."
+            "Integração com clientes",
+            "Chamadas técnicas com o time do cliente, liberação de IPs, testes de porta, rota e usuário e leitura de erros de API."
           ],
           [
             "Redes",
-            "UniFi e Ruijie Cloud no dia a dia: pontos de acesso, VLANs, sobrecarga de Wi-Fi e testes de troca de link."
+            "Wi-Fi, VLANs, links de internet e testes de troca entre o principal e a reserva."
+          ],
+          [
+            "Segurança",
+            "Acesso seguro pelo Zscaler, avaliação de risco de software e proteção dos computadores."
+          ],
+          [
+            "Identidade e acessos",
+            "Contas, grupos, permissões e MFA no Entra ID e no Google Workspace, da entrada ao desligamento."
+          ],
+          [
+            "Computadores",
+            "Windows, macOS e Ubuntu pelo Intune, com aplicativos liberados por grupo."
           ],
           [
             "Monitoramento",
-            "NOC criado em Python e Flask, com alertas e relatórios. Cruza os aparelhos da rede com o Intune para achar o que a empresa não gerencia. Zabbix em implantação."
-          ],
-          [
-            "Conexão com clientes",
-            "Liberação de IPs, validação de rotas e análise de regras de firewall junto ao time de Integração."
+            "Painéis, alertas e relatórios de rede com Python, Grafana e Zabbix."
           ],
           [
             "Processos",
-            "Manuais, base de conhecimento no Confluence, mudanças planejadas e gestão dos chamados no Zendesk e no Jira."
+            "Mudanças planejadas, manuais, base de conhecimento e gestão da fila de chamados."
           ]
         ]
       ],
@@ -239,8 +256,8 @@ export const T = {
       ]
     ],
     ct_h: "Contato",
-    ct_p: "Quer saber mais sobre um projeto daqui ou conversar sobre infraestrutura e segurança? É só me chamar. Moro em Blumenau.",
-    who: "Analista de infraestrutura na Paytrack, em Blumenau",
+    ct_p: "Quer conversar sobre um projeto daqui ou sobre infraestrutura e segurança? É só me chamar.",
+    who: "Analista de infraestrutura em Blumenau",
     mail: "E-mail",
     light: "Apagar a luz e usar a lanterna",
     run: {
@@ -297,6 +314,37 @@ export const T = {
         yes: "Sim",
         nao: "Não",
         on: "Ativa"
+      },
+      dg: {
+        h: "O que o cliente relatou?",
+        b: "Testar a conexão",
+        it: [
+          "Erro 401",
+          "Erro 403",
+          "Erro 404",
+          "Erro 500",
+          "Sem resposta",
+          "Rede não alcança"
+        ],
+        st: [
+          "DNS",
+          "Rota",
+          "Porta 443",
+          "Certificado",
+          "API"
+        ],
+        ok: "certo",
+        no: "parou aqui",
+        nt: "não testado",
+        pr: "Escolha um erro e rode o teste.",
+        r: [
+          "Rede e porta estão certas. A API recusou a credencial. Conferir chave, validade e se é a do ambiente certo.",
+          "A credencial é válida, mas sem permissão. Conferir o perfil da conta e se o IP está na lista liberada.",
+          "O servidor respondeu que o endereço não existe. Conferir caminho, versão da API e ambiente.",
+          "O pedido chegou e o servidor falhou. Mandar horário e identificador do pedido para o dono da API.",
+          "A rota existe, mas a porta não responde. Conferir a liberação do IP de origem no firewall do cliente.",
+          "O nome resolve, mas o caminho não chega. Conferir a rota, o túnel e o acesso do usuário."
+        ]
       }
     },
     sound: "Som",
@@ -334,81 +382,137 @@ export const T = {
         "Ponto"
       ]
     },
-    cv_p: "Procuro vagas de nível pleno em infraestrutura, gestão de acessos, nuvem, segurança e suporte N2. Moro em Blumenau e aceito trabalho remoto, híbrido ou presencial.",
+    cv_p: "Analista de infraestrutura com prática em redes, integrações com clientes, gestão de acessos, nuvem e segurança. Trabalho do atendimento N2 até a causa raiz e deixo o caminho documentado e, quando dá, automatizado.",
     do_h: "O que eu faço",
     tl_h: "Ferramentas",
     op: "Projeto com código aberto",
     lb: [
       "Problema",
-      "O que fiz",
+      "O que faço",
       "Decisão",
       "Resultado"
     ],
     ar: {
       seg: {
         h: "Segurança",
-        g: "Por que reprovei um software com IA.",
-        s: "Avalio software antes de liberar, corrijo falhas nos computadores e controlo quem acessa o quê.",
+        g: "Um software com IA quer os dados fiscais. Aprovar?",
+        s: "Avalio o risco antes de liberar, protejo os computadores e controlo quem acessa o quê.",
         do: [
           [
             "Risco de software",
-            "Cada programa novo passa por uma matriz de 42 itens antes de entrar na empresa."
-          ],
-          [
-            "Proteção dos notebooks",
-            "Correção de falhas de criptografia, antivírus e firewall."
-          ],
-          [
-            "Navegação segura",
-            "Administração do Zscaler."
+            "Matriz de 42 itens com pesos: LGPD, uso dos dados pela IA, MFA, login único, certificações e registros."
           ],
           [
             "Acesso protegido",
-            "MFA, login único e permissões conforme a função da pessoa."
+            "MFA, login único, Acesso Condicional e permissão conforme a função."
+          ],
+          [
+            "Navegação e acesso remoto",
+            "Regras de acesso pelo Zscaler, por usuário, grupo e aplicação."
+          ],
+          [
+            "Proteção dos computadores",
+            "Criptografia, antivírus, firewall e atualizações."
+          ],
+          [
+            "Aparelhos desconhecidos",
+            "Cruzar quem está na rede com o inventário, para achar o que ninguém gerencia."
+          ],
+          [
+            "Senhas do time",
+            "Cofre de senhas, com acesso só para quem precisa."
           ]
         ],
         tl: "Zscaler, Acesso Condicional, MFA, SSO, análise de risco, LGPD"
       },
       red: {
         h: "Redes",
-        g: "Desliguei a internet do escritório de propósito.",
-        s: "Mantenho Wi-Fi e links funcionando e sei quando algo cai antes do primeiro chamado.",
+        g: "O link principal caiu. Quanto tempo até voltar?",
+        s: "Mantenho Wi-Fi e links funcionando e quero saber da falha antes do primeiro chamado.",
         do: [
           [
             "Wi-Fi",
-            "Pontos de acesso, VLANs e sobrecarga, em UniFi e Ruijie Cloud."
+            "Pontos de acesso, canais e sobrecarga medida por rádio."
+          ],
+          [
+            "Redes separadas",
+            "VLANs para computadores, celulares, visitantes e impressoras, sem uma enxergar a outra."
           ],
           [
             "Links de internet",
-            "Testes planejados de troca entre o link principal e o reserva."
+            "Testes planejados de troca entre o principal e a reserva, nos dois sentidos."
           ],
           [
             "Monitoramento",
-            "NOC criado em Python e Flask, com alertas e relatórios. Zabbix em implantação."
+            "Painel em Python e Flask, Grafana e Zabbix, com alerta só quando a situação muda."
           ],
           [
-            "Conexão com clientes",
-            "Liberação de IPs, validação de rotas e análise de regras de firewall."
+            "Relatórios",
+            "Incidentes por semana e por mês, para mostrar onde a rede mais falha."
+          ],
+          [
+            "Fornecedores",
+            "Cabeamento, sinal e operadora, com teste antes de aceitar o serviço."
           ]
         ],
         tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix (em implantação), Python, Flask"
       },
+      int: {
+        h: "Integrações",
+        g: "401, 404 ou porta fechada? Descubra onde parou.",
+        s: "Quando o sistema do cliente não conversa com o nosso, eu acho em que ponto parou e com quem resolver.",
+        do: [
+          [
+            "Teste em camadas",
+            "DNS, rota, porta, certificado e resposta da API, sempre nessa ordem."
+          ],
+          [
+            "Leitura do erro",
+            "401 de credencial, 403 de permissão, 404 de endereço, 500 do servidor."
+          ],
+          [
+            "Liberação de acesso",
+            "IPs de origem e destino, portas, aplicações e usuários no Zscaler e no firewall."
+          ],
+          [
+            "Teste com usuário",
+            "Confirmar com a conta certa, na rede certa, e não só no computador de quem configurou."
+          ],
+          [
+            "Chamada com o cliente",
+            "Reunião com o time técnico do outro lado, com evidência na tela em vez de opinião."
+          ],
+          [
+            "Registro",
+            "O que foi pedido, liberado, testado e aprovado, para dar para refazer e desfazer."
+          ]
+        ],
+        tl: "TCP/IP, DNS, rotas, portas, TLS, firewall, Zscaler, APIs REST, códigos HTTP, PowerShell, curl"
+      },
       nuv: {
         h: "Nuvem e acessos",
-        g: "Quem sai da empresa não deixa acesso aberto.",
-        s: "Cuido de contas, grupos e computadores pela nuvem, da entrada ao desligamento de cada pessoa.",
+        g: "A pessoa saiu da empresa. O acesso também?",
+        s: "Cuido de contas, grupos e computadores pela nuvem, da entrada ao desligamento.",
         do: [
           [
             "Contas e grupos",
-            "Administração do Entra ID e do Google Workspace."
+            "Entra ID e Google Workspace, com a conta criada uma vez e replicada."
+          ],
+          [
+            "Entrada e saída",
+            "Roteiro com conferência item a item, da criação ao desligamento."
           ],
           [
             "Computadores",
             "Windows, macOS e Ubuntu no Intune, com aplicativos liberados por grupo."
           ],
           [
+            "Portal de aplicativos",
+            "A pessoa instala só o que o grupo dela permite, sem abrir chamado."
+          ],
+          [
             "Automação",
-            "Script que acabou com a configuração manual e piloto de entrada dos Macs."
+            "PowerShell e Microsoft Graph no lugar da configuração manual."
           ],
           [
             "Azure",
@@ -419,24 +523,32 @@ export const T = {
       },
       sup: {
         h: "Suporte",
-        g: "Já fui o único da TI. Abra o portal de chamados e teste.",
+        g: "A fila encheu. O que atender primeiro?",
         s: "Atendo do primeiro contato à causa raiz e deixo o caminho escrito para o time.",
         do: [
           [
             "Atendimento N1 e N2",
-            "Presencial e remoto, com análise do incidente até a causa raiz."
+            "Presencial e remoto, até a causa raiz."
           ],
           [
-            "Chamados",
-            "Gestão da fila no Zendesk e no Jira."
+            "Fila de chamados",
+            "Formulários, categorias e prioridade no Zendesk e no Jira."
+          ],
+          [
+            "Mudanças planejadas",
+            "Pedido, risco, aprovação, janela, teste e plano de volta."
           ],
           [
             "Documentação",
-            "Manuais e base de conhecimento no Confluence."
+            "Manuais e base de conhecimento que outra pessoa consegue seguir."
           ],
           [
-            "TI de uma indústria",
-            "Servidores, estações, Active Directory, backup e impressão. Eu era o único da área."
+            "Servidores e backup",
+            "Windows, Linux, Active Directory, impressão, inventário e rotina de cópias."
+          ],
+          [
+            "IA no dia a dia",
+            "Bots e painéis que leem dados e avisam, com aprovação humana antes de agir."
           ]
         ],
         tl: "Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence, SQL, Git"
@@ -450,17 +562,18 @@ export const T = {
     demo: "Open the demo",
     skip: "Skip to content",
     role: "IT infrastructure, access and security",
-    lead: "I look after access, the network and computer security. Before that, I was the only person running IT at a manufacturer.",
+    lead: "I look after networks, integrations, access and IT security. The scenarios on this site are fictional and show how I work.",
     hint: "Your mouse is the torch.",
     hint2: "Drag your finger sideways: it’s the torch.",
     dn_h: "It’s all\ndown.",
     dn_p: "So, who do you call?",
     dn_b: "Call Luigi",
-    sim: "Simulation. No real company data.",
+    sim: "Fictional scenario. No company data.",
     menu: "Menu",
     nav: [
       "Security",
       "Networks",
+      "Integrations",
       "Cloud",
       "Support",
       "Experience",
@@ -468,54 +581,58 @@ export const T = {
     ],
     cases: [
       [
-        "Accounts when people join and leave",
-        "Everyone who joins needs the right account, groups and manager. Everyone who leaves must not keep any access.",
-        "I documented account creation in Entra ID with PowerShell and Microsoft Graph, and wrote the offboarding steps.",
-        "I reviewed the code before documenting it, looking for security gaps and what happens if it stops midway.",
-        "A procedure with an item-by-item check that any authorized team member can follow."
+        "Someone left the company. Did their access leave too?",
+        "Ana was let go at 2 pm. She has email, groups, licenses, files and open sessions on two devices.",
+        "An ordered runbook: block the account, end the sessions, remove groups and licenses, hand the files to the manager.",
+        "Blocking comes before ending sessions. The other way round, she could sign in again.",
+        "The account is read again at the end. It is only done when the check finds no open access."
       ],
       [
-        "The dashboard that watches the network",
-        "The team needed to know a Wi-Fi access point had failed before anyone opened a ticket.",
-        "I built a NOC in Python and Flask that reads the equipment API and shows access points and links.",
-        "Overload is measured per radio, not per device, to avoid false alarms. No network action runs without approval.",
-        "The dashboard runs 24 hours a day and failures show up on the team’s screen."
+        "Is the Wi-Fi crowded or down?",
+        "A made-up office only finds out about a failure when someone opens a ticket.",
+        "A dashboard that reads the network and shows access points and links.",
+        "Load is measured per radio, and the dashboard never acts on the network by itself.",
+        "The failure shows up on the team's screen before the first ticket."
       ],
       [
-        "Why I rejected an AI tool",
-        "A department asked for a cloud system that would have access to the company’s tax data.",
-        "I assessed all 42 items in the risk matrix and wrote the report.",
-        "I did not approve it with conditions because it lacked single sign-on and MFA, and asked for excessive permissions. Under the policy, that is a rejection.",
-        "Risk almost three times over the limit, software rejected, and a list of what the vendor must fix for a new review."
+        "An AI tool wants the tax data. Approve it?",
+        "A department asks for a cloud system that reads invoices and uses AI. The purchase is almost closed.",
+        "A 42-item risk matrix: personal data, how the AI uses the data, access, logs and contract.",
+        "Without single sign-on and MFA there is no conditional approval. Those are critical items.",
+        "Rejected, with a list of what the vendor must fix for a new review."
       ],
       [
-        "I shut down the office internet to test the backup",
-        "The office relies on two internet links, and we had to prove one takes over when the other fails.",
-        "I shut down the main link in a planned test with the vendor and measured the switch.",
-        "I repeated it the other way round, because each office network uses a different main link.",
-        "The connection came back in about 10 seconds. The team can now run the test itself."
+        "The main link went down mid-shift. Now what?",
+        "The office depends on two internet links, and nobody knows if the backup really takes over.",
+        "A planned test: warn the teams, take the main link down, time the switch and switch back.",
+        "Repeat it the other way. Testing one side does not prove the return works.",
+        "In this simulation the backup takes over in 10 seconds, and the steps are written down for the team to repeat."
       ]
     ],
     skills: [
       [
-        "Tier 1 and 2 support",
-        "Windows, Linux, macOS, Windows Server, Zendesk, Jira, Confluence"
+        "Networks and integrations",
+        "TCP/IP, DNS, routing, ports, firewall, VLAN, VPN, Zscaler, REST APIs, HTTP status codes, UniFi, Ruijie Cloud"
+      ],
+      [
+        "Security",
+        "Zscaler, Conditional Access, MFA, SSO, software risk review, LGPD (Brazilian data protection law)"
       ],
       [
         "Cloud and access",
         "Entra ID, Intune, Microsoft 365, Google Workspace, Active Directory, Microsoft Graph, Azure (virtual machines, basic)"
       ],
       [
-        "Security",
-        "Zscaler, Conditional Access, MFA, SSO, risk reviews, LGPD"
-      ],
-      [
         "Automation",
         "Python, Flask, PowerShell, Shell, REST APIs, SQL, Git"
       ],
       [
-        "Monitoring and networks",
-        "NOC, UniFi, Ruijie Cloud, Grafana, Zabbix (being rolled out), TCP/IP, firewalls, VLANs, client connections"
+        "Monitoring",
+        "NOC, Grafana, Zabbix, alerts and reports"
+      ],
+      [
+        "Level 1 and 2 support",
+        "Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence"
       ]
     ],
     pj_h: "Projects",
@@ -578,6 +695,18 @@ export const T = {
           "The domain has SPF and DMARC, to stop fake email sent in the site’s name.",
           "The page will not open inside another one, a common trick to steal clicks."
         ]
+      ],
+      [
+        "Integration troubleshooting",
+        "The client says it does not connect. The test follows an order, stops at what failed and says who to talk to.",
+        "DNS, routing, ports, TLS, HTTP, JavaScript",
+        null,
+        null,
+        [
+          "It tests the network before the API. A 401 already proves network and port work.",
+          "401 is the credential, 403 is permission and 404 is the address. Each one has a different owner.",
+          "A silent port is usually a firewall. A refused port is usually a stopped service."
+        ]
       ]
     ],
     code: "See the code",
@@ -585,38 +714,38 @@ export const T = {
     more: "See responsibilities",
     jobs: [
       [
-        "Infrastructure Analyst, Junior",
-        "Paytrack, Blumenau",
+        "Junior Infrastructure Analyst",
+        "Software company, Blumenau",
         "March 2026 to present",
-        "Software company. I work on the infrastructure team, inside the Security department.",
+        "I work on infrastructure, inside the Security area.",
         [
           [
-            "Identity and access",
-            "Administration of Entra ID and Google Workspace: accounts, groups, permissions and MFA, from onboarding to offboarding."
-          ],
-          [
-            "Computers",
-            "Windows, macOS and Ubuntu in Intune, with apps released by group. A script that ended manual setup, and the pilot that brought Macs in."
-          ],
-          [
-            "Security",
-            "Zscaler administration, software risk reviews, and fixes for encryption, antivirus and firewall issues on laptops."
+            "Client integrations",
+            "Technical calls with the client's team, IP allowlisting, port, route and user tests, and reading API errors."
           ],
           [
             "Networks",
-            "UniFi and Ruijie Cloud day to day: access points, VLANs, Wi-Fi overload and link failover tests."
+            "Wi-Fi, VLANs, internet links and failover tests between main and backup."
+          ],
+          [
+            "Security",
+            "Secure access through Zscaler, software risk review and device protection."
+          ],
+          [
+            "Identity and access",
+            "Accounts, groups, permissions and MFA in Entra ID and Google Workspace, from onboarding to offboarding."
+          ],
+          [
+            "Devices",
+            "Windows, macOS and Ubuntu through Intune, with apps released per group."
           ],
           [
             "Monitoring",
-            "A NOC built in Python and Flask, with alerts and reports. It matches network devices against Intune to find the ones the company does not manage. Zabbix is being rolled out."
+            "Network dashboards, alerts and reports with Python, Grafana and Zabbix."
           ],
           [
-            "Client connections",
-            "IP allowlisting, route validation and firewall rule analysis with the Integration team."
-          ],
-          [
-            "Process",
-            "Manuals, a Confluence knowledge base, planned changes and ticket management in Zendesk and Jira."
+            "Processes",
+            "Planned changes, manuals, knowledge base and ticket queue management."
           ]
         ]
       ],
@@ -684,8 +813,8 @@ export const T = {
       ]
     ],
     ct_h: "Contact",
-    ct_p: "Want to know more about a project here, or talk about infrastructure and security? Just get in touch. I live in Blumenau, Brazil.",
-    who: "Infrastructure analyst at Paytrack, in Blumenau, Brazil",
+    ct_p: "Want to talk about a project here, or about infrastructure and security? Just reach out.",
+    who: "Infrastructure analyst in Blumenau, Brazil",
     mail: "Email",
     light: "Turn the lights off and use the torch",
     run: {
@@ -742,6 +871,37 @@ export const T = {
         yes: "Yes",
         nao: "No",
         on: "Active"
+      },
+      dg: {
+        h: "What did the client report?",
+        b: "Test the connection",
+        it: [
+          "Error 401",
+          "Error 403",
+          "Error 404",
+          "Error 500",
+          "No response",
+          "Network unreachable"
+        ],
+        st: [
+          "DNS",
+          "Route",
+          "Port 443",
+          "Certificate",
+          "API"
+        ],
+        ok: "fine",
+        no: "stopped here",
+        nt: "not tested",
+        pr: "Pick an error and run the test.",
+        r: [
+          "Network and port are fine. The API refused the credential. Check the key, its expiry and whether it belongs to this environment.",
+          "The credential is valid but lacks permission. Check the account role and whether the IP is on the allowlist.",
+          "The server says the address does not exist. Check the path, API version and environment.",
+          "The request arrived and the server failed. Send the time and request ID to the API owner.",
+          "The route exists but the port is silent. Check if the source IP is allowed on the client's firewall.",
+          "The name resolves but the path does not get there. Check the route, the tunnel and the user's access."
+        ]
       }
     },
     sound: "Sound",
@@ -779,81 +939,137 @@ export const T = {
         "Point"
       ]
     },
-    cv_p: "I’m looking for mid-level roles in infrastructure, access management, cloud, security and tier 2 support. I live in Blumenau, Brazil, and am open to remote, hybrid or on-site work.",
+    cv_p: "Infrastructure analyst with hands-on work in networks, client integrations, access management, cloud and security. I take level 2 support down to the root cause, document the path and automate it when possible.",
     do_h: "What I do",
     tl_h: "Tools",
     op: "Open source project",
     lb: [
       "Problem",
-      "What I did",
+      "What I do",
       "Decision",
       "Result"
     ],
     ar: {
       seg: {
         h: "Security",
-        g: "Why I turned down an AI tool.",
-        s: "I review software before it is allowed in, fix weak spots on computers and control who can access what.",
+        g: "An AI tool wants the tax data. Approve it?",
+        s: "I review risk before release, protect devices and control who can access what.",
         do: [
           [
             "Software risk",
-            "Every new program goes through a 42-item matrix before the company uses it."
-          ],
-          [
-            "Laptop protection",
-            "Fixes for encryption, antivirus and firewall issues."
-          ],
-          [
-            "Safe browsing",
-            "Zscaler administration."
+            "A weighted 42-item matrix: data protection, AI use of data, MFA, single sign-on, certifications and logs."
           ],
           [
             "Protected access",
-            "MFA, single sign-on and permissions that match each person’s role."
+            "MFA, single sign-on, Conditional Access and permissions by role."
+          ],
+          [
+            "Browsing and remote access",
+            "Zscaler access rules by user, group and application."
+          ],
+          [
+            "Device protection",
+            "Encryption, antivirus, firewall and updates."
+          ],
+          [
+            "Unknown devices",
+            "Matching what is on the network with the inventory to find what nobody manages."
+          ],
+          [
+            "Team passwords",
+            "A password vault, open only to those who need it."
           ]
         ],
         tl: "Zscaler, Conditional Access, MFA, SSO, risk reviews, LGPD"
       },
       red: {
         h: "Networks",
-        g: "I cut the office internet on purpose.",
-        s: "I keep Wi-Fi and internet links running, and I know something is down before the first ticket.",
+        g: "The main link went down. How long until it is back?",
+        s: "I keep Wi-Fi and links running, and I want to know about a failure before the first ticket.",
         do: [
           [
             "Wi-Fi",
-            "Access points, VLANs and overload, on UniFi and Ruijie Cloud."
+            "Access points, channels and load measured per radio."
+          ],
+          [
+            "Separate networks",
+            "VLANs for computers, phones, guests and printers, with no view of each other."
           ],
           [
             "Internet links",
-            "Planned tests of the switch between the main and backup links."
+            "Planned failover tests between main and backup, both ways."
           ],
           [
             "Monitoring",
-            "A NOC built in Python and Flask, with alerts and reports. Zabbix is being rolled out."
+            "A Python and Flask dashboard, Grafana and Zabbix, alerting only when the state changes."
           ],
           [
-            "Client connections",
-            "IP allowlisting, route validation and firewall rule analysis."
+            "Reports",
+            "Incidents per week and per month, to show where the network fails most."
+          ],
+          [
+            "Vendors",
+            "Cabling, signal and carrier, tested before the work is accepted."
           ]
         ],
         tl: "UniFi, Ruijie Cloud, TCP/IP, VLANs, firewalls, Grafana, Zabbix (being rolled out), Python, Flask"
       },
+      int: {
+        h: "Integrations",
+        g: "401, 404 or a closed port? Find where it stopped.",
+        s: "When the client's system cannot talk to ours, I find where it stopped and who can fix it.",
+        do: [
+          [
+            "Layered testing",
+            "DNS, route, port, certificate and API response, always in that order."
+          ],
+          [
+            "Reading the error",
+            "401 credential, 403 permission, 404 address, 500 server."
+          ],
+          [
+            "Access release",
+            "Source and destination IPs, ports, applications and users in Zscaler and the firewall."
+          ],
+          [
+            "User testing",
+            "Confirm with the right account on the right network, not only on the computer that was set up."
+          ],
+          [
+            "Client calls",
+            "A meeting with the technical team on the other side, with evidence on screen instead of opinions."
+          ],
+          [
+            "Records",
+            "What was asked, released, tested and approved, so it can be redone or undone."
+          ]
+        ],
+        tl: "TCP/IP, DNS, routing, ports, TLS, firewall, Zscaler, REST APIs, HTTP status codes, PowerShell, curl"
+      },
       nuv: {
         h: "Cloud and access",
-        g: "When someone leaves, no access stays open.",
-        s: "I manage accounts, groups and computers from the cloud, from each person’s first day to their last.",
+        g: "Someone left the company. Did their access leave too?",
+        s: "I look after accounts, groups and devices in the cloud, from onboarding to offboarding.",
         do: [
           [
             "Accounts and groups",
-            "Entra ID and Google Workspace administration."
+            "Entra ID and Google Workspace, with the account created once and synced."
           ],
           [
-            "Computers",
-            "Windows, macOS and Ubuntu in Intune, with apps released by group."
+            "Joining and leaving",
+            "A runbook checked item by item, from creation to offboarding."
+          ],
+          [
+            "Devices",
+            "Windows, macOS and Ubuntu in Intune, with apps released per group."
+          ],
+          [
+            "App portal",
+            "People install only what their group allows, without opening a ticket."
           ],
           [
             "Automation",
-            "A script that ended manual setup, and the pilot that brought Macs in."
+            "PowerShell and Microsoft Graph instead of manual setup."
           ],
           [
             "Azure",
@@ -864,24 +1080,32 @@ export const T = {
       },
       sup: {
         h: "Support",
-        g: "I used to be the whole IT team. Open the ticket portal and try it.",
-        s: "I follow a problem from first contact to root cause, and write down the way for the team.",
+        g: "The queue is full. What comes first?",
+        s: "I take a ticket from first contact to root cause and leave the path written for the team.",
         do: [
           [
-            "Tier 1 and 2",
-            "On-site and remote, with incidents analyzed down to the root cause."
+            "Level 1 and 2 support",
+            "On site and remote, down to the root cause."
           ],
           [
-            "Tickets",
-            "Queue management in Zendesk and Jira."
+            "Ticket queue",
+            "Forms, categories and priority in Zendesk and Jira."
+          ],
+          [
+            "Planned changes",
+            "Request, risk, approval, window, test and rollback plan."
           ],
           [
             "Documentation",
-            "Manuals and a knowledge base in Confluence."
+            "Manuals and a knowledge base someone else can follow."
           ],
           [
-            "IT for a manufacturer",
-            "Servers, workstations, Active Directory, backups and printing. I was the only IT person."
+            "Servers and backup",
+            "Windows, Linux, Active Directory, printing, inventory and backup routines."
+          ],
+          [
+            "AI at work",
+            "Bots and dashboards that read data and warn, with human approval before acting."
           ]
         ],
         tl: "Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence, SQL, Git"
@@ -895,17 +1119,18 @@ export const T = {
     demo: "Abrir la demostración",
     skip: "Saltar al contenido",
     role: "Infraestructura, accesos y seguridad de TI",
-    lead: "Me ocupo de los accesos, la red y la seguridad de los equipos. Antes fui el único responsable de TI en una industria.",
+    lead: "Me ocupo de redes, integraciones, accesos y seguridad de TI. Los escenarios de este sitio son ficticios y muestran cómo trabajo.",
     hint: "El ratón es tu linterna.",
     hint2: "Arrastra el dedo de lado: es la linterna.",
     dn_h: "Se cayó\ntodo.",
     dn_p: "¿Y ahora quién lo arregla?",
     dn_b: "Llamar a Luigi",
-    sim: "Simulación. Ningún dato real de la empresa.",
+    sim: "Escenario ficticio. Ningún dato de empresa.",
     menu: "Menú",
     nav: [
       "Seguridad",
       "Redes",
+      "Integraciones",
       "Nube",
       "Soporte",
       "Experiencia",
@@ -913,54 +1138,58 @@ export const T = {
     ],
     cases: [
       [
-        "Cuentas cuando alguien entra o sale",
-        "Quien entra necesita la cuenta, los grupos y el responsable correctos. Quien sale no puede conservar ningún acceso.",
-        "Documenté la creación de cuentas en Entra ID con PowerShell y Microsoft Graph y escribí los pasos de baja.",
-        "Revisé el código antes de documentarlo, buscando fallos de seguridad y qué pasa si se detiene a la mitad.",
-        "Un procedimiento con verificación punto por punto que cualquier persona autorizada del equipo puede seguir."
+        "La persona dejó la empresa. ¿Y su acceso?",
+        "Ana dejó la empresa a las 14 h. Tiene correo, grupos, licencias, archivos y sesiones abiertas en dos equipos.",
+        "Un guion en orden: bloquear la cuenta, cerrar las sesiones, quitar grupos y licencias y pasar los archivos al responsable.",
+        "Bloquear va antes de cerrar las sesiones. Al revés, podría volver a entrar.",
+        "La cuenta se lee otra vez al final. Solo termina cuando la revisión no encuentra ningún acceso abierto."
       ],
       [
-        "El panel que vigila la red",
-        "El equipo necesitaba saber que un punto de Wi-Fi había fallado antes de que alguien abriera un ticket.",
-        "Creé un NOC en Python y Flask que lee la API de los equipos y muestra puntos de acceso y enlaces.",
-        "La sobrecarga se mide por radio, no por equipo, para evitar falsas alarmas. Ninguna acción en la red se ejecuta sin autorización.",
-        "El panel funciona 24 horas y el fallo aparece en la pantalla del equipo."
+        "¿El Wi-Fi está lleno o caído?",
+        "Una oficina inventada solo descubre la falla cuando alguien abre un ticket.",
+        "Un panel que lee la red y muestra los puntos de acceso y los enlaces.",
+        "La carga se mide por radio, y el panel nunca actúa solo sobre la red.",
+        "La falla aparece en la pantalla del equipo antes del primer ticket."
       ],
       [
-        "Por qué rechacé un software con IA",
-        "Un área pidió un sistema en la nube que tendría acceso a datos fiscales de la empresa.",
-        "Evalué los 42 puntos de la matriz de riesgo y escribí el dictamen.",
-        "No lo aprobé con reservas porque faltaban inicio de sesión único y MFA, y pedía permisos excesivos. Según la política, eso es un rechazo.",
-        "Riesgo casi tres veces por encima del límite, software rechazado y una lista de lo que el proveedor debe corregir para otra revisión."
+        "Un software con IA quiere los datos fiscales. ¿Aprobar?",
+        "Un área pide un sistema en la nube que lee facturas y usa IA. La compra está casi cerrada.",
+        "Matriz de riesgo con 42 puntos: datos personales, uso de los datos por la IA, acceso, registros y contrato.",
+        "Sin inicio de sesión único y sin MFA no hay aprobación con reservas. Son puntos críticos.",
+        "Rechazado, con la lista de lo que el proveedor debe corregir para una nueva revisión."
       ],
       [
-        "Apagué el internet de la oficina para probar el respaldo",
-        "La oficina depende de dos enlaces de internet y había que probar que uno responde cuando el otro falla.",
-        "Apagué el enlace principal en una prueba planificada con el proveedor y medí el cambio.",
-        "Lo repetí en sentido contrario, porque cada red de la oficina usa un enlace principal distinto.",
-        "La conexión volvió en unos 10 segundos. El propio equipo ya puede repetir la prueba."
+        "El enlace principal cayó en plena jornada. ¿Y ahora?",
+        "La oficina depende de dos enlaces de internet, y nadie sabe si la reserva responde de verdad.",
+        "Una prueba planificada: avisar a las áreas, cortar el enlace principal, medir el cambio y volver.",
+        "Repetir en sentido contrario. Probar un solo lado no demuestra que la vuelta funcione.",
+        "En esta simulación la reserva entra en 10 segundos, y los pasos quedan escritos para que el equipo los repita."
       ]
     ],
     skills: [
       [
-        "Soporte N1 y N2",
-        "Windows, Linux, macOS, Windows Server, Zendesk, Jira, Confluence"
+        "Redes e integraciones",
+        "TCP/IP, DNS, rutas, puertos, firewall, VLAN, VPN, Zscaler, APIs REST, códigos HTTP, UniFi, Ruijie Cloud"
+      ],
+      [
+        "Seguridad",
+        "Zscaler, Acceso Condicional, MFA, SSO, análisis de riesgo de software, LGPD"
       ],
       [
         "Nube y accesos",
         "Entra ID, Intune, Microsoft 365, Google Workspace, Active Directory, Microsoft Graph, Azure (máquinas virtuales, básico)"
       ],
       [
-        "Seguridad",
-        "Zscaler, Acceso Condicional, MFA, SSO, análisis de riesgo, LGPD"
-      ],
-      [
         "Automatización",
         "Python, Flask, PowerShell, Shell, APIs REST, SQL, Git"
       ],
       [
-        "Monitoreo y redes",
-        "NOC, UniFi, Ruijie Cloud, Grafana, Zabbix (en implantación), TCP/IP, firewall, VLAN, conexión con clientes"
+        "Monitoreo",
+        "NOC, Grafana, Zabbix, alertas e informes"
+      ],
+      [
+        "Soporte N1 y N2",
+        "Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence"
       ]
     ],
     pj_h: "Proyectos",
@@ -1023,6 +1252,18 @@ export const T = {
           "El dominio tiene SPF y DMARC, para frenar correos falsos en nombre del sitio.",
           "La página no se abre dentro de otra, un engaño común para robar clics."
         ]
+      ],
+      [
+        "Diagnóstico de integración",
+        "El cliente dice que no conecta. La prueba sigue un orden, se detiene en lo que falló y dice con quién hablar.",
+        "DNS, rutas, puertos, TLS, HTTP, JavaScript",
+        null,
+        null,
+        [
+          "Prueba la red antes que la API. Un 401 ya demuestra que red y puerto funcionan.",
+          "401 es la credencial, 403 es el permiso y 404 es la dirección. Cada uno tiene un responsable distinto.",
+          "Un puerto sin respuesta suele ser firewall. Un puerto rechazado suele ser un servicio detenido."
+        ]
       ]
     ],
     code: "Ver el código",
@@ -1031,37 +1272,37 @@ export const T = {
     jobs: [
       [
         "Analista de Infraestructura Jr",
-        "Paytrack, Blumenau",
+        "Empresa de software, Blumenau",
         "Marzo de 2026 hasta hoy",
-        "Empresa de software. Trabajo en el equipo de infraestructura, dentro del área de Seguridad.",
+        "Trabajo en infraestructura, dentro del área de Seguridad.",
         [
           [
-            "Identidad y accesos",
-            "Administración de Entra ID y Google Workspace: cuentas, grupos, permisos y MFA, del ingreso a la baja."
-          ],
-          [
-            "Equipos",
-            "Windows, macOS y Ubuntu en Intune, con aplicaciones habilitadas por grupo. Script que terminó con la configuración manual y piloto de registro de los Mac."
-          ],
-          [
-            "Seguridad",
-            "Administración de Zscaler, análisis de riesgo de software y corrección de fallos de cifrado, antivirus y firewall en portátiles."
+            "Integración con clientes",
+            "Llamadas técnicas con el equipo del cliente, liberación de IP, pruebas de puerto, ruta y usuario y lectura de errores de API."
           ],
           [
             "Redes",
-            "UniFi y Ruijie Cloud en el día a día: puntos de acceso, VLAN, sobrecarga de Wi-Fi y pruebas de cambio de enlace."
+            "Wi-Fi, VLAN, enlaces de internet y pruebas de cambio entre el principal y la reserva."
+          ],
+          [
+            "Seguridad",
+            "Acceso seguro con Zscaler, evaluación de riesgo de software y protección de los equipos."
+          ],
+          [
+            "Identidad y accesos",
+            "Cuentas, grupos, permisos y MFA en Entra ID y Google Workspace, de la entrada a la salida."
+          ],
+          [
+            "Equipos",
+            "Windows, macOS y Ubuntu con Intune, con aplicaciones liberadas por grupo."
           ],
           [
             "Monitoreo",
-            "NOC creado en Python y Flask, con alertas e informes. Cruza los equipos de la red con Intune para encontrar los que la empresa no gestiona. Zabbix en implantación."
-          ],
-          [
-            "Conexión con clientes",
-            "Habilitación de IPs, validación de rutas y análisis de reglas de firewall con el equipo de Integración."
+            "Paneles, alertas e informes de red con Python, Grafana y Zabbix."
           ],
           [
             "Procesos",
-            "Manuales, base de conocimiento en Confluence, cambios planificados y gestión de tickets en Zendesk y Jira."
+            "Cambios planificados, manuales, base de conocimiento y gestión de la cola de tickets."
           ]
         ]
       ],
@@ -1129,8 +1370,8 @@ export const T = {
       ]
     ],
     ct_h: "Contacto",
-    ct_p: "¿Quieres saber más sobre un proyecto de aquí o hablar de infraestructura y seguridad? Escríbeme. Vivo en Blumenau, Brasil.",
-    who: "Analista de infraestructura en Paytrack, en Blumenau, Brasil",
+    ct_p: "¿Quieres hablar de un proyecto de aquí o de infraestructura y seguridad? Escríbeme.",
+    who: "Analista de infraestructura en Blumenau, Brasil",
     mail: "Correo",
     light: "Apagar la luz y usar la linterna",
     run: {
@@ -1187,6 +1428,37 @@ export const T = {
         yes: "Sí",
         nao: "No",
         on: "Activa"
+      },
+      dg: {
+        h: "¿Qué reportó el cliente?",
+        b: "Probar la conexión",
+        it: [
+          "Error 401",
+          "Error 403",
+          "Error 404",
+          "Error 500",
+          "Sin respuesta",
+          "La red no llega"
+        ],
+        st: [
+          "DNS",
+          "Ruta",
+          "Puerto 443",
+          "Certificado",
+          "API"
+        ],
+        ok: "bien",
+        no: "se detuvo aquí",
+        nt: "sin probar",
+        pr: "Elige un error y ejecuta la prueba.",
+        r: [
+          "La red y el puerto están bien. La API rechazó la credencial. Revisar la clave, su vencimiento y si es la de este entorno.",
+          "La credencial es válida, pero sin permiso. Revisar el perfil de la cuenta y si la IP está en la lista permitida.",
+          "El servidor respondió que la dirección no existe. Revisar la ruta, la versión de la API y el entorno.",
+          "El pedido llegó y el servidor falló. Enviar la hora y el identificador del pedido al dueño de la API.",
+          "La ruta existe, pero el puerto no responde. Revisar si la IP de origen está permitida en el firewall del cliente.",
+          "El nombre resuelve, pero el camino no llega. Revisar la ruta, el túnel y el acceso del usuario."
+        ]
       }
     },
     sound: "Sonido",
@@ -1223,109 +1495,173 @@ export const T = {
         "Punto"
       ]
     },
-    cv_p: "Busco puestos de nivel intermedio en infraestructura, gestión de accesos, nube, seguridad y soporte N2. Vivo en Blumenau, Brasil, y acepto trabajo remoto, híbrido o presencial.",
+    cv_p: "Analista de infraestructura con práctica en redes, integraciones con clientes, gestión de accesos, nube y seguridad. Trabajo desde el soporte N2 hasta la causa raíz y dejo el camino documentado y, cuando se puede, automatizado.",
     do_h: "Lo que hago",
     tl_h: "Herramientas",
     op: "Proyecto de código abierto",
     lb: [
       "Problema",
-      "Qué hice",
+      "Qué hago",
       "Decisión",
       "Resultado"
     ],
     ar: {
       seg: {
         h: "Seguridad",
-        g: "Por qué rechacé un software con IA.",
-        s: "Evalúo el software antes de habilitarlo, corrijo fallos en los equipos y controlo quién accede a qué.",
+        g: "Un software con IA quiere los datos fiscales. ¿Aprobar?",
+        s: "Evalúo el riesgo antes de liberar, protejo los equipos y controlo quién accede a qué.",
         do: [
           [
             "Riesgo de software",
-            "Cada programa nuevo pasa por una matriz de 42 puntos antes de entrar en la empresa."
-          ],
-          [
-            "Protección de portátiles",
-            "Corrección de fallos de cifrado, antivirus y firewall."
-          ],
-          [
-            "Navegación segura",
-            "Administración de Zscaler."
+            "Matriz de 42 puntos con pesos: protección de datos, uso de los datos por la IA, MFA, inicio único, certificaciones y registros."
           ],
           [
             "Acceso protegido",
-            "MFA, inicio de sesión único y permisos según la función de cada persona."
+            "MFA, inicio de sesión único, Acceso Condicional y permisos según la función."
+          ],
+          [
+            "Navegación y acceso remoto",
+            "Reglas de acceso en Zscaler por usuario, grupo y aplicación."
+          ],
+          [
+            "Protección de los equipos",
+            "Cifrado, antivirus, firewall y actualizaciones."
+          ],
+          [
+            "Equipos desconocidos",
+            "Cruzar lo que está en la red con el inventario para hallar lo que nadie gestiona."
+          ],
+          [
+            "Contraseñas del equipo",
+            "Bóveda de contraseñas, abierta solo a quien la necesita."
           ]
         ],
         tl: "Zscaler, Acceso Condicional, MFA, SSO, análisis de riesgo, LGPD"
       },
       red: {
         h: "Redes",
-        g: "Apagué el internet de la oficina a propósito.",
-        s: "Mantengo el Wi-Fi y los enlaces funcionando y sé cuándo algo falla antes del primer ticket.",
+        g: "El enlace principal cayó. ¿Cuánto tarda en volver?",
+        s: "Mantengo Wi-Fi y enlaces funcionando y quiero saber de la falla antes del primer ticket.",
         do: [
           [
             "Wi-Fi",
-            "Puntos de acceso, VLAN y sobrecarga, en UniFi y Ruijie Cloud."
+            "Puntos de acceso, canales y carga medida por radio."
+          ],
+          [
+            "Redes separadas",
+            "VLAN para computadoras, celulares, visitas e impresoras, sin que una vea a la otra."
           ],
           [
             "Enlaces de internet",
-            "Pruebas planificadas de cambio entre el enlace principal y el de respaldo."
+            "Pruebas planificadas de cambio entre el principal y la reserva, en ambos sentidos."
           ],
           [
             "Monitoreo",
-            "NOC creado en Python y Flask, con alertas e informes. Zabbix en implantación."
+            "Panel en Python y Flask, Grafana y Zabbix, con alerta solo cuando cambia la situación."
           ],
           [
-            "Conexión con clientes",
-            "Habilitación de IPs, validación de rutas y análisis de reglas de firewall."
+            "Informes",
+            "Incidentes por semana y por mes, para mostrar dónde falla más la red."
+          ],
+          [
+            "Proveedores",
+            "Cableado, señal y operadora, con prueba antes de aceptar el servicio."
           ]
         ],
         tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix (en implantación), Python, Flask"
       },
+      int: {
+        h: "Integraciones",
+        g: "¿401, 404 o puerto cerrado? Descubre dónde se detuvo.",
+        s: "Cuando el sistema del cliente no habla con el nuestro, encuentro dónde se detuvo y quién puede resolverlo.",
+        do: [
+          [
+            "Prueba por capas",
+            "DNS, ruta, puerto, certificado y respuesta de la API, siempre en ese orden."
+          ],
+          [
+            "Lectura del error",
+            "401 de credencial, 403 de permiso, 404 de dirección, 500 del servidor."
+          ],
+          [
+            "Liberación de acceso",
+            "IP de origen y destino, puertos, aplicaciones y usuarios en Zscaler y en el firewall."
+          ],
+          [
+            "Prueba con usuario",
+            "Confirmar con la cuenta correcta, en la red correcta, y no solo en el equipo de quien configuró."
+          ],
+          [
+            "Llamada con el cliente",
+            "Reunión con el equipo técnico del otro lado, con evidencia en pantalla en vez de opinión."
+          ],
+          [
+            "Registro",
+            "Lo pedido, liberado, probado y aprobado, para poder rehacer y deshacer."
+          ]
+        ],
+        tl: "TCP/IP, DNS, rutas, puertos, TLS, firewall, Zscaler, APIs REST, códigos HTTP, PowerShell, curl"
+      },
       nuv: {
         h: "Nube y accesos",
-        g: "Quien deja la empresa no deja accesos abiertos.",
-        s: "Gestiono cuentas, grupos y equipos desde la nube, del ingreso a la baja de cada persona.",
+        g: "La persona dejó la empresa. ¿Y su acceso?",
+        s: "Me ocupo de cuentas, grupos y equipos en la nube, de la entrada a la salida.",
         do: [
           [
             "Cuentas y grupos",
-            "Administración de Entra ID y Google Workspace."
+            "Entra ID y Google Workspace, con la cuenta creada una vez y replicada."
+          ],
+          [
+            "Entrada y salida",
+            "Guion con revisión punto por punto, de la creación a la baja."
           ],
           [
             "Equipos",
-            "Windows, macOS y Ubuntu en Intune, con aplicaciones habilitadas por grupo."
+            "Windows, macOS y Ubuntu en Intune, con aplicaciones liberadas por grupo."
+          ],
+          [
+            "Portal de aplicaciones",
+            "Cada persona instala solo lo que permite su grupo, sin abrir un ticket."
           ],
           [
             "Automatización",
-            "Script que terminó con la configuración manual y piloto de registro de los Mac."
+            "PowerShell y Microsoft Graph en lugar de configuración manual."
           ],
           [
             "Azure",
-            "Máquinas virtuales, a nivel básico."
+            "Máquinas virtuales, en nivel básico."
           ]
         ],
         tl: "Entra ID, Intune, Microsoft 365, Google Workspace, Active Directory, Microsoft Graph, PowerShell, Azure (básico)"
       },
       sup: {
         h: "Soporte",
-        g: "Fui el único de TI. Abre el portal de tickets y pruébalo.",
-        s: "Atiendo desde el primer contacto hasta la causa raíz y dejo el camino escrito para el equipo.",
+        g: "La cola se llenó. ¿Qué atender primero?",
+        s: "Atiendo del primer contacto a la causa raíz y dejo el camino escrito para el equipo.",
         do: [
           [
-            "Atención N1 y N2",
-            "Presencial y remota, con análisis del incidente hasta la causa raíz."
+            "Soporte N1 y N2",
+            "Presencial y remoto, hasta la causa raíz."
           ],
           [
-            "Tickets",
-            "Gestión de la cola en Zendesk y Jira."
+            "Cola de tickets",
+            "Formularios, categorías y prioridad en Zendesk y Jira."
+          ],
+          [
+            "Cambios planificados",
+            "Pedido, riesgo, aprobación, ventana, prueba y plan de vuelta."
           ],
           [
             "Documentación",
-            "Manuales y base de conocimiento en Confluence."
+            "Manuales y base de conocimiento que otra persona puede seguir."
           ],
           [
-            "TI de una industria",
-            "Servidores, equipos, Active Directory, copias de seguridad e impresión. Yo era el único del área."
+            "Servidores y copias",
+            "Windows, Linux, Active Directory, impresión, inventario y rutina de copias."
+          ],
+          [
+            "IA en el día a día",
+            "Bots y paneles que leen datos y avisan, con aprobación humana antes de actuar."
           ]
         ],
         tl: "Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence, SQL, Git"
@@ -1339,17 +1675,18 @@ export const T = {
     demo: "Apri la demo",
     skip: "Vai al contenuto",
     role: "Infrastruttura, accessi e sicurezza IT",
-    lead: "Mi occupo degli accessi, della rete e della sicurezza dei computer. Prima ero l’unico responsabile dell’IT in un’azienda industriale.",
+    lead: "Mi occupo di reti, integrazioni, accessi e sicurezza IT. Gli scenari di questo sito sono di fantasia e mostrano come lavoro.",
     hint: "Il mouse è la tua torcia.",
     hint2: "Trascina il dito di lato: è la torcia.",
     dn_h: "È caduto\ntutto.",
     dn_p: "E adesso, chi lo risolve?",
     dn_b: "Chiama Luigi",
-    sim: "Simulazione. Nessun dato reale dell’azienda.",
+    sim: "Scenario di fantasia. Nessun dato aziendale.",
     menu: "Menu",
     nav: [
       "Sicurezza",
       "Reti",
+      "Integrazioni",
       "Cloud",
       "Supporto",
       "Esperienza",
@@ -1357,54 +1694,58 @@ export const T = {
     ],
     cases: [
       [
-        "Gli account quando qualcuno entra o esce",
-        "Chi entra ha bisogno di account, gruppi e responsabile corretti. Chi esce non deve conservare alcun accesso.",
-        "Ho documentato la creazione degli account in Entra ID con PowerShell e Microsoft Graph e scritto i passaggi di uscita.",
-        "Ho controllato il codice prima di documentarlo, cercando falle di sicurezza e cosa succede se si ferma a metà.",
-        "Una procedura con verifica punto per punto che chiunque sia autorizzato nel team può seguire."
+        "La persona ha lasciato l'azienda. E il suo accesso?",
+        "Ana ha lasciato l'azienda alle 14. Ha posta, gruppi, licenze, file e sessioni aperte su due dispositivi.",
+        "Una procedura in ordine: bloccare l'account, chiudere le sessioni, togliere gruppi e licenze e passare i file al responsabile.",
+        "Il blocco viene prima della chiusura delle sessioni. Al contrario, potrebbe rientrare.",
+        "L'account viene riletto alla fine. Si chiude solo quando il controllo non trova accessi aperti."
       ],
       [
-        "Il pannello che sorveglia la rete",
-        "Il team doveva sapere che un punto Wi-Fi si era fermato prima che qualcuno aprisse un ticket.",
-        "Ho creato un NOC in Python e Flask che legge l’API degli apparati e mostra punti di accesso e linee.",
-        "Il sovraccarico si misura per radio, non per apparato, per evitare falsi allarmi. Nessuna azione sulla rete parte senza autorizzazione.",
-        "Il pannello è attivo 24 ore su 24 e il guasto appare sullo schermo del team."
+        "Il Wi-Fi è pieno o è caduto?",
+        "Un ufficio inventato scopre il guasto solo quando qualcuno apre un ticket.",
+        "Un pannello che legge la rete e mostra punti di accesso e linee.",
+        "Il carico si misura per radio, e il pannello non agisce mai da solo sulla rete.",
+        "Il guasto appare sullo schermo del team prima del primo ticket."
       ],
       [
-        "Perché ho bocciato un software con IA",
-        "Un reparto ha chiesto un sistema cloud con accesso ai dati fiscali dell’azienda.",
-        "Ho valutato le 42 voci della matrice di rischio e scritto il parere.",
-        "Non l’ho approvato con riserva perché mancavano accesso unico e MFA e chiedeva permessi eccessivi. Per la policy, questo significa bocciatura.",
-        "Rischio quasi tre volte oltre il limite, software bocciato e un elenco di ciò che il fornitore deve correggere per una nuova analisi."
+        "Un software con IA vuole i dati fiscali. Approvare?",
+        "Un reparto chiede un sistema cloud che legge fatture e usa l'IA. L'acquisto è quasi chiuso.",
+        "Matrice di rischio con 42 voci: dati personali, uso dei dati da parte dell'IA, accesso, registri e contratto.",
+        "Senza accesso unico e senza MFA non esiste approvazione con riserva. Sono voci critiche.",
+        "Respinto, con l'elenco di ciò che il fornitore deve correggere per una nuova analisi."
       ],
       [
-        "Ho spento internet in ufficio per provare la riserva",
-        "L’ufficio dipende da due linee internet e bisognava provare che una subentra quando l’altra si ferma.",
-        "Ho spento la linea principale in un test pianificato con il fornitore e misurato il passaggio.",
-        "L’ho ripetuto al contrario, perché ogni rete dell’ufficio usa una linea principale diversa.",
-        "La connessione è tornata in circa 10 secondi. Ora il team può ripetere il test da solo."
+        "La linea principale è caduta in piena giornata. E adesso?",
+        "L'ufficio dipende da due linee internet, e nessuno sa se la riserva subentra davvero.",
+        "Un test pianificato: avvisare i reparti, staccare la linea principale, misurare il cambio e tornare.",
+        "Ripetere al contrario. Provare un solo lato non dimostra che il ritorno funzioni.",
+        "In questa simulazione la riserva subentra in 10 secondi, e i passaggi restano scritti per il team."
       ]
     ],
     skills: [
       [
-        "Supporto di 1º e 2º livello",
-        "Windows, Linux, macOS, Windows Server, Zendesk, Jira, Confluence"
+        "Reti e integrazioni",
+        "TCP/IP, DNS, rotte, porte, firewall, VLAN, VPN, Zscaler, API REST, codici HTTP, UniFi, Ruijie Cloud"
+      ],
+      [
+        "Sicurezza",
+        "Zscaler, Accesso Condizionale, MFA, SSO, analisi del rischio software, LGPD"
       ],
       [
         "Cloud e accessi",
         "Entra ID, Intune, Microsoft 365, Google Workspace, Active Directory, Microsoft Graph, Azure (macchine virtuali, base)"
       ],
       [
-        "Sicurezza",
-        "Zscaler, Accesso condizionale, MFA, SSO, analisi del rischio, LGPD"
-      ],
-      [
         "Automazione",
         "Python, Flask, PowerShell, Shell, API REST, SQL, Git"
       ],
       [
-        "Monitoraggio e reti",
-        "NOC, UniFi, Ruijie Cloud, Grafana, Zabbix (in fase di avvio), TCP/IP, firewall, VLAN, connessioni con i clienti"
+        "Monitoraggio",
+        "NOC, Grafana, Zabbix, avvisi e report"
+      ],
+      [
+        "Supporto N1 e N2",
+        "Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence"
       ]
     ],
     pj_h: "Progetti",
@@ -1467,6 +1808,18 @@ export const T = {
           "Il dominio ha SPF e DMARC, per fermare le email false a nome del sito.",
           "La pagina non si apre dentro un’altra, un trucco comune per rubare clic."
         ]
+      ],
+      [
+        "Diagnosi di integrazione",
+        "Il cliente dice che non si collega. Il test segue un ordine, si ferma su ciò che non va e dice con chi parlare.",
+        "DNS, rotte, porte, TLS, HTTP, JavaScript",
+        null,
+        null,
+        [
+          "Prova la rete prima dell'API. Un 401 dimostra già che rete e porta funzionano.",
+          "401 è la credenziale, 403 è il permesso e 404 è l'indirizzo. Ognuno ha un responsabile diverso.",
+          "Una porta che non risponde di solito è il firewall. Una porta rifiutata di solito è un servizio fermo."
+        ]
       ]
     ],
     code: "Vedi il codice",
@@ -1475,37 +1828,37 @@ export const T = {
     jobs: [
       [
         "Analista di Infrastruttura Jr",
-        "Paytrack, Blumenau",
+        "Azienda di software, Blumenau",
         "Da marzo 2026 a oggi",
-        "Azienda software. Lavoro nel team di infrastruttura, all’interno dell’area Sicurezza.",
+        "Lavoro sull'infrastruttura, nell'area Sicurezza.",
         [
           [
-            "Identità e accessi",
-            "Amministrazione di Entra ID e Google Workspace: account, gruppi, permessi e MFA, dall’ingresso all’uscita."
-          ],
-          [
-            "Computer",
-            "Windows, macOS e Ubuntu in Intune, con le app rese disponibili per gruppo. Uno script che ha eliminato la configurazione manuale e il pilota per i Mac."
-          ],
-          [
-            "Sicurezza",
-            "Amministrazione di Zscaler, analisi del rischio dei software e correzione di problemi di crittografia, antivirus e firewall sui portatili."
+            "Integrazione con i clienti",
+            "Chiamate tecniche con il team del cliente, apertura di IP, test di porta, rotta e utente e lettura degli errori API."
           ],
           [
             "Reti",
-            "UniFi e Ruijie Cloud ogni giorno: punti di accesso, VLAN, sovraccarico del Wi-Fi e test di passaggio tra le linee."
+            "Wi-Fi, VLAN, linee internet e test di passaggio tra principale e riserva."
+          ],
+          [
+            "Sicurezza",
+            "Accesso sicuro con Zscaler, valutazione del rischio software e protezione dei computer."
+          ],
+          [
+            "Identità e accessi",
+            "Account, gruppi, permessi e MFA in Entra ID e Google Workspace, dall'ingresso all'uscita."
+          ],
+          [
+            "Computer",
+            "Windows, macOS e Ubuntu con Intune, con applicazioni rilasciate per gruppo."
           ],
           [
             "Monitoraggio",
-            "NOC creato in Python e Flask, con avvisi e report. Confronta i dispositivi in rete con Intune per trovare quelli che l’azienda non gestisce. Zabbix in fase di avvio."
-          ],
-          [
-            "Connessione con i clienti",
-            "Abilitazione di IP, verifica delle rotte e analisi delle regole firewall con il team Integrazione."
+            "Pannelli, avvisi e report di rete con Python, Grafana e Zabbix."
           ],
           [
             "Processi",
-            "Manuali, base di conoscenza in Confluence, modifiche pianificate e gestione dei ticket in Zendesk e Jira."
+            "Modifiche pianificate, manuali, base di conoscenza e gestione della coda dei ticket."
           ]
         ]
       ],
@@ -1573,8 +1926,8 @@ export const T = {
       ]
     ],
     ct_h: "Contatti",
-    ct_p: "Vuoi sapere di più su un progetto o parlare di infrastruttura e sicurezza? Scrivimi. Vivo a Blumenau, in Brasile.",
-    who: "Analista di infrastruttura in Paytrack, a Blumenau, in Brasile",
+    ct_p: "Vuoi parlare di un progetto o di infrastruttura e sicurezza? Scrivimi.",
+    who: "Analista di infrastruttura a Blumenau, Brasile",
     mail: "Email",
     light: "Spegni la luce e usa la torcia",
     run: {
@@ -1631,6 +1984,37 @@ export const T = {
         yes: "Sì",
         nao: "No",
         on: "Attiva"
+      },
+      dg: {
+        h: "Cosa ha segnalato il cliente?",
+        b: "Prova la connessione",
+        it: [
+          "Errore 401",
+          "Errore 403",
+          "Errore 404",
+          "Errore 500",
+          "Nessuna risposta",
+          "La rete non arriva"
+        ],
+        st: [
+          "DNS",
+          "Rotta",
+          "Porta 443",
+          "Certificato",
+          "API"
+        ],
+        ok: "a posto",
+        no: "si è fermato qui",
+        nt: "non provato",
+        pr: "Scegli un errore e avvia il test.",
+        r: [
+          "Rete e porta sono a posto. L'API ha rifiutato la credenziale. Controllare chiave, scadenza e se è quella di questo ambiente.",
+          "La credenziale è valida, ma senza permesso. Controllare il profilo dell'account e se l'IP è nella lista consentita.",
+          "Il server risponde che l'indirizzo non esiste. Controllare percorso, versione dell'API e ambiente.",
+          "La richiesta è arrivata e il server ha fallito. Inviare ora e identificativo della richiesta al proprietario dell'API.",
+          "La rotta esiste, ma la porta non risponde. Controllare se l'IP di origine è consentito nel firewall del cliente.",
+          "Il nome si risolve, ma il percorso non arriva. Controllare la rotta, il tunnel e l'accesso dell'utente."
+        ]
       }
     },
     sound: "Suono",
@@ -1667,81 +2051,137 @@ export const T = {
         "Punto"
       ]
     },
-    cv_p: "Cerco ruoli di livello intermedio in infrastruttura, gestione degli accessi, cloud, sicurezza e supporto di secondo livello. Vivo a Blumenau, in Brasile, e accetto lavoro da remoto, ibrido o in sede.",
+    cv_p: "Analista di infrastruttura con pratica in reti, integrazioni con i clienti, gestione degli accessi, cloud e sicurezza. Lavoro dal supporto N2 fino alla causa radice e lascio il percorso documentato e, quando possibile, automatizzato.",
     do_h: "Cosa faccio",
     tl_h: "Strumenti",
     op: "Progetto open source",
     lb: [
       "Problema",
-      "Cosa ho fatto",
+      "Cosa faccio",
       "Decisione",
       "Risultato"
     ],
     ar: {
       seg: {
         h: "Sicurezza",
-        g: "Perché ho bocciato un software con l’IA.",
-        s: "Valuto il software prima di autorizzarlo, correggo i punti deboli dei computer e controllo chi accede a cosa.",
+        g: "Un software con IA vuole i dati fiscali. Approvare?",
+        s: "Valuto il rischio prima del rilascio, proteggo i computer e controllo chi accede a cosa.",
         do: [
           [
-            "Rischio del software",
-            "Ogni nuovo programma passa da una matrice di 42 voci prima di entrare in azienda."
-          ],
-          [
-            "Protezione dei portatili",
-            "Correzione di problemi di crittografia, antivirus e firewall."
-          ],
-          [
-            "Navigazione sicura",
-            "Amministrazione di Zscaler."
+            "Rischio software",
+            "Matrice di 42 voci con pesi: protezione dei dati, uso dei dati da parte dell'IA, MFA, accesso unico, certificazioni e registri."
           ],
           [
             "Accesso protetto",
-            "MFA, accesso unico e permessi in base al ruolo di ogni persona."
+            "MFA, accesso unico, Accesso Condizionale e permessi in base al ruolo."
+          ],
+          [
+            "Navigazione e accesso remoto",
+            "Regole di accesso in Zscaler per utente, gruppo e applicazione."
+          ],
+          [
+            "Protezione dei computer",
+            "Cifratura, antivirus, firewall e aggiornamenti."
+          ],
+          [
+            "Dispositivi sconosciuti",
+            "Confrontare ciò che è in rete con l'inventario, per trovare ciò che nessuno gestisce."
+          ],
+          [
+            "Password del team",
+            "Cassaforte delle password, aperta solo a chi ne ha bisogno."
           ]
         ],
         tl: "Zscaler, Accesso condizionale, MFA, SSO, analisi del rischio, LGPD"
       },
       red: {
         h: "Reti",
-        g: "Ho spento internet in ufficio apposta.",
-        s: "Tengo attivi Wi-Fi e linee internet e so quando qualcosa si ferma prima del primo ticket.",
+        g: "La linea principale è caduta. Quanto manca al ritorno?",
+        s: "Tengo in funzione Wi-Fi e linee e voglio sapere del guasto prima del primo ticket.",
         do: [
           [
             "Wi-Fi",
-            "Punti di accesso, VLAN e sovraccarico, su UniFi e Ruijie Cloud."
+            "Punti di accesso, canali e carico misurato per radio."
+          ],
+          [
+            "Reti separate",
+            "VLAN per computer, telefoni, ospiti e stampanti, senza che una veda l'altra."
           ],
           [
             "Linee internet",
-            "Test pianificati di passaggio tra la linea principale e la riserva."
+            "Test pianificati di passaggio tra principale e riserva, nei due sensi."
           ],
           [
             "Monitoraggio",
-            "NOC creato in Python e Flask, con avvisi e report. Zabbix in fase di avvio."
+            "Pannello in Python e Flask, Grafana e Zabbix, con avviso solo quando la situazione cambia."
           ],
           [
-            "Connessione con i clienti",
-            "Abilitazione di IP, verifica delle rotte e analisi delle regole firewall."
+            "Report",
+            "Incidenti per settimana e per mese, per mostrare dove la rete cede di più."
+          ],
+          [
+            "Fornitori",
+            "Cablaggio, segnale e operatore, con test prima di accettare il lavoro."
           ]
         ],
         tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix (in fase di avvio), Python, Flask"
       },
+      int: {
+        h: "Integrazioni",
+        g: "401, 404 o porta chiusa? Scopri dove si è fermato.",
+        s: "Quando il sistema del cliente non parla con il nostro, trovo dove si è fermato e chi può risolvere.",
+        do: [
+          [
+            "Test a livelli",
+            "DNS, rotta, porta, certificato e risposta dell'API, sempre in quest'ordine."
+          ],
+          [
+            "Lettura dell'errore",
+            "401 credenziale, 403 permesso, 404 indirizzo, 500 server."
+          ],
+          [
+            "Apertura degli accessi",
+            "IP di origine e destinazione, porte, applicazioni e utenti in Zscaler e nel firewall."
+          ],
+          [
+            "Test con l'utente",
+            "Confermare con l'account giusto, nella rete giusta, e non solo sul computer di chi ha configurato."
+          ],
+          [
+            "Chiamata con il cliente",
+            "Riunione con il team tecnico dall'altra parte, con prove sullo schermo invece di opinioni."
+          ],
+          [
+            "Registro",
+            "Cosa è stato chiesto, aperto, provato e approvato, per poter rifare e annullare."
+          ]
+        ],
+        tl: "TCP/IP, DNS, rotte, porte, TLS, firewall, Zscaler, API REST, codici HTTP, PowerShell, curl"
+      },
       nuv: {
         h: "Cloud e accessi",
-        g: "Chi lascia l’azienda non lascia accessi aperti.",
-        s: "Gestisco account, gruppi e computer dal cloud, dall’ingresso all’uscita di ogni persona.",
+        g: "La persona ha lasciato l'azienda. E il suo accesso?",
+        s: "Mi occupo di account, gruppi e computer nel cloud, dall'ingresso all'uscita.",
         do: [
           [
             "Account e gruppi",
-            "Amministrazione di Entra ID e Google Workspace."
+            "Entra ID e Google Workspace, con l'account creato una volta e replicato."
+          ],
+          [
+            "Ingresso e uscita",
+            "Procedura controllata voce per voce, dalla creazione alla chiusura."
           ],
           [
             "Computer",
-            "Windows, macOS e Ubuntu in Intune, con le app rese disponibili per gruppo."
+            "Windows, macOS e Ubuntu in Intune, con applicazioni rilasciate per gruppo."
+          ],
+          [
+            "Portale delle applicazioni",
+            "Ognuno installa solo ciò che il suo gruppo permette, senza aprire ticket."
           ],
           [
             "Automazione",
-            "Uno script che ha eliminato la configurazione manuale e il pilota per i Mac."
+            "PowerShell e Microsoft Graph al posto della configurazione manuale."
           ],
           [
             "Azure",
@@ -1752,24 +2192,32 @@ export const T = {
       },
       sup: {
         h: "Supporto",
-        g: "Ero l’unico dell’IT. Apri il portale dei ticket e provalo.",
-        s: "Seguo il problema dal primo contatto alla causa e lascio la strada scritta per il team.",
+        g: "La coda è piena. Da dove si comincia?",
+        s: "Seguo il ticket dal primo contatto alla causa radice e lascio il percorso scritto per il team.",
         do: [
           [
-            "1º e 2º livello",
-            "In sede e da remoto, con analisi dell’incidente fino alla causa."
+            "Supporto N1 e N2",
+            "In sede e da remoto, fino alla causa radice."
           ],
           [
-            "Ticket",
-            "Gestione della coda in Zendesk e Jira."
+            "Coda dei ticket",
+            "Moduli, categorie e priorità in Zendesk e Jira."
+          ],
+          [
+            "Modifiche pianificate",
+            "Richiesta, rischio, approvazione, finestra, test e piano di ritorno."
           ],
           [
             "Documentazione",
-            "Manuali e base di conoscenza in Confluence."
+            "Manuali e base di conoscenza che un'altra persona riesce a seguire."
           ],
           [
-            "IT di un’azienda industriale",
-            "Server, postazioni, Active Directory, backup e stampa. Ero l’unico del reparto."
+            "Server e backup",
+            "Windows, Linux, Active Directory, stampa, inventario e copie di sicurezza."
+          ],
+          [
+            "IA nel lavoro",
+            "Bot e pannelli che leggono dati e avvisano, con approvazione umana prima di agire."
           ]
         ],
         tl: "Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence, SQL, Git"

@@ -2,16 +2,19 @@
 
 **Ver no ar: [luigibertoldi.com.br](https://luigibertoldi.com.br)**
 
-Sou analista de infraestrutura em Blumenau (SC) e trabalho com segurança, redes, nuvem e suporte. Este site mostra o que faço em cada uma dessas áreas, com casos reais e projetos para testar.
+Sou analista de infraestrutura em Blumenau (SC) e trabalho com segurança, redes, integrações, nuvem e suporte. Este site mostra o que faço em cada área, com projetos para testar.
+
+Os cenários são fictícios. O método é o que uso no dia a dia, sem nenhum dado de empresa.
 
 ![Corredor de um data center às escuras, com um letreiro de LED vermelho escrito "Caiu tudo."](capa.jpg)
 
 ## Como funciona
 
-O site abre no meio de um apagão, dentro de um data center. O mouse vira lanterna e a página pergunta quem resolve. Ao chamar, a luz volta e aparecem as quatro áreas. Todas seguem a mesma ordem: um caso, o que eu faço, as ferramentas e um projeto.
+O site abre no meio de um apagão, dentro de um data center. O mouse vira lanterna e a página pergunta quem resolve. Ao chamar, a luz volta e aparecem as cinco áreas, cada uma com um cenário ou projeto para testar, o que eu faço e as ferramentas.
 
 - **Segurança:** um rack tem 42 posições e a matriz de risco tem 42 itens. As duas que reprovaram ficam vermelhas. Um botão confere, na hora, as proteções do próprio site.
 - **Redes:** o corredor apaga, o letreiro conta 10 segundos e a luz passa dos cabos laranja para os azuis.
+- **Integrações:** escolha o erro que o cliente relatou (401, 403, 404, porta sem resposta) e veja em que camada a conexão parou.
 - **Nuvem:** a porta de vidro fecha quando o acesso de uma pessoa inventada é encerrado.
 - **Suporte:** o portal de chamados abre dentro da página.
 

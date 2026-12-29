@@ -241,3 +241,73 @@ export function secDemo(l) {
   box.append(ul, b);
   return box;
 }
+
+/* diagnostico de integracao: testa em camadas e para na primeira que falha.
+   Cada erro para em uma camada: 0 DNS, 1 rota, 2 porta, 3 certificado, 4 API */
+const STOP = [4, 4, 4, 4, 2, 1],
+  CODE = ["401 Unauthorized", "403 Forbidden", "404 Not Found", "500 Internal Server Error", "TCP timeout", "10.0.0.0/8 ?"],
+  GOOD = ["api.exemplo.com = 203.0.113.10", "3 ms", "TCP 443", "TLS 1.3", ""];
+export function intDemo(l) {
+  const w = T[l].w.dg,
+    box = el("div", "demo int"),
+    set = el("fieldset"),
+    ul = el("ul"),
+    out = el("p", "sum", w.pr);
+  let pick = 0;
+  set.append(el("legend", "", w.h));
+  w.it.forEach((x, i) => {
+    const lab = el("label"),
+      r = el("input");
+    Object.assign(r, { type: "radio", name: "erro", value: i, checked: !i });
+    r.onchange = () => {
+      pick = i;
+      clear();
+    };
+    lab.append(r, el("span", "", x));
+    set.append(lab);
+  });
+  const rows = w.st.map((x) => {
+    const li = el("li"),
+      v = el("span"),
+      s = el("strong");
+    li.append(el("b", "", x), v, s);
+    ul.append(li);
+    return [li, v, s];
+  });
+  const clear = () => {
+    stopDemos.int?.();
+    rows.forEach(([li, v, s]) => {
+      li.className = "";
+      v.textContent = "";
+      s.textContent = w.nt;
+    });
+    out.textContent = w.pr;
+    b.disabled = false;
+  };
+  const b = btn(w.b, () => {
+    clear();
+    b.disabled = true;
+    const k = pick;
+    let off = false;
+    stopDemos.int = () => (off = true);
+    for (let i = 0; i <= STOP[k]; i++)
+      later(
+        () => {
+          if (off) return;
+          const [li, v, s] = rows[i],
+            bad = i === STOP[k];
+          li.className = bad ? "ruim" : "ok";
+          v.textContent = bad ? CODE[k] : GOOD[i];
+          s.textContent = bad ? w.no : w.ok;
+          if (!bad) return;
+          out.textContent = w.r[k];
+          b.disabled = false;
+        },
+        250 + i * 450,
+      );
+  });
+  out.setAttribute("role", "status");
+  box.append(set, b, ul, out);
+  clear();
+  return box;
+}
