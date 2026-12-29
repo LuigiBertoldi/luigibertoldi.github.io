@@ -34,17 +34,30 @@ for (const f of ["corredor.bin", "luz.webp", "corredor.webp"]) writeFileSync(`as
 
 // Dados para buscadores: so o que ja esta escrito no site.
 const person = {
-  "@context": "https://schema.org",
   "@type": "Person",
+  "@id": "https://luigibertoldi.com.br/#luigi",
   name: "Luigi Bertoldi",
+  givenName: "Luigi",
+  familyName: "Bertoldi",
+  alternateName: "Luigi Giovanni Bertoldi",
+  description: "Analista de infraestrutura de TI em Blumenau, Santa Catarina, Brasil.",
   jobTitle: T.pt.jobs[0][0],
   url: "https://luigibertoldi.com.br/",
   image: "https://luigibertoldi.com.br/capa.jpg",
   worksFor: { "@type": "Organization", name: "Paytrack" },
   address: { "@type": "PostalAddress", addressLocality: "Blumenau", addressRegion: "SC", addressCountry: "BR" },
   knowsLanguage: ["pt", "it", "en", "es"],
-  knowsAbout: T.pt.skills.flatMap((s) => s[1].split(", ")),
+  knowsAbout: T.pt.skills.flatMap((s) => s[1].split(/, (?![^(]*\))/)),
   sameAs: ["https://www.linkedin.com/in/luigibertoldi", "https://github.com/LuigiBertoldi"],
+};
+/* diz ao buscador que esta pagina e o perfil dessa pessoa, para nao confundir com nomes parecidos */
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": "https://luigibertoldi.com.br/#site", url: "https://luigibertoldi.com.br/", name: "Luigi Bertoldi", inLanguage: "pt-BR", publisher: { "@id": person["@id"] } },
+    { "@type": "ProfilePage", "@id": "https://luigibertoldi.com.br/#pagina", url: "https://luigibertoldi.com.br/", name: "Luigi Bertoldi, analista de infraestrutura de TI", isPartOf: { "@id": "https://luigibertoldi.com.br/#site" }, mainEntity: { "@id": person["@id"] } },
+    person,
+  ],
 };
 
 /* as quatro areas tem sempre a mesma forma: resumo, caso, o que faço, ferramentas e um projeto */
@@ -96,7 +109,7 @@ const fill = (html) =>
     .replace(/data-p="([\w.]+)"><\/(\w+)/g, (m, k, tag) => `data-p="${k}">${at(k)}</${tag}`);
 
 const html = fill(readFileSync("src/page.html", "utf8"))
-  .replace("__LD__", () => JSON.stringify(person))
+  .replace("__LD__", () => JSON.stringify(ld))
   .replace("__CSS__", () => readFileSync("src/style.css", "utf8"))
   .replaceAll("__FONT__", asset(readFileSync(font), "archivo", "woff2"))
   .replace("__PHOTO__", asset(readFileSync(`src/${photo}`), "luigi", photo.split(".").pop()))
