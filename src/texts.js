@@ -347,6 +347,7 @@ export const T = {
     ar: {
       seg: {
         h: "Segurança",
+        g: "Por que reprovei um software com IA.",
         s: "Avalio software antes de liberar, corrijo falhas nos computadores e controlo quem acessa o quê.",
         do: [
           [
@@ -370,6 +371,7 @@ export const T = {
       },
       red: {
         h: "Redes",
+        g: "Desliguei a internet do escritório de propósito.",
         s: "Mantenho Wi-Fi e links funcionando e sei quando algo cai antes do primeiro chamado.",
         do: [
           [
@@ -393,6 +395,7 @@ export const T = {
       },
       nuv: {
         h: "Nuvem e acessos",
+        g: "Quem sai da empresa não deixa acesso aberto.",
         s: "Cuido de contas, grupos e computadores pela nuvem, da entrada ao desligamento de cada pessoa.",
         do: [
           [
@@ -416,6 +419,7 @@ export const T = {
       },
       sup: {
         h: "Suporte",
+        g: "Já fui o único da TI. Abra o portal de chamados e teste.",
         s: "Atendo do primeiro contato à causa raiz e deixo o caminho escrito para o time.",
         do: [
           [
@@ -788,6 +792,7 @@ export const T = {
     ar: {
       seg: {
         h: "Security",
+        g: "Why I turned down an AI tool.",
         s: "I review software before it is allowed in, fix weak spots on computers and control who can access what.",
         do: [
           [
@@ -811,6 +816,7 @@ export const T = {
       },
       red: {
         h: "Networks",
+        g: "I cut the office internet on purpose.",
         s: "I keep Wi-Fi and internet links running, and I know something is down before the first ticket.",
         do: [
           [
@@ -834,6 +840,7 @@ export const T = {
       },
       nuv: {
         h: "Cloud and access",
+        g: "When someone leaves, no access stays open.",
         s: "I manage accounts, groups and computers from the cloud, from each person’s first day to their last.",
         do: [
           [
@@ -857,6 +864,7 @@ export const T = {
       },
       sup: {
         h: "Support",
+        g: "I used to be the whole IT team. Open the ticket portal and try it.",
         s: "I follow a problem from first contact to root cause, and write down the way for the team.",
         do: [
           [
@@ -1228,6 +1236,7 @@ export const T = {
     ar: {
       seg: {
         h: "Seguridad",
+        g: "Por qué rechacé un software con IA.",
         s: "Evalúo el software antes de habilitarlo, corrijo fallos en los equipos y controlo quién accede a qué.",
         do: [
           [
@@ -1251,6 +1260,7 @@ export const T = {
       },
       red: {
         h: "Redes",
+        g: "Apagué el internet de la oficina a propósito.",
         s: "Mantengo el Wi-Fi y los enlaces funcionando y sé cuándo algo falla antes del primer ticket.",
         do: [
           [
@@ -1274,6 +1284,7 @@ export const T = {
       },
       nuv: {
         h: "Nube y accesos",
+        g: "Quien deja la empresa no deja accesos abiertos.",
         s: "Gestiono cuentas, grupos y equipos desde la nube, del ingreso a la baja de cada persona.",
         do: [
           [
@@ -1297,6 +1308,7 @@ export const T = {
       },
       sup: {
         h: "Soporte",
+        g: "Fui el único de TI. Abre el portal de tickets y pruébalo.",
         s: "Atiendo desde el primer contacto hasta la causa raíz y dejo el camino escrito para el equipo.",
         do: [
           [
@@ -1668,6 +1680,7 @@ export const T = {
     ar: {
       seg: {
         h: "Sicurezza",
+        g: "Perché ho bocciato un software con l’IA.",
         s: "Valuto il software prima di autorizzarlo, correggo i punti deboli dei computer e controllo chi accede a cosa.",
         do: [
           [
@@ -1691,6 +1704,7 @@ export const T = {
       },
       red: {
         h: "Reti",
+        g: "Ho spento internet in ufficio apposta.",
         s: "Tengo attivi Wi-Fi e linee internet e so quando qualcosa si ferma prima del primo ticket.",
         do: [
           [
@@ -1714,6 +1728,7 @@ export const T = {
       },
       nuv: {
         h: "Cloud e accessi",
+        g: "Chi lascia l’azienda non lascia accessi aperti.",
         s: "Gestisco account, gruppi e computer dal cloud, dall’ingresso all’uscita di ogni persona.",
         do: [
           [
@@ -1737,6 +1752,7 @@ export const T = {
       },
       sup: {
         h: "Supporto",
+        g: "Ero l’unico dell’IT. Apri il portale dei ticket e provalo.",
         s: "Seguo il problema dal primo contatto alla causa e lascio la strada scritta per il team.",
         do: [
           [

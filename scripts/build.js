@@ -97,7 +97,7 @@ ${
         </div>
         ${project(projeto)}
       </section>`;
-const home = AREAS.map(({ id }) => `              <a href="#${id}">${t(`ar.${id}.h`, "b")}${t(`ar.${id}.s`, "span")}</a>`).join("\n");
+const home = AREAS.map(({ id }) => `              <a href="#${id}">${t(`ar.${id}.h`, "b")}${t(`ar.${id}.g`, "span")}</a>`).join("\n");
 
 // O texto em portugues ja vai escrito no HTML, para buscadores e leitores sem JavaScript.
 const at = (path) => path.split(".").reduce((o, k) => o?.[k], T.pt) ?? "";
