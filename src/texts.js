@@ -455,7 +455,7 @@ export const T = {
             "Cabeamento, sinal e operadora, com teste antes de aceitar o serviço."
           ]
         ],
-        tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix (em implantação), Python, Flask"
+        tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix, Python, Flask"
       },
       int: {
         h: "Integrações",
@@ -1012,7 +1012,7 @@ export const T = {
             "Cabling, signal and carrier, tested before the work is accepted."
           ]
         ],
-        tl: "UniFi, Ruijie Cloud, TCP/IP, VLANs, firewalls, Grafana, Zabbix (being rolled out), Python, Flask"
+        tl: "UniFi, Ruijie Cloud, TCP/IP, VLANs, firewalls, Grafana, Zabbix, Python, Flask"
       },
       int: {
         h: "Integrations",
@@ -1568,7 +1568,7 @@ export const T = {
             "Cableado, señal y operadora, con prueba antes de aceptar el servicio."
           ]
         ],
-        tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix (en implantación), Python, Flask"
+        tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix, Python, Flask"
       },
       int: {
         h: "Integraciones",
@@ -2124,7 +2124,7 @@ export const T = {
             "Cablaggio, segnale e operatore, con test prima di accettare il lavoro."
           ]
         ],
-        tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix (in fase di avvio), Python, Flask"
+        tl: "UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix, Python, Flask"
       },
       int: {
         h: "Integrazioni",
