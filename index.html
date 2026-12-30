@@ -43,7 +43,7 @@
       {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://luigibertoldi.com.br/#site","url":"https://luigibertoldi.com.br/","name":"Luigi Bertoldi","inLanguage":"pt-BR","publisher":{"@id":"https://luigibertoldi.com.br/#luigi"}},{"@type":"ProfilePage","@id":"https://luigibertoldi.com.br/#pagina","url":"https://luigibertoldi.com.br/","name":"Luigi Bertoldi, analista de infraestrutura de TI","isPartOf":{"@id":"https://luigibertoldi.com.br/#site"},"mainEntity":{"@id":"https://luigibertoldi.com.br/#luigi"}},{"@type":"Person","@id":"https://luigibertoldi.com.br/#luigi","name":"Luigi Bertoldi","givenName":"Luigi","familyName":"Bertoldi","alternateName":"Luigi Giovanni Bertoldi","description":"Analista de infraestrutura de TI em Blumenau, Santa Catarina, Brasil.","jobTitle":"Analista de Infraestrutura Jr","url":"https://luigibertoldi.com.br/","image":"https://luigibertoldi.com.br/capa.jpg","address":{"@type":"PostalAddress","addressLocality":"Blumenau","addressRegion":"SC","addressCountry":"BR"},"knowsLanguage":["pt","it","en","es"],"knowsAbout":["TCP/IP","DNS","rotas","portas","firewall","VLAN","VPN","Zscaler","APIs REST","códigos HTTP","UniFi","Ruijie Cloud","Zscaler","Acesso Condicional","MFA","SSO","análise de risco de software","LGPD","Entra ID","Intune","Microsoft 365","Google Workspace","Active Directory","Microsoft Graph","Azure (máquinas virtuais, básico)","Python","Flask","PowerShell","Shell","APIs REST","SQL","Git","NOC","Grafana","Zabbix","alertas e relatórios","Windows","Windows Server","Linux","macOS","Zendesk","Jira","Confluence"],"sameAs":["https://www.linkedin.com/in/luigibertoldi","https://github.com/LuigiBertoldi"]}]}
     </script>
     <link rel="preload" href="assets/archivo-e3a28ead.woff2" as="font" type="font/woff2" crossorigin />
-    <script src="assets/app-50569642.js" defer></script>
+    <script src="assets/app-51e5e0dd.js" defer></script>
     <style>
 @font-face {
   font-family: "Archivo Variable";
@@ -559,17 +559,8 @@ body:not(.no3d) #h1 {
 .caso dt {
   color: var(--amber);
 }
-.abre.cheia {
-  display: block;
-  min-height: 0;
-  background: var(--paper);
-}
-.abre.cheia .bd {
-  padding-bottom: 0;
-}
 .faz,
-.area > .pj,
-.cheia > .pj {
+.area > .pj {
   background: var(--paper);
   padding: clamp(40px, 5vw, 80px) var(--pad) 0;
 }
@@ -898,9 +889,6 @@ input[type="range"] {
   background: #16242e;
   color: #fff;
 }
-#int .faz {
-  padding-bottom: clamp(72px, 9vw, 150px);
-}
 .portal iframe {
   display: block;
   width: 100%;
@@ -1033,30 +1021,6 @@ input[type="range"] {
     display: flex;
     flex-direction: column;
     min-height: 0;
-  }
-  .win {
-    order: -1;
-    height: calc(104px + 38svh);
-  }
-  .no3d .win {
-    height: calc(104px + 24svh);
-  }
-  .abre .bd {
-    padding: 28px var(--pad) 8px;
-  }
-  .abre.cheia .bd {
-    padding-top: 136px;
-  }
-  /* o botao fica colado na cena que ele mexe */
-  .caso {
-    display: contents;
-  }
-  .caso h3 {
-    margin-top: 30px;
-  }
-  .abre .sim {
-    order: -1;
-    margin: 0 0 30px;
   }
   .caso dl div {
     grid-template-columns: 1fr;
@@ -1215,73 +1179,645 @@ input[type="range"] {
   }
 }
 
-/* tela larga: o texto fica numa coluna e o corredor anda ao lado, do comeco ao fim */
-@media (min-aspect-ratio: 1/1) {
-  .hero {
-    margin-bottom: 60svh;
-  }
-  .area,
-  .solid {
-    width: 56%;
-  }
-  .abre,
-  .abre.cheia {
-    display: block;
-    min-height: 0;
-  }
-  .win {
-    display: none;
-  }
-  .abre .bd {
-    min-height: 100svh;
-    padding-right: 4vw;
-  }
-  .abre.cheia .bd {
-    min-height: 0;
-  }
-  .faz,
-  .area > .pj,
-  .cheia > .pj,
-  .solid {
-    padding-right: 4vw;
-  }
-  .faz dl {
-    grid-template-columns: 1fr 1fr;
-    gap: 26px 3vw;
-  }
-  .pj {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .area h2 {
-    font-size: clamp(44px, 4.4vw, 84px);
-  }
-  #jobs article {
-    grid-template-columns: 1fr;
-  }
-  #jobs dl {
-    gap: 18px 2.4vw;
-  }
-  #ab {
-    grid-template-columns: 0.62fr 1fr;
-    gap: 32px 3vw;
-  }
+.pj pre b {
+  font-weight: inherit;
+  color: #5fd596;
 }
-@media (min-aspect-ratio: 1/1) and (max-width: 1100px) {
-  .area,
-  .solid {
-    width: 64%;
-  }
+.pj pre s {
+  text-decoration: none;
+  color: var(--bad);
+}
+/* o caminho de uma integracao: seis pontos, o sinal da falha e quem resolve */
+.cam ol {
+  list-style: none;
+  margin: 26px 0 clamp(32px, 6svh, 64px);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.cam li {
+  position: relative;
+  padding: 30px 18px 0 0;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  line-height: 1.35;
+}
+.cam li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #5fd596;
+}
+.cam li:last-child::before {
+  display: none;
+}
+.cam li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #5fd596;
+}
+.cam b {
+  font-size: 21px;
+}
+.cam span {
+  font-size: 17px;
+}
+.cam em {
+  font-style: normal;
+  font-size: 16px;
+  color: var(--amber);
+}
+.abre .txt {
+  margin-top: clamp(24px, 3.4svh, 44px);
+}
+.abre .txt p {
+  margin-top: 12px;
+}
+.abre .txt .op {
+  margin: 0 0 6px;
+  color: var(--amber);
+  font-weight: 600;
+  font-size: 16px;
+}
+.abre .txt ul {
+  margin-top: 16px;
+  padding-left: 18px;
+  font-size: 17px;
+  display: grid;
+  gap: 7px;
+}
+.abre .txt .lk {
+  display: inline-block;
+  margin: 10px 26px 0 0;
+  padding: 8px 0;
+  font-weight: 600;
 }
 #ab img {
   height: auto;
 }
+@media (max-aspect-ratio: 1/1) {
+  .lado.pj {
+    background: var(--paper);
+    padding: 28px var(--pad) 0;
+  }
+  .cam ol {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 18px;
+  }
+  .cam li {
+    padding: 0 0 20px 34px;
+  }
+  .cam li::before {
+    top: 10px;
+    bottom: -10px;
+    left: 7px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  .cam li::after {
+    top: 5px;
+  }
+}
+
+/* tela larga: cada parte ocupa uma tela inteira, sem pedaco da anterior nem da proxima */
 @media (min-aspect-ratio: 1/1) {
+  html {
+    --tela: calc(100svh - 60px);
+    scroll-padding-top: 60px;
+  }
+  .hero {
+    margin-bottom: 60svh;
+  }
+  .tela {
+    min-height: var(--tela);
+  }
+  .abre {
+    grid-template-columns: 56fr 44fr;
+  }
+  .abre .bd {
+    padding-block: 28px;
+    padding-right: 4vw;
+  }
+  .lado.pj {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    padding: 24px var(--pad) 24px 2.4vw;
+  }
+  .faz,
+  .area > .pj {
+    padding-block: 32px;
+  }
+  .faz {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .faz dl {
+    margin-top: 26px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 4.4svh, 48px) 4vw;
+  }
+  .faz dt {
+    font-size: clamp(18px, 1.25vw, 23px);
+  }
+  .faz dd {
+    font-size: clamp(16px, 1.05vw, 19px);
+  }
+  .lista h3,
+  .cam h3 {
+    font-size: clamp(26px, 2.5vw, 46px);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+  }
+  .cam ~ .lista h3 {
+    font-size: clamp(22px, 1.7vw, 30px);
+  }
+  .cam ~ .lista dl {
+    margin-top: 18px;
+    gap: clamp(14px, 2.6svh, 28px) 4vw;
+  }
+  .area h2 {
+    font-size: clamp(44px, 4.4vw, 84px);
+  }
   .solid,
   .solid + .solid {
-    padding-top: 88px;
+    padding-block: 56px;
+    min-height: var(--tela);
   }
+  #jobs article {
+    padding: 22px 0;
+  }
+  #ab {
+    grid-template-columns: minmax(220px, 0.42fr) 1fr;
+    align-items: center;
+  }
+  #ab img {
+    max-height: calc(var(--tela) - 112px);
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .caso :is(dt, dd),
+  .abre .txt ul,
+  .pj ul {
+    font-size: clamp(16px, 1.02vw, 21px);
+  }
+  .pj .txt > p:not(.op, .tl, .lks),
+  .abre .txt > p:not(.op, .tl, .lks) {
+    font-size: clamp(17px, 1.08vw, 22px);
+  }
+  .caso dl {
+    gap: clamp(6px, 1.5svh, 16px);
+  }
+  .int li {
+    padding: clamp(6px, 1.3svh, 12px) 0;
+  }
+  .pj .int .sum {
+    min-height: 5.6em;
+    padding: 12px 18px;
+  }
+  /* experiencia: titulo ao lado da lista, para caber em uma tela */
+  #ex {
+    display: grid;
+    grid-template-columns: minmax(200px, 0.34fr) 1fr;
+    gap: 0 4vw;
+    align-content: center;
+    padding-block: 32px;
+  }
+  #jobs {
+    margin-top: 0;
+  }
+  #jobs article {
+    grid-template-columns: 11.5em 1fr;
+    gap: 0 2vw;
+    padding: clamp(10px, 1.7svh, 20px) 0;
+  }
+  #jobs article:first-child {
+    border-top: 0;
+  }
+  .jd {
+    margin-top: 2px;
+    font-size: 17px;
+  }
+  summary {
+    padding: 6px 0;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 760px) {
+  .lado.pj,
+  .faz {
+    padding-block: 12px;
+  }
+  .int legend {
+    margin-bottom: 6px;
+  }
+  .int fieldset {
+    gap: 6px;
+  }
+  .int label span,
+  .int .btn {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 15px;
+  }
+  .int .btn {
+    margin-top: 8px;
+  }
+  .pj .int ul {
+    margin-top: 10px;
+  }
+  .int li {
+    padding: 3px 0;
+    font-size: 16px;
+  }
+  .pj .int .sum {
+    font-size: 15px;
+    padding: 8px 14px;
+  }
+  .cam ol {
+    margin: 14px 0 20px;
+  }
+  .cam ~ .lista .fer {
+    margin-top: 14px;
+  }
+  .cam ~ .lista dl div {
+    padding-top: 8px;
+  }
+  #ab {
+    padding-block: 24px;
+  }
+}
+
+.end {
+  min-height: calc(100svh - 60px);
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 800px) {
+  #ex {
+    padding-block: 16px;
+  }
+  #jobs article {
+    padding: 8px 0;
+    line-height: 1.4;
+  }
+  .jd {
+    font-size: 16px;
+  }
+  summary {
+    padding: 3px 0;
+  }
+}
+/* celular: as mesmas partes, uma por tela. A altura usa a tela sem a barra do navegador,
+   e a folga embaixo cobre a barra quando ela aparece, para nunca sobrar pedaco da parte seguinte */
+@media (max-aspect-ratio: 1/1) {
+  html {
+    --topo: calc(104px + env(safe-area-inset-top));
+    --folga: calc(100lvh - 100svh);
+    --tela: calc(100lvh - var(--topo));
+    scroll-padding-top: var(--topo);
+    scroll-snap-type: y mandatory;
+  }
+  .hero,
+  .fail .hero {
+    height: auto;
+    min-height: 100lvh;
+    padding-bottom: calc(24px + var(--folga));
+    scroll-snap-align: start;
+  }
+  .fail {
+    overflow: hidden;
+  }
+  .abre,
+  .faz,
   .area > .pj {
-    padding-bottom: 72px;
+    display: block;
+    padding: 0;
+    background: none;
+  }
+  .abre .bd {
+    display: block;
+    padding: 0;
+    background: none;
+  }
+  .tit,
+  .caso,
+  .abre .txt,
+  .lado.pj,
+  .cam,
+  .lista,
+  .area > .pj > figure,
+  .area > .pj > .txt,
+  .bloco,
+  #ab,
+  .end {
+    margin: 0;
+    min-height: var(--tela);
+    padding: 20px var(--pad) calc(20px + var(--folga));
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    scroll-snap-align: start;
+  }
+  .tit {
+    padding: 0;
+    background: none;
+    justify-content: flex-end;
+  }
+  .tit > div {
+    background: var(--paper);
+    padding: 22px var(--pad) calc(18px + var(--folga));
+  }
+  .tit .sim {
+    margin: 16px 0 0;
+  }
+  .caso h3 {
+    margin-top: 0;
+    font-size: 25px;
+  }
+  .caso dl {
+    gap: 14px;
+  }
+  .lista h3,
+  .cam h3 {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+  .lista dl {
+    margin-top: 14px;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 18px;
+  }
+  .lista dl div {
+    padding-top: 8px;
+    border-top-width: 1px;
+  }
+  .lista dt {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .lista dd {
+    margin-top: 3px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .fer {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .cam ol {
+    margin: 18px 0 0;
+  }
+  .cam li {
+    grid-template-columns: 1fr auto;
+    gap: 0 12px;
+    padding-bottom: 18px;
+  }
+  .cam b {
+    grid-column: 1 / -1;
+    font-size: 19px;
+  }
+  .cam em {
+    text-align: right;
+  }
+  .cam :is(span, em) {
+    font-size: 15px;
+  }
+  .int .btn {
+    margin-top: 10px;
+  }
+  .int label span {
+    padding: 0 11px;
+    font-size: 15px;
+  }
+  .int fieldset {
+    gap: 6px;
+  }
+  .pj .int ul {
+    margin-top: 12px;
+    padding: 0 14px;
+  }
+  .int li {
+    padding: 5px 0;
+    font-size: 15px;
+    line-height: 1.35;
+    gap: 0 10px;
+  }
+  .pj .int .sum {
+    min-height: 6.4em;
+    padding: 10px 14px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .net li {
+    padding: 9px 0;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .net span {
+    min-height: 1.5em;
+  }
+  .net .btn {
+    margin-top: 6px;
+  }
+  .pj pre {
+    min-height: 0;
+  }
+  .solid#ex {
+    padding: 0;
+  }
+  #ex h2 {
+    position: absolute;
+    top: 24px;
+    left: var(--pad);
+    z-index: 1;
+  }
+  #jobs {
+    margin: 0;
+  }
+  .bloco:first-child {
+    padding-top: 96px;
+    justify-content: flex-start;
+  }
+  #jobs article {
+    padding: 16px 0;
+  }
+  #ab img {
+    width: auto;
+    height: 34svh;
+    aspect-ratio: 4/5;
+    align-self: flex-start;
+  }
+  #ab p {
+    margin-top: 12px;
+  }
+  .solid + .solid {
+    padding-top: 20px;
+  }
+  .end {
+    background: none;
+    justify-content: flex-end;
+    align-items: stretch;
+  }
+}
+@media (pointer: coarse) and (min-aspect-ratio: 1/1) and (min-height: 640px) {
+  html {
+    scroll-snap-type: y mandatory;
+  }
+  .hero,
+  .tela,
+  .solid,
+  .end {
+    scroll-snap-align: start;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .bloco:first-child {
+    padding-top: 84px;
+  }
+  #jobs article {
+    padding: 10px 0;
+  }
+  .jd {
+    margin-top: 3px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  summary {
+    padding: 6px 0;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 720px) {
+  h1 {
+    font-size: min(15vw, 8.4svh);
+  }
+  .hero {
+    padding-top: 64px;
+  }
+  .lead,
+  .caso dl {
+    font-size: 15px;
+  }
+  .go {
+    margin-top: 4px;
+  }
+  #ars a {
+    min-height: 44px;
+    padding: 4px 0;
+    line-height: 1.2;
+  }
+  #ars b {
+    font-size: 16px;
+  }
+  #ars span {
+    font-size: 14px;
+  }
+  .caso,
+  .lista,
+  .cam,
+  .bloco,
+  #ab,
+  .lado.pj,
+  .area > .pj > figure,
+  .area > .pj > .txt,
+  .abre .txt {
+    padding-block: 12px calc(12px + var(--folga));
+  }
+  .caso h3 {
+    font-size: 21px;
+  }
+  .caso dl {
+    gap: 9px;
+  }
+  .caso :is(dt, dd),
+  .txt p,
+  .pj ul,
+  .abre .txt ul {
+    font-size: 15.5px;
+    line-height: 1.4;
+  }
+  .lista h3,
+  .cam h3 {
+    font-size: 23px;
+  }
+  .lista dl {
+    margin-top: 8px;
+    gap: 9px 14px;
+  }
+  .lista dl div {
+    padding-top: 5px;
+  }
+  .lista dt {
+    font-size: 15px;
+  }
+  .lista dd,
+  .fer {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .fer {
+    margin-top: 8px;
+  }
+  .cam li {
+    padding-bottom: 12px;
+  }
+  .pj .txt .lk {
+    margin-top: 6px;
+  }
+  .int .btn,
+  .int label span {
+    min-height: 40px;
+  }
+  #jobs article {
+    padding: 7px 0;
+  }
+  .jd {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .co {
+    font-size: 15px;
+  }
+  .bloco:first-child {
+    padding-top: 76px;
+  }
+  #ab img {
+    height: 28svh;
+  }
+  #ab p {
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 820px) {
+  .lead {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+  #up {
+    gap: 14px;
+  }
+  #ars a {
+    min-height: 44px;
+    padding: 5px 0;
+    line-height: 1.2;
+  }
+  #ars b {
+    font-size: 16px;
+  }
+  #ars span {
+    font-size: 14px;
   }
 }
 
@@ -1353,110 +1889,117 @@ input[type="range"] {
         </div>
       </section>
       <section class="ch area" id="seg">
-        <div class="abre">
+        <div class="abre tela">
           <div class="bd">
-            <h2 data-p="ar.seg.h">Segurança</h2>
-            <p class="sum1" data-p="ar.seg.s">Avalio o risco antes de liberar, protejo os computadores e controlo quem acessa o quê.</p>
+            <div class="tit"><div><h2 data-p="ar.seg.h">Segurança</h2>
+            <p class="sum1" data-p="ar.seg.s">Avalio o risco antes de liberar, protejo os computadores e controlo quem acessa o quê.</p></div></div>
             <div class="caso" data-sim="hom">
               <h3 data-p="cases.2.0">Um software com IA quer os dados fiscais. Aprovar?</h3>
               <dl><div><dt data-p="lb.0">Problema</dt><dd data-p="cases.2.1">Uma área pede um sistema em nuvem que lê notas fiscais e usa IA. A compra está quase fechada.</dd></div><div><dt data-p="lb.1">O que faço</dt><dd data-p="cases.2.2">Matriz de risco com 42 itens: dados pessoais, uso dos dados pela IA, acesso, registros e contrato.</dd></div><div><dt data-p="lb.2">Decisão</dt><dd data-p="cases.2.3">Sem login único e sem MFA, não existe aprovação com ressalva. São itens críticos.</dd></div><div><dt data-p="lb.3">Resultado</dt><dd data-p="cases.2.4">Reprovado, com a lista do que o fornecedor precisa corrigir para uma nova análise.</dd></div></dl>
-              <div class="sim"><button class="btn go1" type="button"></button><p class="say" role="status"></p><small data-t="sim">Cenário fictício. Nenhum dado de empresa.</small></div>
+              <div class="sim" data-id="hom"><button class="btn go1" type="button"></button><p class="say" role="status"></p><small data-t="sim">Cenário fictício. Nenhum dado de empresa.</small></div>
             </div>
           </div>
-          <div class="win" aria-hidden="true"></div>
+          
         </div>
-        <div class="faz">
-          <h3 data-p="do_h">O que eu faço</h3>
+        <div class="faz tela">
+          <div class="lista"><h3 data-p="do_h">O que eu faço</h3>
           <dl><div><dt data-p="ar.seg.do.0.0">Risco de software</dt><dd data-p="ar.seg.do.0.1">Matriz de 42 itens com pesos: LGPD, uso dos dados pela IA, MFA, login único, certificações e registros.</dd></div><div><dt data-p="ar.seg.do.1.0">Acesso protegido</dt><dd data-p="ar.seg.do.1.1">MFA, login único, Acesso Condicional e permissão conforme a função.</dd></div><div><dt data-p="ar.seg.do.2.0">Navegação e acesso remoto</dt><dd data-p="ar.seg.do.2.1">Regras de acesso pelo Zscaler, por usuário, grupo e aplicação.</dd></div><div><dt data-p="ar.seg.do.3.0">Proteção dos computadores</dt><dd data-p="ar.seg.do.3.1">Criptografia, antivírus, firewall e atualizações.</dd></div><div><dt data-p="ar.seg.do.4.0">Aparelhos desconhecidos</dt><dd data-p="ar.seg.do.4.1">Cruzar quem está na rede com o inventário, para achar o que ninguém gerencia.</dd></div><div><dt data-p="ar.seg.do.5.0">Senhas do time</dt><dd data-p="ar.seg.do.5.1">Cofre de senhas, com acesso só para quem precisa.</dd></div></dl>
-          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.seg.tl">Zscaler, Acesso Condicional, MFA, SSO, análise de risco, LGPD</span></p>
+          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.seg.tl">Zscaler, Acesso Condicional, MFA, SSO, análise de risco, LGPD</span></p></div>
         </div>
-        <article class="pj">
+        <article class="pj tela">
           <figure data-fig="4"></figure>
-          <div><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.4.0">Este site</h3><p data-p="pj.4.1">Sem anúncio, sem cookie e sem rastreador. O corredor foi modelado no Blender e roda ao vivo no navegador.</p><ul data-ul="4"></ul><p class="tl" data-p="pj.4.2">CSP, SPF, DMARC, Three.js, Blender</p><p class="lks" data-lk="4"></p></div>
+          <div class="txt"><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.4.0">Este site</h3><p data-p="pj.4.1">Sem anúncio, sem cookie e sem rastreador. O corredor foi modelado no Blender e roda ao vivo no navegador.</p><ul data-ul="4"></ul><p class="tl" data-p="pj.4.2">CSP, SPF, DMARC, Three.js, Blender</p><p class="lks" data-lk="4"></p></div>
         </article>
       </section>
       <section class="ch area" id="red">
-        <div class="abre">
+        <div class="abre tela">
           <div class="bd">
-            <h2 data-p="ar.red.h">Redes</h2>
-            <p class="sum1" data-p="ar.red.s">Mantenho Wi-Fi e links funcionando e quero saber da falha antes do primeiro chamado.</p>
+            <div class="tit"><div><h2 data-p="ar.red.h">Redes</h2>
+            <p class="sum1" data-p="ar.red.s">Mantenho Wi-Fi e links funcionando e quero saber da falha antes do primeiro chamado.</p></div></div>
             <div class="caso" data-sim="sup">
               <h3 data-p="cases.3.0">O link principal caiu no meio do expediente. E agora?</h3>
               <dl><div><dt data-p="lb.0">Problema</dt><dd data-p="cases.3.1">O escritório depende de dois links de internet, e ninguém sabe se a reserva assume de verdade.</dd></div><div><dt data-p="lb.1">O que faço</dt><dd data-p="cases.3.2">Um teste planejado: avisar as áreas, derrubar o link principal, medir a troca e voltar.</dd></div><div><dt data-p="lb.2">Decisão</dt><dd data-p="cases.3.3">Repetir no sentido contrário. Testar só um lado não prova que a volta funciona.</dd></div><div><dt data-p="lb.3">Resultado</dt><dd data-p="cases.3.4">Nesta simulação a reserva assume em 10 segundos, e o passo a passo fica escrito para o time repetir.</dd></div></dl>
-              <div class="sim"><button class="btn go1" type="button"></button><p class="say" role="status"></p><small data-t="sim">Cenário fictício. Nenhum dado de empresa.</small></div>
+              <div class="sim" data-id="sup"><button class="btn go1" type="button"></button><p class="say" role="status"></p><small data-t="sim">Cenário fictício. Nenhum dado de empresa.</small></div>
             </div>
           </div>
-          <div class="win" aria-hidden="true"></div>
+          
         </div>
-        <div class="faz">
-          <h3 data-p="do_h">O que eu faço</h3>
+        <div class="faz tela">
+          <div class="lista"><h3 data-p="do_h">O que eu faço</h3>
           <dl><div><dt data-p="ar.red.do.0.0">Wi-Fi</dt><dd data-p="ar.red.do.0.1">Pontos de acesso, canais e sobrecarga medida por rádio.</dd></div><div><dt data-p="ar.red.do.1.0">Redes separadas</dt><dd data-p="ar.red.do.1.1">VLANs para computadores, celulares, visitantes e impressoras, sem uma enxergar a outra.</dd></div><div><dt data-p="ar.red.do.2.0">Links de internet</dt><dd data-p="ar.red.do.2.1">Testes planejados de troca entre o principal e a reserva, nos dois sentidos.</dd></div><div><dt data-p="ar.red.do.3.0">Monitoramento</dt><dd data-p="ar.red.do.3.1">Painel em Python e Flask, Grafana e Zabbix, com alerta só quando a situação muda.</dd></div><div><dt data-p="ar.red.do.4.0">Relatórios</dt><dd data-p="ar.red.do.4.1">Incidentes por semana e por mês, para mostrar onde a rede mais falha.</dd></div><div><dt data-p="ar.red.do.5.0">Fornecedores</dt><dd data-p="ar.red.do.5.1">Cabeamento, sinal e operadora, com teste antes de aceitar o serviço.</dd></div></dl>
-          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.red.tl">UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix, Python, Flask</span></p>
+          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.red.tl">UniFi, Ruijie Cloud, TCP/IP, VLAN, firewall, Grafana, Zabbix, Python, Flask</span></p></div>
         </div>
-        <article class="pj">
+        <article class="pj tela">
           <figure data-fig="1"></figure>
-          <div><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.1.0">Painel de rede</h3><p data-p="pj.1.1">Mostra em uma TV se os pontos de Wi-Fi estão no ar ou cheios. A rede é inventada, e dá para derrubar um ponto e ver o aviso.</p><ul data-ul="1"></ul><p class="tl" data-p="pj.1.2">Python, Flask, testes automáticos</p><p class="lks" data-lk="1"></p></div>
+          <div class="txt"><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.1.0">Painel de rede</h3><p data-p="pj.1.1">Mostra em uma TV se os pontos de Wi-Fi estão no ar ou cheios. A rede é inventada, e dá para derrubar um ponto e ver o aviso.</p><ul data-ul="1"></ul><p class="tl" data-p="pj.1.2">Python, Flask, testes automáticos</p><p class="lks" data-lk="1"></p></div>
         </article>
       </section>
       <section class="ch area" id="int">
-        <div class="abre cheia">
+        <div class="abre tela com">
           <div class="bd">
-            <h2 data-p="ar.int.h">Integrações</h2>
-            <p class="sum1" data-p="ar.int.s">Quando o sistema do cliente não conversa com o nosso, eu acho em que ponto parou e com quem resolver.</p>
+            <div class="tit"><div><h2 data-p="ar.int.h">Integrações</h2>
+            <p class="sum1" data-p="ar.int.s">Quando o sistema do cliente não conversa com o nosso, eu acho em que ponto parou e com quem resolver.</p></div></div>
+            <div class="caso">
+              <h3 data-p="cases.4.0">O cliente diz que não conecta. De quem é o problema?</h3>
+              <dl><div><dt data-p="lb.0">Problema</dt><dd data-p="cases.4.1">O sistema de um cliente fictício recebe erro ao chamar a nossa API. Cada lado acha que a falha é do outro.</dd></div><div><dt data-p="lb.1">O que faço</dt><dd data-p="cases.4.2">Uma chamada com o time técnico dele. Testo DNS, rota, porta e certificado, confiro IP e usuário no Zscaler e leio o erro.</dd></div><div><dt data-p="lb.2">Decisão</dt><dd data-p="cases.4.3">Um 401 prova que a rede chegou. Paro de mexer no firewall e trato a credencial.</dd></div><div><dt data-p="lb.3">Resultado</dt><dd data-p="cases.4.4">A credencial é trocada, o teste passa com o usuário do cliente e tudo fica registrado.</dd></div></dl>
+            </div>
           </div>
-          <article class="pj">
-          <figure data-fig="5"></figure>
-          <div><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.5.0">Diagnóstico de integração</h3><p data-p="pj.5.1">O cliente diz que não conecta. O teste segue uma ordem, para em quem falhou e diz com quem falar.</p><ul data-ul="5"></ul><p class="tl" data-p="pj.5.2">DNS, rota, porta, TLS, HTTP, Python</p><p class="lks" data-lk="5"></p></div>
-        </article>
+          <div class="lado pj"><figure data-fig="5"></figure></div>
         </div>
-        <div class="faz">
-          <h3 data-p="do_h">O que eu faço</h3>
+        <div class="faz tela">
+          <div class="cam">
+            <h3 data-p="cam_h">Onde uma integração para, e quem resolve</h3>
+            <ol><li><b data-p="cam.0.0">DNS</b><span data-p="cam.0.1">O nome não vira IP</span><em data-p="cam.0.2">Dono do domínio</em></li><li><b data-p="cam.1.0">Rota</b><span data-p="cam.1.1">O IP não é alcançado</span><em data-p="cam.1.2">Time de rede</em></li><li><b data-p="cam.2.0">Porta</b><span data-p="cam.2.1">Fechada ou sem resposta</span><em data-p="cam.2.2">Firewall ou servidor</em></li><li><b data-p="cam.3.0">Certificado</b><span data-p="cam.3.1">Vencido ou de outro nome</span><em data-p="cam.3.2">Dono do servidor</em></li><li><b data-p="cam.4.0">Acesso</b><span data-p="cam.4.1">401 ou 403</span><em data-p="cam.4.2">Quem emite a credencial</em></li><li><b data-p="cam.5.0">API</b><span data-p="cam.5.1">404 ou 500</span><em data-p="cam.5.2">Time do sistema</em></li></ol>
+          </div>
+          <div class="lista"><h3 data-p="do_h">O que eu faço</h3>
           <dl><div><dt data-p="ar.int.do.0.0">Teste em camadas</dt><dd data-p="ar.int.do.0.1">DNS, rota, porta, certificado e resposta da API, sempre nessa ordem.</dd></div><div><dt data-p="ar.int.do.1.0">Leitura do erro</dt><dd data-p="ar.int.do.1.1">401 de credencial, 403 de permissão, 404 de endereço, 500 do servidor.</dd></div><div><dt data-p="ar.int.do.2.0">Liberação de acesso</dt><dd data-p="ar.int.do.2.1">IPs de origem e destino, portas, aplicações e usuários no Zscaler e no firewall.</dd></div><div><dt data-p="ar.int.do.3.0">Teste com usuário</dt><dd data-p="ar.int.do.3.1">Confirmar com a conta certa, na rede certa, e não só no computador de quem configurou.</dd></div><div><dt data-p="ar.int.do.4.0">Chamada com o cliente</dt><dd data-p="ar.int.do.4.1">Reunião com o time técnico do outro lado, com evidência na tela em vez de opinião.</dd></div><div><dt data-p="ar.int.do.5.0">Registro</dt><dd data-p="ar.int.do.5.1">O que foi pedido, liberado, testado e aprovado, para dar para refazer e desfazer.</dd></div></dl>
-          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.int.tl">TCP/IP, DNS, rotas, portas, TLS, firewall, Zscaler, APIs REST, códigos HTTP, PowerShell, curl</span></p>
+          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.int.tl">TCP/IP, DNS, rotas, portas, TLS, firewall, Zscaler, APIs REST, códigos HTTP, PowerShell, curl</span></p></div>
         </div>
+        <article class="pj tela">
+          <figure data-fig="6"></figure>
+          <div class="txt"><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.5.0">Diagnóstico de integração</h3><p data-p="pj.5.1">O cliente diz que não conecta. O teste segue uma ordem, para em quem falhou e diz com quem falar.</p><ul data-ul="5"></ul><p class="tl" data-p="pj.5.2">DNS, rota, porta, TLS, HTTP, Python</p><p class="lks" data-lk="5"></p></div>
+        </article>
       </section>
       <section class="ch area" id="nuv">
-        <div class="abre">
+        <div class="abre tela">
           <div class="bd">
-            <h2 data-p="ar.nuv.h">Nuvem e acessos</h2>
-            <p class="sum1" data-p="ar.nuv.s">Cuido de contas, grupos e computadores pela nuvem, da entrada ao desligamento.</p>
+            <div class="tit"><div><h2 data-p="ar.nuv.h">Nuvem e acessos</h2>
+            <p class="sum1" data-p="ar.nuv.s">Cuido de contas, grupos e computadores pela nuvem, da entrada ao desligamento.</p></div></div>
             <div class="caso" data-sim="acc">
               <h3 data-p="cases.0.0">A pessoa saiu da empresa. O acesso também?</h3>
               <dl><div><dt data-p="lb.0">Problema</dt><dd data-p="cases.0.1">Ana foi desligada às 14h. Ela tem e-mail, grupos, licenças, arquivos e sessões abertas em dois aparelhos.</dd></div><div><dt data-p="lb.1">O que faço</dt><dd data-p="cases.0.2">Um roteiro em ordem: bloquear a conta, encerrar as sessões, tirar grupos e licenças e passar os arquivos ao gestor.</dd></div><div><dt data-p="lb.2">Decisão</dt><dd data-p="cases.0.3">Bloquear vem antes de encerrar as sessões. Na ordem contrária, ela entraria de novo.</dd></div><div><dt data-p="lb.3">Resultado</dt><dd data-p="cases.0.4">A conta é lida outra vez no fim. Só termina quando a conferência não acha acesso aberto.</dd></div></dl>
-              <div class="sim"><button class="btn go1" type="button"></button><p class="say" role="status"></p><small data-t="sim">Cenário fictício. Nenhum dado de empresa.</small></div>
+              <div class="sim" data-id="acc"><button class="btn go1" type="button"></button><p class="say" role="status"></p><small data-t="sim">Cenário fictício. Nenhum dado de empresa.</small></div>
             </div>
           </div>
-          <div class="win" aria-hidden="true"></div>
+          
         </div>
-        <div class="faz">
-          <h3 data-p="do_h">O que eu faço</h3>
+        <div class="faz tela">
+          <div class="lista"><h3 data-p="do_h">O que eu faço</h3>
           <dl><div><dt data-p="ar.nuv.do.0.0">Contas e grupos</dt><dd data-p="ar.nuv.do.0.1">Entra ID e Google Workspace, com a conta criada uma vez e replicada.</dd></div><div><dt data-p="ar.nuv.do.1.0">Entrada e saída</dt><dd data-p="ar.nuv.do.1.1">Roteiro com conferência item a item, da criação ao desligamento.</dd></div><div><dt data-p="ar.nuv.do.2.0">Computadores</dt><dd data-p="ar.nuv.do.2.1">Windows, macOS e Ubuntu no Intune, com aplicativos liberados por grupo.</dd></div><div><dt data-p="ar.nuv.do.3.0">Portal de aplicativos</dt><dd data-p="ar.nuv.do.3.1">A pessoa instala só o que o grupo dela permite, sem abrir chamado.</dd></div><div><dt data-p="ar.nuv.do.4.0">Automação</dt><dd data-p="ar.nuv.do.4.1">PowerShell e Microsoft Graph no lugar da configuração manual.</dd></div><div><dt data-p="ar.nuv.do.5.0">Azure</dt><dd data-p="ar.nuv.do.5.1">Máquinas virtuais, em nível básico.</dd></div></dl>
-          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.nuv.tl">Entra ID, Intune, Microsoft 365, Google Workspace, Active Directory, Microsoft Graph, PowerShell, Azure (básico)</span></p>
+          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.nuv.tl">Entra ID, Intune, Microsoft 365, Google Workspace, Active Directory, Microsoft Graph, PowerShell, Azure (básico)</span></p></div>
         </div>
-        <article class="pj">
+        <article class="pj tela">
           <figure data-fig="2"></figure>
-          <div><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.2.0">Desligamento de usuário</h3><p data-p="pj.2.1">Bloqueia a conta, encerra as sessões, tira grupos e licenças e confere o resultado. Antes de mudar, mostra o que vai fazer. Testado com dados simulados.</p><ul data-ul="2"></ul><p class="tl" data-p="pj.2.2">PowerShell, Entra ID, Microsoft Graph</p><p class="lks" data-lk="2"></p></div>
+          <div class="txt"><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.2.0">Desligamento de usuário</h3><p data-p="pj.2.1">Bloqueia a conta, encerra as sessões, tira grupos e licenças e confere o resultado. Antes de mudar, mostra o que vai fazer. Testado com dados simulados.</p><ul data-ul="2"></ul><p class="tl" data-p="pj.2.2">PowerShell, Entra ID, Microsoft Graph</p><p class="lks" data-lk="2"></p></div>
         </article>
       </section>
       <section class="ch area" id="sup">
-        <div class="abre cheia">
+        <div class="abre tela com">
           <div class="bd">
-            <h2 data-p="ar.sup.h">Suporte</h2>
-            <p class="sum1" data-p="ar.sup.s">Atendo do primeiro contato à causa raiz e deixo o caminho escrito para o time.</p>
+            <div class="tit"><div><h2 data-p="ar.sup.h">Suporte</h2>
+            <p class="sum1" data-p="ar.sup.s">Atendo do primeiro contato à causa raiz e deixo o caminho escrito para o time.</p></div></div>
+            <div class="txt"><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.3.0">Portal de chamados</h3><p data-p="pj.3.1">Organiza chamados de TI com busca, filtros e o mais urgente no topo. Nasceu em uma indústria e foi refeito com dados inventados.</p><ul data-ul="3"></ul><p class="tl" data-p="pj.3.2">HTML, CSS, JavaScript, testes automáticos</p><p class="lks" data-lk="3"></p></div>
           </div>
-          <article class="pj">
-          <figure data-fig="3"></figure>
-          <div><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.3.0">Portal de chamados</h3><p data-p="pj.3.1">Organiza chamados de TI com busca, filtros e o mais urgente no topo. Nasceu em uma indústria e foi refeito com dados inventados.</p><ul data-ul="3"></ul><p class="tl" data-p="pj.3.2">HTML, CSS, JavaScript, testes automáticos</p><p class="lks" data-lk="3"></p></div>
-        </article>
+          <div class="lado pj"><figure data-fig="3"></figure></div>
         </div>
-        <div class="faz">
-          <h3 data-p="do_h">O que eu faço</h3>
+        <div class="faz tela">
+          <div class="lista"><h3 data-p="do_h">O que eu faço</h3>
           <dl><div><dt data-p="ar.sup.do.0.0">Atendimento N1 e N2</dt><dd data-p="ar.sup.do.0.1">Presencial e remoto, até a causa raiz.</dd></div><div><dt data-p="ar.sup.do.1.0">Fila de chamados</dt><dd data-p="ar.sup.do.1.1">Formulários, categorias e prioridade no Zendesk e no Jira.</dd></div><div><dt data-p="ar.sup.do.2.0">Mudanças planejadas</dt><dd data-p="ar.sup.do.2.1">Pedido, risco, aprovação, janela, teste e plano de volta.</dd></div><div><dt data-p="ar.sup.do.3.0">Documentação</dt><dd data-p="ar.sup.do.3.1">Manuais e base de conhecimento que outra pessoa consegue seguir.</dd></div><div><dt data-p="ar.sup.do.4.0">Servidores e backup</dt><dd data-p="ar.sup.do.4.1">Windows, Linux, Active Directory, impressão, inventário e rotina de cópias.</dd></div><div><dt data-p="ar.sup.do.5.0">IA no dia a dia</dt><dd data-p="ar.sup.do.5.1">Bots e painéis que leem dados e avisam, com aprovação humana antes de agir.</dd></div></dl>
-          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.sup.tl">Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence, SQL, Git</span></p>
+          <p class="fer"><b data-p="tl_h">Ferramentas</b> <span data-p="ar.sup.tl">Windows, Windows Server, Linux, macOS, Zendesk, Jira, Confluence, SQL, Git</span></p></div>
         </div>
-        <article class="pj">
+        <article class="pj tela">
           <figure data-fig="0"></figure>
-          <div><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.0.0">Bot de monitoramento e alertas</h3><p data-p="pj.0.1">Roda 24 horas em um servidor Windows meu. Lê APIs em tempo real, avisa no Telegram e responde perguntas com IA. O código aberto é uma versão genérica.</p><ul data-ul="0"></ul><p class="tl" data-p="pj.0.2">Python, APIs REST, Telegram, API do Claude</p><p class="lks" data-lk="0"></p></div>
+          <div class="txt"><p class="op" data-p="op">Projeto com código aberto</p><h3 data-p="pj.0.0">Bot de monitoramento e alertas</h3><p data-p="pj.0.1">Roda 24 horas em um servidor Windows meu. Lê APIs em tempo real, avisa no Telegram e responde perguntas com IA. O código aberto é uma versão genérica.</p><ul data-ul="0"></ul><p class="tl" data-p="pj.0.2">Python, APIs REST, Telegram, API do Claude</p><p class="lks" data-lk="0"></p></div>
         </article>
       </section>
       <section class="ch solid" id="ex">

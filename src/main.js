@@ -1,7 +1,7 @@
 import { createScene } from "./dc.js";
 import { sound } from "./sound.js";
 import { T } from "./texts.js";
-import { botDemo, intDemo, netDemo, portalDemo, psDemo, secDemo, stopDemos } from "./demos.js";
+import { botDemo, intDemo, toolDemo, netDemo, portalDemo, psDemo, secDemo, stopDemos } from "./demos.js";
 import chamadosFile from "./fig/chamados.webp";
 
 /* trecho do script publicado, mostrado antes da simulacao */
@@ -53,6 +53,7 @@ function figure(n, d) {
   if (n === 2) return psDemo(L, PS);
   if (n === 4) return secDemo(L);
   if (n === 5) return intDemo(L);
+  if (n === 6) return toolDemo();
   const m = el("img");
   Object.assign(m, { src: chamados, width: 1100, height: 637, alt: "", loading: "lazy", decoding: "async" });
   return portalDemo(L, m, d.pj[3][4], d.pj[3][0]);
@@ -95,7 +96,14 @@ function text(l) {
     const c = d.pj[e.dataset.lk];
     e.replaceChildren(...[c[4] && link(c[4], d.demo), c[3] && link(c[3], d.code)].filter(Boolean));
   });
-  $("#jobs").replaceChildren(...d.jobs.map((j) => job(j, d)));
+  /* dois blocos, para o celular mostrar um por tela */
+  $("#jobs").replaceChildren(
+    ...[d.jobs.slice(0, 2), d.jobs.slice(2)].map((g) => {
+      const k = el("div", "bloco");
+      k.append(...g.map((j) => job(j, d)));
+      return k;
+    }),
+  );
   $("#langs").textContent = d.langs.map((x) => `${x[0]} (${x[1]})`).join(", ") + ".";
   const go = (id, x) => {
     const a = el("a", "", x);
@@ -181,10 +189,10 @@ addEventListener("scroll", () => menu(false), { passive: true });
 
 /* cada caso muda o corredor de verdade: luz, porta, rack e tela */
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
-const tell = (id, k, v) => ($(`[data-sim=${id}] .say`).textContent = T[L].run[id][k].replace("{}", v));
+const tell = (id, k, v) => ($(`.sim[data-id=${id}] .say`).textContent = T[L].run[id][k].replace("{}", v));
 const busy = {};
 function idle(id) {
-  const b = $(`[data-sim=${id}] .go1`);
+  const b = $(`.sim[data-id=${id}] .go1`);
   b.textContent = T[L].run[id][0];
   if (!busy[id]) {
     tell(id, 1);
@@ -239,7 +247,7 @@ const runs = {
   },
 };
 Object.keys(runs).forEach((id) => {
-  $(`[data-sim=${id}] .go1`).onclick = async (e) => {
+  $(`.sim[data-id=${id}] .go1`).onclick = async (e) => {
     if (busy[id] || !scene) return;
     busy[id] = true;
     const b = e.currentTarget;
@@ -274,10 +282,14 @@ function measure() {
   const w = stage.clientWidth,
     h = stage.clientHeight;
   if (scene && (w !== measure.w || h !== measure.h)) scene.resize((measure.w = w), (measure.h = h));
+  /* o botao da cena fica junto da parte onde o corredor aparece */
+  $$("[data-sim]").forEach((e) => (tall ? $(".tit > div", e.parentNode) : e).append($(`#${e.closest("section").id} .sim`)));
   lay();
 }
 /* rolar a pagina e andar no corredor: cada altura da pagina corresponde a um ponto do caminho */
-const wins = [$("#top"), ...$$(".win"), $("#ct")];
+const ends = [$("#top"), $("#ct")],
+  strips = $$(".tit"),
+  opens = $$(".abre");
 const up = $("#up");
 let road = [[0, 0]],
   seen = false,
@@ -301,13 +313,11 @@ function walk(y) {
 }
 function paint() {
   if (st === "fail" && scrollY > vh * 0.3) fix(true);
-  /* na tela larga o corredor fica sempre ao lado do texto; no celular, na faixa de cada area */
-  const on =
-    !tall ||
-    wins.some((w) => {
-      const r = w.getBoundingClientRect();
-      return r.bottom > 0 && r.top < vh;
-    });
+  /* o 3D so e desenhado quando alguma parte do corredor aparece */
+  const on = [...ends, ...(tall ? strips : opens)].some((w) => {
+    const r = w.getBoundingClientRect();
+    return r.bottom > 0 && r.top < vh;
+  });
   if (scene && on) scene[seen ? "setProgress" : "jump"](walk(scrollY));
   seen = on;
   /* o texto da abertura some antes de chegar ao menu */
@@ -324,6 +334,32 @@ function paint() {
   bd.toggle("mid", now !== secs[0] && now.id !== "ct");
   $$("#map a, #nav a").forEach((a) => a.toggleAttribute("aria-current", a.hash === "#" + now.id));
 }
+/* no computador, quando a rolagem para no meio de duas telas, a pagina termina o caminho sozinha */
+const telas = $$(".hero, .tela, .solid, .end"),
+  mouse = matchMedia("(pointer: fine)");
+let lastY = scrollY,
+  dir = 1,
+  rest = 0;
+function settle() {
+  if (tall || vh < 640 || !mouse.matches || st === "fail") return;
+  const room = vh - 60,
+    y = scrollY,
+    top = telas.map((e, i) => (i ? Math.round(e.getBoundingClientRect().top + y - 60) : 0)),
+    i = top.findLastIndex((t) => t <= y + 2),
+    end = top[i] + Math.max(0, Math.round(telas[i].offsetHeight - (i ? room : vh)));
+  if (y <= end + 2 || i === telas.length - 1) return;
+  scrollTo({ top: dir > 0 ? top[i + 1] : end, behavior: red ? "auto" : "smooth" });
+}
+addEventListener(
+  "scroll",
+  () => {
+    if (Math.abs(scrollY - lastY) > 1) dir = scrollY > lastY ? 1 : -1;
+    lastY = scrollY;
+    clearTimeout(rest);
+    rest = setTimeout(settle, 130);
+  },
+  { passive: true },
+);
 let shown = true;
 function loop(ms) {
   requestAnimationFrame(loop);

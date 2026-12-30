@@ -64,39 +64,49 @@ const t = (path, tag = "p", cls = "") => `<${tag}${cls ? ` class="${cls}"` : ""}
 const AREAS = [
   { id: "seg", caso: 2, sim: "hom", projeto: 4 },
   { id: "red", caso: 3, sim: "sup", projeto: 1 },
-  { id: "int", mostra: 5 },
+  { id: "int", caso: 4, lado: 5, caminho: true, projeto: 6 },
   { id: "nuv", caso: 0, sim: "acc", projeto: 2 },
-  { id: "sup", mostra: 3, projeto: 0 },
+  { id: "sup", lado: 3, projeto: 0 },
 ];
-const project = (n) => `<article class="pj">
+/* o projeto 5 tem duas figuras: o teste (na abertura) e a ferramenta (6), com o mesmo texto */
+const words = (n) =>
+  `<div class="txt">${t("op", "p", "op")}${t(`pj.${n}.0`, "h3")}${t(`pj.${n}.1`)}<ul data-ul="${n}"></ul>${t(`pj.${n}.2`, "p", "tl")}<p class="lks" data-lk="${n}"></p></div>`;
+const project = (n) => `<article class="pj tela">
           <figure data-fig="${n}"></figure>
-          <div>${t("op", "p", "op")}${t(`pj.${n}.0`, "h3")}${t(`pj.${n}.1`)}<ul data-ul="${n}"></ul>${t(`pj.${n}.2`, "p", "tl")}<p class="lks" data-lk="${n}"></p></div>
+          ${words(n === 6 ? 5 : n)}
         </article>`;
-const area = ({ id, caso, sim, mostra, projeto }) => `      <section class="ch area" id="${id}">
-        <div class="abre${sim ? "" : " cheia"}">
+const story = (n, sim) => `<div class="caso"${sim ? ` data-sim="${sim}"` : ""}>
+              ${t(`cases.${n}.0`, "h3")}
+              <dl>${[1, 2, 3, 4].map((k) => `<div>${t(`lb.${k - 1}`, "dt")}${t(`cases.${n}.${k}`, "dd")}</div>`).join("")}</dl>${
+                sim ? `
+              <div class="sim" data-id="${sim}"><button class="btn go1" type="button"></button><p class="say" role="status"></p><small data-t="sim"></small></div>` : ""
+              }
+            </div>`;
+/* cada area sao tres telas inteiras: abertura, o que faço e projeto */
+const area = ({ id, caso, sim, lado, caminho, projeto }) => `      <section class="ch area" id="${id}">
+        <div class="abre tela${lado == null ? "" : " com"}">
           <div class="bd">
-            ${t(`ar.${id}.h`, "h2")}
-            ${t(`ar.${id}.s`, "p", "sum1")}
-${
-  sim
-    ? `            <div class="caso" data-sim="${sim}">
-              ${t(`cases.${caso}.0`, "h3")}
-              <dl>${[1, 2, 3, 4].map((k) => `<div>${t(`lb.${k - 1}`, "dt")}${t(`cases.${caso}.${k}`, "dd")}</div>`).join("")}</dl>
-              <div class="sim"><button class="btn go1" type="button"></button><p class="say" role="status"></p><small data-t="sim"></small></div>
-            </div>
+            <div class="tit"><div>${t(`ar.${id}.h`, "h2")}
+            ${t(`ar.${id}.s`, "p", "sum1")}</div></div>
+            ${caso == null ? words(lado) : story(caso, sim)}
           </div>
-          <div class="win" aria-hidden="true"></div>`
-    : `          </div>
-          ${project(mostra)}`
-}
+          ${lado == null ? "" : `<div class="lado pj"><figure data-fig="${lado}"></figure></div>`}
         </div>
-        <div class="faz">
-          ${t("do_h", "h3")}
+        <div class="faz tela">
+${
+  caminho
+    ? `          <div class="cam">
+            ${t("cam_h", "h3")}
+            <ol>${T.pt.cam.map((_, k) => `<li>${t(`cam.${k}.0`, "b")}${t(`cam.${k}.1`, "span")}${t(`cam.${k}.2`, "em")}</li>`).join("")}</ol>
+          </div>
+`
+    : ""
+}          <div class="lista">${t("do_h", "h3")}
           <dl>${T.pt.ar[id].do.map((_, k) => `<div>${t(`ar.${id}.do.${k}.0`, "dt")}${t(`ar.${id}.do.${k}.1`, "dd")}</div>`).join("")}</dl>
-          <p class="fer">${t("tl_h", "b")} ${t(`ar.${id}.tl`, "span")}</p>
+          <p class="fer">${t("tl_h", "b")} ${t(`ar.${id}.tl`, "span")}</p></div>
         </div>
-${projeto == null ? "" : `        ${project(projeto)}
-`}      </section>`;
+        ${project(projeto)}
+      </section>`;
 const home = AREAS.map(({ id }) => `              <a href="#${id}">${t(`ar.${id}.h`, "b")}${t(`ar.${id}.g`, "span")}</a>`).join("\n");
 
 // O texto em portugues ja vai escrito no HTML, para buscadores e leitores sem JavaScript.

@@ -311,3 +311,21 @@ export function intDemo(l) {
   clear();
   return box;
 }
+
+/* a ferramenta de linha de comando do projeto, com a saida de verdade dela */
+export function toolDemo() {
+  const box = el("div", "demo ps"),
+    pre = el("pre");
+  [
+    ["i", "$ python diagnostico.py https://api.exemplo.com/v1/pedidos"],
+    ["span", ""],
+    ["b", "certo  DNS          203.0.113.10"],
+    ["b", "certo  Porta 443    aberta"],
+    ["b", "certo  Certificado  TLSv1.3"],
+    ["s", "PAROU  API          401 Unauthorized"],
+    ["span", ""],
+    ["span", "Rede e porta estão certas. A credencial foi recusada: conferir chave, validade e ambiente."],
+  ].forEach(([k, x]) => pre.append(el(k, "", x), "\n"));
+  box.append(pre);
+  return box;
+}

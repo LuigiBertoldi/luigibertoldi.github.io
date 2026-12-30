@@ -50,8 +50,11 @@ export const T = {
         "Um teste planejado: avisar as áreas, derrubar o link principal, medir a troca e voltar.",
         "Repetir no sentido contrário. Testar só um lado não prova que a volta funciona.",
         "Nesta simulação a reserva assume em 10 segundos, e o passo a passo fica escrito para o time repetir."
-      ]
+      ],
+      ["O cliente diz que não conecta. De quem é o problema?","O sistema de um cliente fictício recebe erro ao chamar a nossa API. Cada lado acha que a falha é do outro.","Uma chamada com o time técnico dele. Testo DNS, rota, porta e certificado, confiro IP e usuário no Zscaler e leio o erro.","Um 401 prova que a rede chegou. Paro de mexer no firewall e trato a credencial.","A credencial é trocada, o teste passa com o usuário do cliente e tudo fica registrado."]
     ],
+    cam_h: "Onde uma integração para, e quem resolve",
+    cam: [["DNS","O nome não vira IP","Dono do domínio"],["Rota","O IP não é alcançado","Time de rede"],["Porta","Fechada ou sem resposta","Firewall ou servidor"],["Certificado","Vencido ou de outro nome","Dono do servidor"],["Acesso","401 ou 403","Quem emite a credencial"],["API","404 ou 500","Time do sistema"]],
     skills: [
       [
         "Redes e integrações",
@@ -607,8 +610,11 @@ export const T = {
         "A planned test: warn the teams, take the main link down, time the switch and switch back.",
         "Repeat it the other way. Testing one side does not prove the return works.",
         "In this simulation the backup takes over in 10 seconds, and the steps are written down for the team to repeat."
-      ]
+      ],
+      ["The client says it won't connect. Whose problem is it?","A fictional client's system gets an error when calling our API. Each side thinks the other one is at fault.","A call with their technical team. I test DNS, route, port and certificate, check IP and user in Zscaler, and read the error.","A 401 proves the network got through. I stop touching the firewall and deal with the credential.","The credential is replaced, the test passes with the client's user, and everything is recorded."]
     ],
+    cam_h: "Where an integration stops, and who fixes it",
+    cam: [["DNS","The name gives no IP","Domain owner"],["Route","The IP can't be reached","Network team"],["Port","Closed or no answer","Firewall or server"],["Certificate","Expired or wrong name","Server owner"],["Access","401 or 403","Whoever issues the credential"],["API","404 or 500","System team"]],
     skills: [
       [
         "Networks and integrations",
@@ -1164,8 +1170,11 @@ export const T = {
         "Una prueba planificada: avisar a las áreas, cortar el enlace principal, medir el cambio y volver.",
         "Repetir en sentido contrario. Probar un solo lado no demuestra que la vuelta funcione.",
         "En esta simulación la reserva entra en 10 segundos, y los pasos quedan escritos para que el equipo los repita."
-      ]
+      ],
+      ["El cliente dice que no conecta. ¿De quién es el problema?","El sistema de un cliente ficticio recibe un error al llamar a nuestra API. Cada lado cree que la falla es del otro.","Una llamada con su equipo técnico. Pruebo DNS, ruta, puerto y certificado, reviso IP y usuario en Zscaler y leo el error.","Un 401 prueba que la red llegó. Dejo de tocar el firewall y trato la credencial.","Se cambia la credencial, la prueba pasa con el usuario del cliente y todo queda registrado."]
     ],
+    cam_h: "Dónde se detiene una integración y quién lo resuelve",
+    cam: [["DNS","El nombre no da una IP","Dueño del dominio"],["Ruta","No se llega a la IP","Equipo de red"],["Puerto","Cerrado o sin respuesta","Firewall o servidor"],["Certificado","Vencido o de otro nombre","Dueño del servidor"],["Acceso","401 o 403","Quien emite la credencial"],["API","404 o 500","Equipo del sistema"]],
     skills: [
       [
         "Redes e integraciones",
@@ -1720,8 +1729,11 @@ export const T = {
         "Un test pianificato: avvisare i reparti, staccare la linea principale, misurare il cambio e tornare.",
         "Ripetere al contrario. Provare un solo lato non dimostra che il ritorno funzioni.",
         "In questa simulazione la riserva subentra in 10 secondi, e i passaggi restano scritti per il team."
-      ]
+      ],
+      ["Il cliente dice che non si connette. Di chi è il problema?","Il sistema di un cliente fittizio riceve un errore quando chiama la nostra API. Ogni parte pensa che la colpa sia dell'altra.","Una chiamata con il suo team tecnico. Provo DNS, rotta, porta e certificato, controllo IP e utente su Zscaler e leggo l'errore.","Un 401 prova che la rete è arrivata. Smetto di toccare il firewall e mi occupo della credenziale.","La credenziale viene cambiata, il test passa con l'utente del cliente e tutto resta registrato."]
     ],
+    cam_h: "Dove si ferma un'integrazione, e chi la risolve",
+    cam: [["DNS","Il nome non dà un IP","Proprietario del dominio"],["Rotta","L'IP non si raggiunge","Team di rete"],["Porta","Chiusa o senza risposta","Firewall o server"],["Certificato","Scaduto o di altro nome","Proprietario del server"],["Accesso","401 o 403","Chi emette la credenziale"],["API","404 o 500","Team del sistema"]],
     skills: [
       [
         "Reti e integrazioni",
