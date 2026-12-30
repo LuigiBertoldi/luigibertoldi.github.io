@@ -1,0 +1,5 @@
+Contact: mailto:luigigbertoldi@gmail.com
+Expires: 2027-12-30T00:00:00.000Z
+Preferred-Languages: pt, en, it, es
+Canonical: https://luigibertoldi.com.br/.well-known/security.txt
+Policy: https://luigibertoldi.com.br/privacidade.html

@@ -127,9 +127,7 @@ function text(l) {
   $$(".lang [data-l]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === l));
   Object.keys(runs).forEach(idle);
   measure();
-  try {
-    localStorage.setItem("lb-l", l);
-  } catch (e) {}
+  $("#priv").href = `privacidade.html#${l}`;
 }
 
 /* abertura: tudo cai, o visitante chama, a luz volta modulo por modulo */
@@ -273,7 +271,13 @@ const snd = () => {
   $(".snd").textContent = v ? T[L].snd_off : T[L].snd_on;
 };
 $$("#sd, .snd").forEach((b) => (b.onclick = snd));
-$$(".lang [data-l]").forEach((b) => (b.onclick = () => text(b.dataset.l)));
+$$(".lang [data-l]").forEach((b) => (b.onclick = () => {
+  text(b.dataset.l);
+  /* so guarda o idioma de quem escolheu, e so no navegador da pessoa */
+  try {
+    localStorage.setItem("lb-l", b.dataset.l);
+  } catch (e) {}
+}));
 
 function measure() {
   vh = innerHeight;

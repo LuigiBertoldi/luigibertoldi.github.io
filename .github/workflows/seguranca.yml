@@ -1,0 +1,23 @@
+name: seguranca
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 9 * * 1"
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: dependencias com falha conhecida
+        run: npm audit --audit-level=high
+      - name: o site publicado e o mesmo que o codigo gera
+        run: |
+          npm run build
+          git diff --exit-code -- index.html

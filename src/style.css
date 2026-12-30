@@ -52,6 +52,15 @@ button {
   color: inherit;
   cursor: pointer;
 }
+.leg {
+  margin: 26px 0 0;
+  font-size: 16px;
+}
+.leg a {
+  display: inline-block;
+  padding: 8px 0;
+  color: inherit;
+}
 :focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 4px;

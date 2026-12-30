@@ -258,6 +258,7 @@ export const T = {
         "básico"
       ]
     ],
+    priv: "Privacidade, termos e licenças",
     ct_h: "Contato",
     ct_p: "Quer conversar sobre um projeto daqui ou sobre infraestrutura e segurança? É só me chamar.",
     who: "Analista de infraestrutura em Blumenau",
@@ -818,6 +819,7 @@ export const T = {
         "basic"
       ]
     ],
+    priv: "Privacy, terms and licenses",
     ct_h: "Contact",
     ct_p: "Want to talk about a project here, or about infrastructure and security? Just reach out.",
     who: "Infrastructure analyst in Blumenau, Brazil",
@@ -1378,6 +1380,7 @@ export const T = {
         "básico"
       ]
     ],
+    priv: "Privacidad, términos y licencias",
     ct_h: "Contacto",
     ct_p: "¿Quieres hablar de un proyecto de aquí o de infraestructura y seguridad? Escríbeme.",
     who: "Analista de infraestructura en Blumenau, Brasil",
@@ -1937,6 +1940,7 @@ export const T = {
         "base"
       ]
     ],
+    priv: "Privacy, termini e licenze",
     ct_h: "Contatti",
     ct_p: "Vuoi parlare di un progetto o di infrastruttura e sicurezza? Scrivimi.",
     who: "Analista di infrastruttura a Blumenau, Brasile",

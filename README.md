@@ -35,6 +35,7 @@ Os projetos têm uma versão pequena que funciona na própria página, com as me
 | O texto chega antes da fonte, das fotos e do 3D | Dá para ler em conexão ruim |
 | Respeita "reduzir movimento" do sistema | Mesmo conteúdo, sem animação |
 | Som desligado por padrão | Ninguém leva susto no trabalho |
+| O idioma só é guardado se a pessoa escolher | Nada fica no navegador sem necessidade |
 | Simulações com dados inventados | Nenhuma informação das empresas é exposta |
 
 ## Rodar
@@ -61,6 +62,8 @@ src/corredor/        forma e luz do corredor, já prontas
 scripts/corredor.py  monta e ilumina o corredor no Blender
 scripts/empacota.py  junta forma e luz em arquivos pequenos
 scripts/build.js     gera o index.html e a pasta assets
+privacidade.html      privacidade, termos, uso de IA e licenças, nos quatro idiomas
+licencas.txt          textos completos das licenças usadas
 scripts/cv.js        gera os currículos em PDF nos quatro idiomas
 ```
 
