@@ -294,7 +294,23 @@ const up = $("#up");
 let road = [[0, 0]],
   seen = false,
   mark = null;
+function space() {
+  if (!scene?.room) return;
+  const y = (e) => e.getBoundingClientRect().top,
+    block = st === "fail" ? $("#dn") : up;
+  /* celular deitado: letreiro na metade esquerda, texto na direita */
+  if (!tall && vh <= 520) scene.room("top", 54, vh - 12, 0, block.getBoundingClientRect().left - 16);
+  else scene.room("top", 66, y($("#tx")) + scrollY - 14);
+  if (tall) {
+    const b = $("#red .tit");
+
+    scene.room("sup", 104 + 8, 104 + y($("div", b)) - y(b) - 12);
+  } else scene.room("sup", 0, 0);
+}
+new ResizeObserver(space).observe(up);
+new ResizeObserver(space).observe($("#dn"));
 function lay() {
+  space();
   const y = (e) => e.getBoundingClientRect().top + scrollY;
   road = [[0, 0]];
   STOPS.forEach((id, i) => {

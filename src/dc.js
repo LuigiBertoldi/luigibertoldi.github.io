@@ -570,14 +570,21 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
   const a = V(0, 0, 0),
     b = V(0, 0, 0),
     ray = V(0, 0, 0);
+  /* espaco livre para cada letreiro, em pixels da tela, medido na pagina */
+  const room = {},
+    fit = { k: 1, x: 0, y: 0 },
+    edge = V(0, 0, 0);
+  let first = true;
   function camera(dt, t) {
+    const blend = first ? 1 : 1 - Math.exp(-dt * 7);
+    first = false;
     ps = reduced ? Math.round(p) : mix(ps, p, 1 - Math.exp(-dt * 4.2));
     const s = cl(ps, 0, END);
     path[0].getPoint(s / END, a);
     path[1].getPoint(s / END, b);
     sxm = mix(sxm, mx, 1 - Math.exp(-dt * 6));
     sym = mix(sym, my, 1 - Math.exp(-dt * 6));
-    const mv = reduced ? 0 : 1;
+    const mv = reduced ? 0 : tall ? 0.25 : 1;
     a.x += (sxm * 0.09 + Math.sin(t * 0.5) * 0.008) * mv;
     a.y += (-sym * 0.05 + Math.sin(t * 0.73) * 0.006) * mv;
     kick *= Math.exp(-dt * 4);
@@ -595,8 +602,42 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
     }
     /* deixa o assunto fora do caminho do texto */
     const c = ease(cl(s)) * (1 - ease(cl((s - 4.55) / 0.45)));
-    cam.setViewOffset(W, H, tall ? 0 : -W * 0.27 * c, tall ? H * mix(0.12, 0.185, c) : H * 0.05 * (1 - c), W, H);
+    let ox = tall ? 0 : -W * 0.27 * c,
+      oy = tall ? H * mix(0.12, 0.185, c) : H * 0.05 * (1 - c),
+      zoom = 1;
     cam.updateMatrixWorld();
+    /* o letreiro cabe sempre no espaco livre entre o menu e o texto, em qualquer tela */
+    const near = 1 - ease(cl(s / 0.6)),
+      sign = s < 0.6 ? panels.top : s > 1.4 && s < 2.4 ? panels.sup : null,
+      box = room[sign === panels.top ? "top" : "sup"];
+    if (sign && box) {
+      const at = (dy) => {
+          edge.set(sign.x || 0, sign.y + dy, sign.z).applyMatrix4(cam.matrixWorldInverse);
+          return H / 2 - ((edge.y / -edge.z) * H) / (2 * Math.tan((cam.fov * Math.PI) / 360));
+        },
+        t0 = at(sign.h / 2 + 0.05),
+        t1 = at(-sign.h / 2 - 0.05),
+        size = t1 - t0,
+        mid = (t0 + t1) / 2 - oy,
+        wide = (size * (sign.w + 0.12)) / (sign.h + 0.1),
+        k = cl(Math.min((box[1] - box[0]) / size, (box[3] - box[2]) / wide), 0.2, 1),
+        to = cl(mid, box[0] + (size * k) / 2, Math.max(box[0] + (size * k) / 2, box[1] - (size * k) / 2)),
+        f = sign === panels.top ? near : ease(cl(1 - Math.abs(s - 1.94) / 0.4));
+      fit.k = mix(fit.k, 1 + (k - 1) * f, blend);
+      fit.y = mix(fit.y, (to - mid) * f, blend);
+      fit.x = mix(fit.x, ((box[2] + box[3]) / 2 - W / 2) * f, blend);
+      zoom = fit.k;
+      oy = (t0 + t1) / 2 - (mid + fit.y) / zoom;
+      ox = W / 2 - (W / 2 + fit.x - ox) / zoom;
+    } else {
+      fit.k = 1 + (fit.k - 1) * (1 - blend);
+      fit.x *= 1 - blend;
+      fit.y *= 1 - blend;
+      zoom = fit.k;
+      ox = W / 2 - (W / 2 + fit.x - ox) / zoom;
+      oy = H / 2 - (H / 2 + fit.y - oy) / zoom;
+    }
+    cam.setViewOffset(W, H, ox, oy, W / zoom, H / zoom);
   }
 
   const api = {
@@ -609,7 +650,8 @@ export function createScene(canvas, { reduced, small, lite, fixed, base = "asset
     resize,
     setProgress: (v) => (p = v),
     /* troca de parada enquanto uma parte de leitura cobre a cena */
-    jump: (v) => (p = ps = v),
+    jump: (v) => ((p = ps = v), (first = true)),
+    room: (k, a, b, l = 0, r = W) => (room[k] = b > a ? [a, b, l, r] : null),
     pointer(x, y) {
       mx = x;
       my = y;

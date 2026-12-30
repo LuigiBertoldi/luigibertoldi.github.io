@@ -53,8 +53,11 @@ export function makePanel(S, { U, COMMON }, { w, h, cols, rows, x, y, z, metal }
   let cur = null,
     key = "";
   const me = {
+    x,
     y,
     z,
+    w,
+    h,
     level: 1,
     color: new THREE.Color(1, 1, 1),
     say(lines, col, o = {}) {

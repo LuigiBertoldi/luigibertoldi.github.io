@@ -43,7 +43,7 @@
       {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://luigibertoldi.com.br/#site","url":"https://luigibertoldi.com.br/","name":"Luigi Bertoldi","inLanguage":"pt-BR","publisher":{"@id":"https://luigibertoldi.com.br/#luigi"}},{"@type":"ProfilePage","@id":"https://luigibertoldi.com.br/#pagina","url":"https://luigibertoldi.com.br/","name":"Luigi Bertoldi, analista de infraestrutura de TI","isPartOf":{"@id":"https://luigibertoldi.com.br/#site"},"mainEntity":{"@id":"https://luigibertoldi.com.br/#luigi"}},{"@type":"Person","@id":"https://luigibertoldi.com.br/#luigi","name":"Luigi Bertoldi","givenName":"Luigi","familyName":"Bertoldi","alternateName":"Luigi Giovanni Bertoldi","description":"Analista de infraestrutura de TI em Blumenau, Santa Catarina, Brasil.","jobTitle":"Analista de Infraestrutura Jr","url":"https://luigibertoldi.com.br/","image":"https://luigibertoldi.com.br/capa.jpg","address":{"@type":"PostalAddress","addressLocality":"Blumenau","addressRegion":"SC","addressCountry":"BR"},"knowsLanguage":["pt","it","en","es"],"knowsAbout":["TCP/IP","DNS","rotas","portas","firewall","VLAN","VPN","Zscaler","APIs REST","códigos HTTP","UniFi","Ruijie Cloud","Zscaler","Acesso Condicional","MFA","SSO","análise de risco de software","LGPD","Entra ID","Intune","Microsoft 365","Google Workspace","Active Directory","Microsoft Graph","Azure (máquinas virtuais, básico)","Python","Flask","PowerShell","Shell","APIs REST","SQL","Git","NOC","Grafana","Zabbix","alertas e relatórios","Windows","Windows Server","Linux","macOS","Zendesk","Jira","Confluence"],"sameAs":["https://www.linkedin.com/in/luigibertoldi","https://github.com/LuigiBertoldi"]}]}
     </script>
     <link rel="preload" href="assets/archivo-e3a28ead.woff2" as="font" type="font/woff2" crossorigin />
-    <script src="assets/app-51e5e0dd.js" defer></script>
+    <script src="assets/app-b72b6a7c.js" defer></script>
     <style>
 @font-face {
   font-family: "Archivo Variable";
@@ -1139,7 +1139,7 @@ input[type="range"] {
     margin-top: 14px;
   }
 }
-@media (min-aspect-ratio: 1/1) and (max-height: 800px) {
+@media (min-aspect-ratio: 1001/1000) and (max-height: 800px) {
   .area h2 {
     font-size: 52px;
   }
@@ -1290,7 +1290,7 @@ input[type="range"] {
 }
 
 /* tela larga: cada parte ocupa uma tela inteira, sem pedaco da anterior nem da proxima */
-@media (min-aspect-ratio: 1/1) {
+@media (min-aspect-ratio: 1001/1000) {
   html {
     --tela: calc(100svh - 60px);
     scroll-padding-top: 60px;
@@ -1366,7 +1366,7 @@ input[type="range"] {
     max-height: calc(var(--tela) - 112px);
   }
 }
-@media (min-aspect-ratio: 1/1) {
+@media (min-aspect-ratio: 1001/1000) {
   .caso :is(dt, dd),
   .abre .txt ul,
   .pj ul {
@@ -1413,7 +1413,7 @@ input[type="range"] {
     padding: 6px 0;
   }
 }
-@media (min-aspect-ratio: 1/1) and (max-height: 760px) {
+@media (min-aspect-ratio: 1001/1000) and (max-height: 760px) {
   .lado.pj,
   .faz {
     padding-block: 12px;
@@ -1461,7 +1461,7 @@ input[type="range"] {
 .end {
   min-height: calc(100svh - 60px);
 }
-@media (min-aspect-ratio: 1/1) and (max-height: 800px) {
+@media (min-aspect-ratio: 1001/1000) and (max-height: 800px) {
   #ex {
     padding-block: 16px;
   }
@@ -1671,7 +1671,7 @@ input[type="range"] {
     align-items: stretch;
   }
 }
-@media (pointer: coarse) and (min-aspect-ratio: 1/1) and (min-height: 640px) {
+@media (pointer: coarse) and (min-aspect-ratio: 1001/1000) and (min-height: 640px) {
   html {
     scroll-snap-type: y mandatory;
   }
@@ -1817,6 +1817,451 @@ input[type="range"] {
     font-size: 16px;
   }
   #ars span {
+    font-size: 14px;
+  }
+}
+
+/* celular em pe: abertura com letreiro, texto e botoes das areas, cada um no seu espaco */
+@media (max-aspect-ratio: 1/1) and (max-width: 600px) {
+  #ars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    border: 0;
+  }
+  #ars a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 6px 14px;
+    border: 1px solid #ffffff4d;
+    border-radius: 4px;
+    background: #0a0c0fb3;
+  }
+  #ars a:last-child {
+    grid-column: 1 / -1;
+  }
+  #ars span {
+    display: none;
+  }
+  #ars b {
+    font-size: 16px;
+  }
+  .go {
+    justify-content: space-between;
+    gap: 0 10px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 379px) {
+  .go {
+    font-size: 14.5px;
+  }
+  .who {
+    font-size: 22px;
+  }
+  #dn .role {
+    font-size: 15px;
+  }
+  #dn .ask {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+  .me {
+    font-size: 14px;
+  }
+  #map a {
+    font-size: 12.5px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 330px) {
+  .me {
+    display: none;
+  }
+  .past .me {
+    display: none;
+  }
+  .lang {
+    flex: 1;
+    margin: 0 0 0 -8px;
+  }
+  #lt {
+    margin-left: auto;
+  }
+  .go {
+    font-size: 14px;
+    gap: 0 8px;
+  }
+  #map a {
+    font-size: 11.5px;
+    padding-inline: 0;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 560px) {
+  .lead,
+  .hint {
+    display: none;
+  }
+  #ars a {
+    min-height: 44px;
+  }
+}
+/* menu recolhido quando os links nao cabem em uma linha */
+@media (min-aspect-ratio: 1001/1000) and (max-width: 1080px) {
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 6px var(--pad) 14px;
+    background: #0a0c0f;
+    color: #fff;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 24px;
+  }
+  .nav.on {
+    display: grid;
+  }
+  .nav a {
+    font-size: 18px;
+    padding: 10px 0;
+  }
+  #mb {
+    display: grid;
+    place-items: center;
+    margin-left: 4px;
+  }
+  .lang {
+    margin-left: auto;
+  }
+  .me {
+    white-space: nowrap;
+  }
+}
+/* celular deitado: letreiro de um lado, texto do outro */
+@media (min-aspect-ratio: 1001/1000) and (max-height: 520px) {
+  body {
+    font-size: 16px;
+  }
+  header {
+    min-height: 48px;
+    padding-block: 2px;
+    padding-inline: max(var(--pad), env(safe-area-inset-left)) max(var(--pad), env(safe-area-inset-right));
+  }
+  html {
+    --tela: calc(100svh - 48px);
+    scroll-padding-top: 48px;
+  }
+  .hero {
+    min-height: 100svh;
+    height: auto;
+    align-items: center;
+    padding: 54px max(var(--pad), env(safe-area-inset-right)) 12px;
+    margin-bottom: 0;
+  }
+  #tx {
+    width: 50%;
+    margin-left: auto;
+  }
+  #up {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .who {
+    font-size: 22px;
+  }
+  .lead {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .go {
+    margin-top: 4px;
+    gap: 0 16px;
+    font-size: 15px;
+  }
+  #ars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    border: 0;
+  }
+  #ars a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 10px;
+    border: 1px solid #ffffff4d;
+    border-radius: 4px;
+    background: #0a0c0fb3;
+    line-height: 1.15;
+  }
+  #ars span {
+    display: none;
+  }
+  #ars b {
+    font-size: 14.5px;
+  }
+  #dn .ask {
+    font-size: 24px;
+    margin: 4px 0 12px;
+  }
+  #call {
+    min-height: 50px;
+  }
+  .hint {
+    display: none;
+  }
+  .area h2,
+  #ex h2,
+  #ab h2 {
+    font-size: 36px;
+  }
+  .sum1 {
+    font-size: 16px;
+    margin-top: 6px;
+  }
+  .caso {
+    margin-top: 12px;
+  }
+  .caso h3 {
+    font-size: 18px;
+  }
+  .caso dl div {
+    grid-template-columns: 5.4em 1fr;
+    gap: 8px;
+  }
+  .caso :is(dt, dd),
+  .abre .txt :is(p, ul),
+  .pj .txt :is(p, ul) {
+    font-size: 15px;
+  }
+  .lista h3,
+  .cam h3 {
+    font-size: 24px;
+  }
+  .faz dl {
+    margin-top: 14px;
+    gap: 14px 24px;
+  }
+  .faz dt {
+    font-size: 16px;
+  }
+  .faz dd,
+  .fer {
+    font-size: 15px;
+  }
+  #ex {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-height: 520px) and (max-width: 740px) {
+  .lead {
+    display: none;
+  }
+  #ars {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 300px) {
+  .go {
+    flex-wrap: wrap;
+  }
+}
+#ab img {
+  max-width: 100%;
+}
+@media (max-aspect-ratio: 1/1) {
+  #ab > div {
+    align-self: stretch;
+  }
+}
+/* celular bem pequeno: sem a segunda barra e com rolagem livre, para nada ficar cortado */
+@media (max-aspect-ratio: 1/1) and (max-height: 600px) {
+  html {
+    --topo: calc(60px + env(safe-area-inset-top));
+    scroll-snap-type: none;
+  }
+  .past #map {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 330px) {
+  html {
+    scroll-snap-type: none;
+  }
+}
+/* tablet em pe: letras maiores e partes juntas, para a tela nao ficar vazia */
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) {
+  .tit > div {
+    padding-block: 34px 40px;
+  }
+  .area h2,
+  #ex h2,
+  #ab h2 {
+    font-size: 64px;
+  }
+  .sum1 {
+    font-size: 24px;
+  }
+  .caso h3,
+  .lista h3,
+  .cam h3 {
+    font-size: 38px;
+  }
+  .caso dl {
+    margin-top: 28px;
+    gap: 24px;
+  }
+  .caso dl div {
+    grid-template-columns: 7em 1fr;
+    gap: 20px;
+  }
+  .caso :is(dt, dd) {
+    font-size: 21px;
+    line-height: 1.5;
+  }
+  .faz,
+  .area > .pj {
+    min-height: var(--tela);
+    padding: 28px var(--pad);
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+    scroll-snap-align: start;
+  }
+  .faz > *,
+  .area > .pj > figure,
+  .area > .pj > .txt {
+    min-height: 0;
+    padding: 0;
+    scroll-snap-align: none;
+    background: none;
+  }
+  .area > .pj > figure {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .lista dl {
+    margin-top: 24px;
+    gap: 28px 40px;
+  }
+  .lista dt {
+    font-size: 21px;
+  }
+  .lista dd {
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  .fer {
+    margin-top: 28px;
+    font-size: 18px;
+  }
+  .cam li {
+    padding-bottom: 16px;
+  }
+  .cam b {
+    font-size: 21px;
+  }
+  .cam :is(span, em) {
+    font-size: 18px;
+  }
+  .faz:has(.cam) dl {
+    gap: 14px 40px;
+  }
+  .faz:has(.cam) .lista h3 {
+    font-size: 28px;
+  }
+  .txt h3 {
+    font-size: 32px;
+  }
+  .pj .txt > p,
+  .pj ul,
+  .abre .txt > p,
+  .abre .txt ul {
+    font-size: 20px;
+  }
+  .lado.pj .int :is(label span, .btn, li),
+  .lado.pj .int .sum {
+    font-size: 19px;
+  }
+  .int li {
+    padding: 12px 0;
+  }
+  .jd,
+  .co,
+  #ab p {
+    font-size: 19px;
+  }
+  #ab img {
+    height: 40svh;
+  }
+  #jobs article {
+    padding: 20px 0;
+  }
+  .bloco:first-child {
+    padding-top: 120px;
+  }
+  .pj pre {
+    font-size: 16px;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) {
+  .pj .net ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) and (max-height: 1200px) {
+  .faz:has(.cam) {
+    display: block;
+    padding: 0;
+    scroll-snap-align: none;
+  }
+  .faz:has(.cam) > * {
+    min-height: var(--tela);
+    padding: 28px var(--pad);
+    scroll-snap-align: start;
+  }
+  .faz:has(.cam) dl {
+    gap: 28px 40px;
+  }
+  .faz:has(.cam) .lista h3 {
+    font-size: 38px;
+  }
+  .faz,
+  .area > .pj {
+    gap: 26px;
+    padding-block: 20px;
+  }
+  .pj .txt > p,
+  .pj ul {
+    font-size: 18px;
+  }
+  .pj pre {
+    font-size: 14px;
+    padding: 16px 18px;
+  }
+  .phone,
+  .bot .chat {
+    max-height: 240px;
+  }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-height: 520px) and (max-width: 740px) {
+  .go {
+    flex-wrap: nowrap;
+    font-size: 13.5px;
+    gap: 0 10px;
+    white-space: nowrap;
+  }
+  #ars a {
+    min-height: 40px;
+  }
+  #dn .role {
     font-size: 14px;
   }
 }
