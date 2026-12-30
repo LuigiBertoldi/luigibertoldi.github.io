@@ -4,7 +4,11 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # so correcao de falha de seguranca abre pedido; versao nova fica para quando eu mexer no site
+    open-pull-requests-limit: 0
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    # so correcao de falha de seguranca abre pedido; versao nova fica para quando eu mexer no site
+    open-pull-requests-limit: 0
